@@ -16,10 +16,6 @@ const devWebpackConfig: webpack.Configuration = merge(commonWebpackConfig, {
 	module: {
 		rules: [
 			{
-				test: /\.s?css$/,
-				use: ['style-loader', 'css-loader'],
-			},
-			{
 				test: /\.[jt]sx?$/,
 				exclude: /node_modules/,
 				use: [

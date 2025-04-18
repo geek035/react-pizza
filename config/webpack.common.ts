@@ -1,13 +1,11 @@
-import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
-import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import path from 'path';
 import webpack from 'webpack';
 
 const commonWebpackConfig: webpack.Configuration = {
 	entry: path.resolve(__dirname, '..', 'src', 'index.tsx'),
 	resolve: {
-		extensions: ['.tsx', 'ts', '.jsx', '.js'],
+		extensions: ['.tsx', '.ts', '.jsx', '.js'],
 		alias: {
 			'@components': path.resolve(__dirname, '../src/components/'),
 			'@pages': path.resolve(__dirname, '../src/pages/'),
@@ -22,10 +20,6 @@ const commonWebpackConfig: webpack.Configuration = {
 				use: 'babel-loader',
 			},
 			{
-				test: /\.s?css$/,
-				use: ['css-loader'],
-			},
-			{
 				test: /\.(png|svg|jpg|jpeg|gif)$/i,
 				type: 'asset/resource',
 			},
@@ -36,11 +30,7 @@ const commonWebpackConfig: webpack.Configuration = {
 			template: path.resolve(__dirname, '..', 'src', 'index.html'),
 			minify: 'auto',
 		}),
-		new MiniCssExtractPlugin(),
 	],
-	optimization: {
-		minimizer: [new CssMinimizerPlugin()],
-	},
 	output: {
 		filename: '[name].[contenthash].js',
 		path: path.resolve(__dirname, '..', 'public', 'build'),
