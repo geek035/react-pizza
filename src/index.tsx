@@ -1,8 +1,17 @@
 import ReactDom from 'react-dom/client';
+import { ThemeProvider } from 'styled-components';
 
 import App from '@components/App/App';
+
+import ResetStyles from '@utils/styles/reset';
+import theme from '@utils/styles/theme';
 
 const container = document.getElementById('root');
 const root = ReactDom.createRoot(container);
 
-root.render(<App>Hello, world!</App>);
+root.render(
+	<ThemeProvider theme={theme}>
+		<ResetStyles />
+		<App />
+	</ThemeProvider>
+);
