@@ -1,16 +1,41 @@
 export type ColorRoles = 'primary' | 'secondary' | 'accent' | 'muted';
 
-interface AppTheme {
-	colors: { white: string } & Record<ColorRoles, string>;
-}
+type StateColors = {
+	default: string;
+	hover: string;
+	active: string;
+};
+
+type AppTheme = {
+	colorsThemes: Record<ColorRoles, StateColors>;
+	solidColors: Record<string, string>;
+};
 
 const theme: AppTheme = {
-	colors: {
-		primary: '#FE5F1E',
-		secondary: '#EB5A1E',
-		accent: '#282828',
-		muted: '#CACACA',
-		white: '#FFFFFF',
+	colorsThemes: {
+		primary: {
+			default: '#FE5F1E',
+			hover: 'rgb(231, 98, 45)',
+			active: 'rgb(221, 88, 35)',
+		},
+		secondary: {
+			default: '#EB5A1E',
+			hover: 'rgb(214, 78, 20)',
+			active: 'rgb(187, 63, 9)',
+		},
+		accent: {
+			default: '#282828',
+			hover: 'rgb(32, 32, 32)',
+			active: 'rgb(26, 26, 26)',
+		},
+		muted: {
+			default: '#CACACA',
+			hover: 'rgb(179, 179, 179)',
+			active: 'rgb(138, 138, 138)',
+		},
+	},
+	solidColors: {
+		white: '#ffffff',
 	},
 };
 
