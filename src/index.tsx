@@ -3,6 +3,7 @@ import { ThemeProvider } from 'styled-components';
 
 import App from '@components/App/App';
 
+import GlobalStyles from '@utils/styles/global';
 import ResetStyles from '@utils/styles/reset';
 import theme from '@utils/styles/theme';
 
@@ -12,6 +13,7 @@ const root = ReactDom.createRoot(container);
 root.render(
 	<ThemeProvider theme={theme}>
 		<ResetStyles />
+		<GlobalStyles />
 		<App />
 	</ThemeProvider>
 );
