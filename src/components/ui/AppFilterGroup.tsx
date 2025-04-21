@@ -15,7 +15,8 @@ const FilterGroup = styled.ul`
 `;
 
 const AppFilterGroup = ({ children, ...defaultProps }: AppFilterGroupProps) => {
-	return <FilterGroup {...defaultProps}>{children}</FilterGroup>;
+	const filters = children instanceof Array ? children.map((child) => <li>{child}</li>) : children;
+	return <FilterGroup {...defaultProps}>{filters}</FilterGroup>;
 };
 
 export default AppFilterGroup;
