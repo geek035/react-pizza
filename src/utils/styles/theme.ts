@@ -1,5 +1,5 @@
 export type ColorRoles = 'primary' | 'secondary' | 'accent' | 'muted';
-export type SolidColors = 'white' | 'grey';
+export type SolidColors = 'white' | 'grey' | 'lightBlue';
 
 type StateColors = {
 	default: string;
@@ -38,6 +38,7 @@ const theme: AppTheme = {
 	solidColors: {
 		white: '#ffffff',
 		grey: '#2C2C2C',
+		lightBlue: '#F3F3F3',
 	},
 };
 
