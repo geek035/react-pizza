@@ -5,7 +5,7 @@ import { ColorRoles } from '@utils/styles/theme';
 
 type ButtonSizes = keyof typeof buttonSizes;
 
-type AppButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+export type AppButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 	$size?: ButtonSizes;
 	$variant?: ColorRoles;
 };
@@ -13,13 +13,13 @@ type AppButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 const buttonSizes = {
 	sm: css`
 		min-width: 132px;
-		padding: 14px 18px;
+		padding: 14px 14px;
 		height: 40px;
 	`,
 	md: css`
 		min-width: 210px;
 		height: 46px;
-		padding: 14px 18px;
+		padding: 14px 14px;
 		letter-spacing: 1.5%;
 	`,
 	lg: css`

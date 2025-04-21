@@ -1,6 +1,7 @@
 import ProximaNovaBold from '../../../public/fonts/proximanova_bold.otf';
 import ProximaNovaExtraBold from '../../../public/fonts/proximanova_extrabold.otf';
 import ProximaNovaRegular from '../../../public/fonts/proximanova_regular.ttf';
+import theme from './theme';
 import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyles = createGlobalStyle`
@@ -30,6 +31,8 @@ const GlobalStyles = createGlobalStyle`
     font-size: 16px;
     line-heigth: 100%;
     letter-spacing: 1%;
+
+    --background-clr: ${theme.solidColors.white}
   }
 `;
 
