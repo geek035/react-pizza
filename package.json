@@ -26,6 +26,7 @@
 		"@commitlint/cli": "^19.8.0",
 		"@commitlint/config-conventional": "^19.8.0",
 		"@pmmmwh/react-refresh-webpack-plugin": "^0.5.16",
+		"@svgr/webpack": "^8.1.0",
 		"@trivago/prettier-plugin-sort-imports": "^5.2.2",
 		"@types/node": "^22.14.0",
 		"@types/react": "^19.1.0",
