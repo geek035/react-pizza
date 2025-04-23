@@ -1,6 +1,6 @@
 import AppLogo from '@assets/logo.svg';
 import ShoppingCart from '@assets/shopping-cart.svg';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import styled from 'styled-components';
 
 import AppButton from '@components/ui/AppButton';
@@ -51,6 +51,8 @@ const AlignItemsSpan = styled.span`
 `;
 
 const AppHeader = ({ goodsQuntity, orderPrice }: HeaderProps) => {
+	const location = useLocation();
+
 	return (
 		<Header>
 			<AppLogo />
@@ -58,15 +60,18 @@ const AppHeader = ({ goodsQuntity, orderPrice }: HeaderProps) => {
 				<TextLogo>React pizza</TextLogo>
 				<DescriptionLogo>самая вкусная пицца во вселенной</DescriptionLogo>
 			</TextLogoWrapper>
-			<CartLink to='/cart'>
-				<CartButton>
-					<span>{orderPrice} ₽</span>
-					<AppVerticalDider />
-					<AlignItemsSpan>
-						<ShoppingCart /> {goodsQuntity}
-					</AlignItemsSpan>
-				</CartButton>
-			</CartLink>
+
+			{!location.pathname.includes('cart') && (
+				<CartLink to='/cart'>
+					<CartButton>
+						<span>{orderPrice} ₽</span>
+						<AppVerticalDider />
+						<AlignItemsSpan>
+							<ShoppingCart /> {goodsQuntity}
+						</AlignItemsSpan>
+					</CartButton>
+				</CartLink>
+			)}
 		</Header>
 	);
 };
