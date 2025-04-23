@@ -11,6 +11,8 @@ const ToggleGroup = styled.ul<AppToggleGroupProps>`
 	border-radius: 10px;
 
 	padding: 7px;
+
+	width: 100%;
 `;
 
 const AppToggleGroup = ({ children, ...defaultProps }: AppToggleGroupProps) => {

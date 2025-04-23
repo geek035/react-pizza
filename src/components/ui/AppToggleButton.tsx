@@ -2,6 +2,7 @@ import styled, { css } from 'styled-components';
 
 type AppToggleButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 	$active: boolean;
+	$disabled: boolean;
 };
 
 const ToggleButton = styled.button<AppToggleButtonProps>`
@@ -22,11 +23,24 @@ const ToggleButton = styled.button<AppToggleButtonProps>`
 			background-color: ${theme.solidColors.white};
 			box-shadow: 0px 2px 4px 0px #00000008;
 		`}
+
+	${({ $disabled, theme }) =>
+		$disabled &&
+		css`
+			color: ${theme.solidColors.lightGrey};
+			opacity: 0.2;
+			cursor: default;
+		`}
 `;
 
-const AppToggleButton = ({ children, $active, ...defaultProps }: AppToggleButtonProps) => {
+const AppToggleButton = ({
+	children,
+	$disabled,
+	$active,
+	...defaultProps
+}: AppToggleButtonProps) => {
 	return (
-		<ToggleButton $active={$active} {...defaultProps}>
+		<ToggleButton $disabled={$disabled} disabled={$disabled} $active={$active} {...defaultProps}>
 			{children}
 		</ToggleButton>
 	);
