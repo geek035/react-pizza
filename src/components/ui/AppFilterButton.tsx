@@ -46,7 +46,7 @@ const FilterButton = styled.button<AppFilterButtonProps>`
 					background-color: ${({ theme }) => theme.colorsThemes.accent.default};
 				`
 			: css`
-					color: ${({ theme }) => theme.solidColors.grey};
+					color: ${({ theme }) => theme.solidColors.lightGrey};
 
 					&:hover {
 						color: ${({ theme }) => theme.solidColors.white};

@@ -1,7 +1,38 @@
+import { NavLink, Outlet } from 'react-router';
 import styled from 'styled-components';
 
-const App = styled.h1`
-	color: #0065ff;
+import AppHeader from '@components/Header/Header';
+
+import screenBreackpoints from '@utils/styles/screnn-sizes';
+
+const AppWrapper = styled.div`
+	width: 100%;
+	background-color: var(--background-clr);
+
+	padding: 8px;
+
+	@media screen and (min-width: ${screenBreackpoints.md}) {
+		margin: 20px;
+		padding: 16px;
+		border-radius: 10px;
+		box-shadow: 0px 15px 20px 0px #00000008;
+	}
+
+	@media screen and (min-width: ${screenBreackpoints.lg}) {
+		margin: 50px;
+		padding: 49px 67px 96px 67px;
+	}
 `;
+
+const App = () => {
+	return (
+		<AppWrapper>
+			<AppHeader orderPrice={520} goodsQuntity={3}></AppHeader>
+			<main>
+				<Outlet />
+			</main>
+		</AppWrapper>
+	);
+};
 
 export default App;
