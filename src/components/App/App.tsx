@@ -2,12 +2,17 @@ import { NavLink, Outlet } from 'react-router';
 import styled from 'styled-components';
 
 import AppHeader from '@components/Header/Header';
+import AppHorizontalDider from '@components/ui/AppHorizontalDivider';
 
 import screenBreackpoints from '@utils/styles/screnn-sizes';
 
 const AppWrapper = styled.div`
 	width: 100%;
 	background-color: var(--background-clr);
+
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
 
 	padding: 8px;
 
@@ -28,6 +33,7 @@ const App = () => {
 	return (
 		<AppWrapper>
 			<AppHeader orderPrice={520} goodsQuntity={3}></AppHeader>
+			<AppHorizontalDider />
 			<main>
 				<Outlet />
 			</main>
