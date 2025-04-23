@@ -1,4 +1,37 @@
-export const doughPicklist = [
+import PizzaAsianPrawn from '@assets/pizza-asian-prawn.png';
+import PizzaCheeseBurger from '@assets/pizza-cheese-burger.png';
+import PizzaCheeseChicken from '@assets/pizza-cheese-chicken.png';
+import PizzaCheese from '@assets/pizza-cheese.png';
+
+export const pizzaTypesPicklist = [
+	{
+		id: 0,
+		value: 301,
+		name: 'Мясная',
+	},
+	{
+		id: 1,
+		value: 302,
+		name: 'Вегетарианская',
+	},
+	{
+		id: 2,
+		value: 303,
+		name: 'Гриль',
+	},
+	{
+		id: 3,
+		value: 304,
+		name: 'Острая',
+	},
+	{
+		id: 4,
+		value: 305,
+		name: 'Закрытая',
+	},
+];
+
+export const pizzaDoughPicklist = [
 	{
 		id: 0,
 		value: 101,
@@ -11,7 +44,7 @@ export const doughPicklist = [
 	},
 ];
 
-export const sizesPickList = [
+export const pizzaSizesPickList = [
 	{
 		id: 0,
 		value: 201,
@@ -24,58 +57,42 @@ export const sizesPickList = [
 	},
 	{
 		id: 2,
-		value: 202,
+		value: 203,
 		name: '40 см.',
 	},
 ];
 
-export const pizzaMock = [
+export const pizzaMenuProducts = [
 	{
 		id: 0,
 		name: 'Чизбургер-пицца',
 		dough: [101, 102],
 		sizes: [201, 202, 203],
+		type: [301],
+		image: PizzaCheeseBurger,
 	},
 	{
 		id: 1,
 		name: 'Сырная',
 		dough: [101, 102],
 		sizes: [201],
+		type: [302],
+		image: PizzaCheese,
 	},
 	{
 		id: 2,
 		name: 'Креветки по-азатски',
 		dough: [101],
 		sizes: [202],
+		type: [304],
+		image: PizzaAsianPrawn,
 	},
 	{
 		id: 3,
 		name: 'Сырный цыпленок',
 		dough: [101, 102],
 		sizes: [201, 202, 203],
-	},
-	{
-		id: 4,
-		name: 'Чизбургер-пицца',
-		dough: [101, 102],
-		sizes: [201, 202, 203],
-	},
-	{
-		id: 5,
-		name: 'Сырная',
-		dough: [101, 102],
-		sizes: [201],
-	},
-	{
-		id: 6,
-		name: 'Креветки по-азатски',
-		dough: [101],
-		sizes: [202],
-	},
-	{
-		id: 7,
-		name: 'Сырный цыпленок',
-		dough: [101, 102],
-		sizes: [201, 202, 203],
+		type: [301],
+		image: PizzaCheeseChicken,
 	},
 ];
