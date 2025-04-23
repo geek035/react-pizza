@@ -1,5 +1,14 @@
+import HomeToolbar from './HomePageToolbar/HomeToolbar';
+import styled from 'styled-components';
+
+const HomeWrapper = styled.main``;
+
 const Home = () => {
-	return <p>Home page</p>;
+	return (
+		<HomeWrapper>
+			<HomeToolbar />
+		</HomeWrapper>
+	);
 };
 
 export default Home;

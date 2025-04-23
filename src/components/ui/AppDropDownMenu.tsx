@@ -4,7 +4,7 @@ import styled, { css } from 'styled-components';
 
 type AppDropDownMenuStyleProps = {};
 
-type AppDropDownMenuProps = AppDropDownMenuStyleProps & {
+export type AppDropDownMenuProps = AppDropDownMenuStyleProps & {
 	open: boolean;
 	items: string[];
 	children: ReactNode;
@@ -55,7 +55,7 @@ const MenuItem = styled.li<{ $selected?: boolean }>`
 
 const Menu = styled.ul`
 	position: absolute;
-	top: 1rem;
+	top: 2em;
 	right: 0;
 	z-index: 1;
 
