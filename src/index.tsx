@@ -1,5 +1,9 @@
 import ReactDom from 'react-dom/client';
+import { BrowserRouter, Route, Routes } from 'react-router';
 import { ThemeProvider } from 'styled-components';
+
+import Cart from '@pages/Cart/Cart';
+import Home from '@pages/Home/Home';
 
 import App from '@components/App/App';
 
@@ -14,6 +18,13 @@ root.render(
 	<ThemeProvider theme={theme}>
 		<ResetStyles />
 		<GlobalStyles />
-		<App />
+		<BrowserRouter>
+			<Routes>
+				<Route path='/' element={<App />}>
+					<Route index element={<Home />} />
+					<Route path='cart' element={<Cart />} />
+				</Route>
+			</Routes>
+		</BrowserRouter>
 	</ThemeProvider>
 );
