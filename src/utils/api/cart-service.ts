@@ -1,8 +1,13 @@
+import PizzaAsianPrawn from '@assets/pizza-asian-prawn.png';
+import PizzaCheeseBurger from '@assets/pizza-cheese-burger.png';
+import PizzaCheeseChicken from '@assets/pizza-cheese-chicken.png';
+
 import UserCart from '@utils/interfaces/user-cart.interface';
 
 const userShoppingCart: UserCart[] = [
 	{
 		name: 'Сырный цыпленок',
+		image: PizzaCheeseChicken,
 		dough: {
 			id: 0,
 			value: 101,
@@ -14,9 +19,11 @@ const userShoppingCart: UserCart[] = [
 			name: '26 cм.',
 		},
 		quantity: 2,
+		price: 385,
 	},
 	{
 		name: 'Креветки по-азитски',
+		image: PizzaAsianPrawn,
 		dough: {
 			id: 1,
 			value: 102,
@@ -28,9 +35,11 @@ const userShoppingCart: UserCart[] = [
 			name: '40 см.',
 		},
 		quantity: 1,
+		price: 290,
 	},
 	{
 		name: 'Чизбургер-пицца',
+		image: PizzaCheeseBurger,
 		dough: {
 			id: 0,
 			value: 101,
@@ -42,6 +51,7 @@ const userShoppingCart: UserCart[] = [
 			name: '30 см.',
 		},
 		quantity: 3,
+		price: 117,
 	},
 ];
 

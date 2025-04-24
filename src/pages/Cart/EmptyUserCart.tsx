@@ -1,5 +1,8 @@
 import ShoppingCartImg from '@assets/shopping-cart.png';
+import { Link } from 'react-router';
 import styled from 'styled-components';
+
+import AppButton from '@components/ui/AppButton';
 
 const InfoWrapper = styled.div`
 	display: flex;
@@ -22,10 +25,11 @@ const InfoText = styled.p`
 
 const InfoImage = styled.img`
 	width: 300px;
-	heigh: 255px;
+	height: 255px;
 	object-fit: cover;
 
 	margin-top: 47px;
+	margin-bottom: 74px;
 `;
 
 const EmptyUserCart = () => {
@@ -37,6 +41,9 @@ const EmptyUserCart = () => {
 				на главную страницу.
 			</InfoText>
 			<InfoImage src={ShoppingCartImg} alt='Пустая корзина ' />
+			<Link to='/'>
+				<AppButton $variant='accent'>Вернуться назад</AppButton>
+			</Link>
 		</InfoWrapper>
 	);
 };
