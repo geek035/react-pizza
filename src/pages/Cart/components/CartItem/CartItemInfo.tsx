@@ -11,7 +11,7 @@ const CartItemInfoWrapper = styled.div`
 	align-items: center;
 	gap: 15px;
 	width: 100%;
-	max-width: 350px;
+	max-width: 375px;
 `;
 
 const CartItemInfoText = styled.div`

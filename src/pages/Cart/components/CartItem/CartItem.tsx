@@ -4,6 +4,7 @@ import CrossIcon from '@assets/cross-icon.svg';
 import styled from 'styled-components';
 
 import UserCart from '@utils/interfaces/user-cart.interface';
+import screenBreackpoints from '@utils/styles/screnn-sizes';
 
 type CartItemsProps = {
 	pizzaProduct: UserCart;
@@ -14,6 +15,22 @@ const CartItemWrapper = styled.li`
 	flex-wrap: wrap;
 	justify-content: space-between;
 	align-items: center;
+
+	@media screen and (min-width: ${screenBreackpoints.md}) {
+		gap: 68px;
+	}
+`;
+
+const CartItemToolWrapper = styled.div`
+	display: flex;
+	align-items: center;
+	flex-grow: 1;
+	justify-content: center;
+	gap: 16px;
+
+	@media screen and (min-width: ${screenBreackpoints.md}) {
+		justify-content: space-between;
+	}
 `;
 
 const CartItemPrice = styled.p`
@@ -30,14 +47,17 @@ const CartItemClearButton = styled.button`
 
 const CartItem = ({ pizzaProduct }: CartItemsProps) => {
 	const priceSum = Math.floor(pizzaProduct.quantity * pizzaProduct.price);
+
 	return (
 		<CartItemWrapper>
 			<CartItemInfo pizzaProduct={pizzaProduct} />
-			<CartItemCounter pizzaProduct={pizzaProduct} />
-			<CartItemPrice>{priceSum} ₽</CartItemPrice>
-			<CartItemClearButton>
-				<CrossIcon />
-			</CartItemClearButton>
+			<CartItemToolWrapper>
+				<CartItemCounter pizzaProduct={pizzaProduct} />
+				<CartItemPrice>{priceSum} ₽</CartItemPrice>
+				<CartItemClearButton>
+					<CrossIcon />
+				</CartItemClearButton>
+			</CartItemToolWrapper>
 		</CartItemWrapper>
 	);
 };

@@ -3,6 +3,7 @@ import ShoppingCartIcon from '@assets/shopping-cart-icon.svg';
 import styled from 'styled-components';
 
 import UserCart from '@utils/interfaces/user-cart.interface';
+import screenBreackpoints from '@utils/styles/screnn-sizes';
 
 type CartPageTitleProps = {
 	userCart: UserCart[];
@@ -31,14 +32,30 @@ const CartToolButton = styled.button`
 	gap: 7px;
 `;
 
+const StyledShoppingCartIcon = styled(ShoppingCartIcon)`
+	display: none;
+
+	@media screen and (min-width: ${screenBreackpoints.md}) {
+		display: inline-block;
+	}
+`;
+
+const StyledCanIcon = styled(CanIcon)`
+	display: none;
+
+	@media screen and (min-width: ${screenBreackpoints.md}) {
+		display: inline-block;
+	}
+`;
+
 const CartPageTitle = ({ userCart }: CartPageTitleProps) => {
 	return (
 		<CartTitle>
 			<CartHeader>
-				<ShoppingCartIcon /> Корзина
+				<StyledShoppingCartIcon /> Корзина
 			</CartHeader>
 			<CartToolButton>
-				<CanIcon /> Очистить корзину
+				<StyledCanIcon /> Очистить корзину
 			</CartToolButton>
 		</CartTitle>
 	);
