@@ -5,7 +5,7 @@ import styled from 'styled-components';
 
 import { borderRadius } from '@utils/styles/properties-consts';
 
-const StyledButton = styled.button<AppButtonProps>`
+export const StyledButton = styled.button<AppButtonProps>`
 	border-radius: ${borderRadius.default};
 
 	display: flex;
@@ -24,4 +24,8 @@ const StyledButton = styled.button<AppButtonProps>`
 	${({ $variant }) => ($variant && buttonVariants[$variant]) || buttonVariants['primary']}
 `;
 
-export default StyledButton;
+export const ChildrenWrapper = styled.span`
+	display: flex;
+	align-items: center;
+	gap: 4px;
+`;

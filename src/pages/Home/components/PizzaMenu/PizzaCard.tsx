@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-import AppCounterButton from '@components/ui/AppCounterButton';
+import AppButton from '@components/ui/AppButton/AppButton';
 import AppToggleButton from '@components/ui/AppToggleButton';
 import AppToggleGroup from '@components/ui/AppToggleGroup';
 import AppToggleGroupRow from '@components/ui/AppToggleGroupRow';
@@ -84,7 +84,7 @@ const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 			</AppToggleGroup>
 			<PizzaInfo>
 				<PizzaPrice>от {pizzaPrice} ₽</PizzaPrice>
-				<AppCounterButton counter={inCartCount}>+ Добавить</AppCounterButton>
+				<AppButton $counter={inCartCount}>+ Добавить</AppButton>
 			</PizzaInfo>
 		</Card>
 	);
