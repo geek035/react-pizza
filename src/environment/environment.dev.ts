@@ -1,7 +1,7 @@
-import PizzaAsianPrawn from '@assets/pizza-asian-prawn.png';
-import PizzaCheeseBurger from '@assets/pizza-cheese-burger.png';
-import PizzaCheeseChicken from '@assets/pizza-cheese-chicken.png';
-import PizzaCheese from '@assets/pizza-cheese.png';
+import PizzaAsianPrawn from '@assets/images/pizza-asian-prawn.png';
+import PizzaCheeseBurger from '@assets/images/pizza-cheese-burger.png';
+import PizzaCheeseChicken from '@assets/images/pizza-cheese-chicken.png';
+import PizzaCheese from '@assets/images/pizza-cheese.png';
 
 export const pizzaTypesPicklist = [
 	{

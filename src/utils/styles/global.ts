@@ -1,8 +1,6 @@
-import ProximaNovaBold from '../../../public/fonts/proximanova_bold.otf';
-import ProximaNovaExtraBold from '../../../public/fonts/proximanova_extrabold.otf';
-import ProximaNovaRegular from '../../../public/fonts/proximanova_regular.ttf';
-import screenBreackpoints from './screnn-sizes';
-import theme from './theme';
+import ProximaNovaExtraBold from '@assets//fonts/proximanova_extrabold.otf';
+import ProximaNovaBold from '@assets/fonts/proximanova_bold.otf';
+import ProximaNovaRegular from '@assets/fonts/proximanova_regular.ttf';
 import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyles = createGlobalStyle`
@@ -30,13 +28,10 @@ const GlobalStyles = createGlobalStyle`
   :root {
     font-family: "Proxima Nova", sans-serif;
     font-size: 16px;
-
-    --background-clr: ${theme.solidColors.white};
-    --background-clr-second: ${theme.solidColors.lightYellow};
   }
 
   body {
-    background-color: var(--background-clr-second);
+    background-color: ${({ theme }) => theme.solidColors.lightYellow};
     display: flex;
 
     min-height: 100vh;

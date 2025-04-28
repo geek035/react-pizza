@@ -1,6 +1,6 @@
 import CartItemCounter from './CartItemCounter';
 import CartItemInfo from './CartItemInfo';
-import CrossIcon from '@assets/cross-icon.svg';
+import CrossIcon from '@assets/icons/cross-icon.svg';
 import styled from 'styled-components';
 
 import UserCart from '@utils/interfaces/user-cart.interface';

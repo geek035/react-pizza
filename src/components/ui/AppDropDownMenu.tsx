@@ -1,4 +1,4 @@
-import ArrowIcon from '@assets/arrow-icon.svg';
+import ArrowIcon from '@assets/icons/arrow-icon.svg';
 import { ReactNode } from 'react';
 import styled, { css } from 'styled-components';
 

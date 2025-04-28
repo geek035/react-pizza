@@ -1,5 +1,5 @@
-import CanIcon from '@assets/can.svg';
-import ShoppingCartIcon from '@assets/shopping-cart-icon.svg';
+import CanIcon from '@assets/icons/can.svg';
+import ShoppingCartIcon from '@assets/icons/shopping-cart-icon.svg';
 import styled from 'styled-components';
 
 import UserCart from '@utils/interfaces/user-cart.interface';

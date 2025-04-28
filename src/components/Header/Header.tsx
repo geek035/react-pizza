@@ -1,9 +1,9 @@
-import AppLogo from '@assets/logo.svg';
-import ShoppingCart from '@assets/shopping-cart.svg';
+import AppLogo from '@assets/icons/logo.svg';
+import ShoppingCart from '@assets/icons/shopping-cart.svg';
 import { Link, useLocation } from 'react-router';
 import styled from 'styled-components';
 
-import AppButton from '@components/ui/AppButton';
+import AppButton from '@components/ui/AppButton/AppButton';
 import AppVerticalDider from '@components/ui/AppVerticalDivider';
 
 import screenBreackpoints from '@utils/styles/screnn-sizes';

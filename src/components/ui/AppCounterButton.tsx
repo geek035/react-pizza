@@ -1,4 +1,4 @@
-import AppButton, { AppButtonProps } from './AppButton';
+import AppButton, { AppButtonProps } from './AppButton/AppButton';
 import styled, { css } from 'styled-components';
 
 import { ColorRoles } from '@utils/styles/theme';
@@ -46,7 +46,7 @@ const StyledCounter = styled.div<AppCounterButtonProps>`
 			default:
 				return css`
 					color: ${theme.colorsThemes.secondary.default};
-					background-color: var(--background-clr);
+					background-color: ${theme.solidColors.white};
 				`;
 		}
 	}}

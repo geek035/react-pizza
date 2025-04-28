@@ -1,8 +1,8 @@
-import ShoppingCartImg from '@assets/shopping-cart.png';
+import ShoppingCartImg from '@assets/images/shopping-cart.png';
 import { Link } from 'react-router';
 import styled from 'styled-components';
 
-import AppButton from '@components/ui/AppButton';
+import AppButton from '@components/ui/AppButton/AppButton';
 
 const InfoWrapper = styled.div`
 	display: flex;
