@@ -1,6 +1,6 @@
 import ProximaNovaExtraBold from '@assets//fonts/proximanova_extrabold.otf';
+import ProximaNovaRegular from '@assets/fonts/ProximaNova-Regular.woff2';
 import ProximaNovaBold from '@assets/fonts/proximanova_bold.otf';
-import ProximaNovaRegular from '@assets/fonts/proximanova_regular.ttf';
 import { createGlobalStyle } from 'styled-components';
 
 const GlobalStyles = createGlobalStyle`
