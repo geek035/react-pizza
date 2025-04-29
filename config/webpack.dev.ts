@@ -12,6 +12,7 @@ const devWebpackConfig: webpack.Configuration = merge(commonWebpackConfig, {
 		hot: true,
 		open: true,
 		compress: true,
+		historyApiFallback: true,
 	},
 	module: {
 		rules: [
