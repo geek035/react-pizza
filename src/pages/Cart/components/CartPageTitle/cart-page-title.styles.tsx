@@ -9,6 +9,8 @@ export const CartTitle = styled.div`
 	justify-content: space-between;
 
 	width: 100%;
+	padding-bottom: 30px;
+	border-bottom: solid 1px #f4f4f4;
 `;
 
 export const CartHeader = styled.h2`

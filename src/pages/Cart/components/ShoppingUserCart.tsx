@@ -14,7 +14,6 @@ const ShoppingUserCart = ({ userCart }: ShoppingUserCartProps) => {
 	return (
 		<ShoppingCartWrapper>
 			<CartPageTitle userCart={userCart} />
-			{/* <AppHorizontalDider /> */}
 			<ShoppingCartList>
 				{userCart.map((item) => (
 					<CartItem pizzaProduct={item} />

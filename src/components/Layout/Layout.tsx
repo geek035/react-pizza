@@ -7,7 +7,6 @@ const Layout = () => {
 	return (
 		<AppWrapper>
 			<AppHeader orderPrice={520} goodsQuntity={3}></AppHeader>
-			{/* <AppHorizontalDider /> */}
 			<Outlet />
 		</AppWrapper>
 	);

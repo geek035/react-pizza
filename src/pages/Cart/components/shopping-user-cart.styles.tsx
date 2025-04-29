@@ -12,5 +12,5 @@ export const ShoppingCartWrapper = styled.div`
 export const ShoppingCartList = styled.ul`
 	display: flex;
 	flex-direction: column;
-	gap: 30px;
+	gap: 61px;
 `;
