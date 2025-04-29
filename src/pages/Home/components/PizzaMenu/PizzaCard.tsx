@@ -36,6 +36,7 @@ const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 				<AppToggleGroup value={pizzaProduct.dough[0]} onChange={() => null}>
 					{doughList.map((dough) => (
 						<AppToggleButton
+							key={dough.id}
 							value={dough.value}
 							$active={pizzaProduct.dough[0] === dough.value}
 							$disabled={!pizzaProduct.dough.includes(dough.value)}
@@ -48,6 +49,7 @@ const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 				<AppToggleGroup value={pizzaProduct.sizes[0]} onChange={() => null}>
 					{sizesList.map((size) => (
 						<AppToggleButton
+							key={size.id}
 							value={size.value}
 							$active={pizzaProduct.sizes[0] === size.value}
 							$disabled={!pizzaProduct.sizes.includes(size.value)}

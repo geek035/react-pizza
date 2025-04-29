@@ -7,13 +7,15 @@ type AppFilterGroupProps = React.HTMLProps<HTMLUListElement> & {
 };
 
 const AppFilterGroup = ({ filters, activeIndex, ...defaultProps }: AppFilterGroupProps) => {
-	const filtersButtons = filters.map((filter, index) => (
-		<li>
-			<AppFilterButton $active={index === activeIndex}>{filter}</AppFilterButton>
-		</li>
-	));
-
-	return <StyledFilterGroup {...defaultProps}>{filtersButtons}</StyledFilterGroup>;
+	return (
+		<StyledFilterGroup {...defaultProps}>
+			{filters.map((filter, index) => (
+				<li key={filter}>
+					<AppFilterButton $active={index === activeIndex}>{filter}</AppFilterButton>
+				</li>
+			))}
+		</StyledFilterGroup>
+	);
 };
 
 export default AppFilterGroup;

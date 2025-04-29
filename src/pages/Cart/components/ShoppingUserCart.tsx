@@ -15,8 +15,8 @@ const ShoppingUserCart = ({ userCart }: ShoppingUserCartProps) => {
 		<ShoppingCartWrapper>
 			<CartPageTitle userCart={userCart} />
 			<ShoppingCartList>
-				{userCart.map((item) => (
-					<CartItem pizzaProduct={item} />
+				{userCart.map((item, index) => (
+					<CartItem key={index} pizzaProduct={item} />
 				))}
 			</ShoppingCartList>
 			<CartGeneralInfo userCart={userCart} />

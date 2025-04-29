@@ -9,14 +9,23 @@ type PizzaMenuProps = {
 };
 
 const PizzaMenu = ({ filterValue }: PizzaMenuProps) => {
-	const pizzaProducts = [...getPizzaMenuProducts(), ...getPizzaMenuProducts()];
+	const pizzaProducts = [
+		...getPizzaMenuProducts(),
+		...getPizzaMenuProducts().map((item) => {
+			return { ...item, id: item.id + 4 };
+		}),
+	];
 
 	return (
 		<Wrapper>
 			<PizzaMenuHeader>{filterValue} пиццы</PizzaMenuHeader>
 			<PizzaMenuWrapper>
 				{pizzaProducts.map((pizza) => (
-					<PizzaCard inCartCount={Math.floor(Math.random() * 10)} pizzaProduct={pizza} />
+					<PizzaCard
+						key={pizza.id}
+						inCartCount={Math.floor(Math.random() * 10)}
+						pizzaProduct={pizza}
+					/>
 				))}
 			</PizzaMenuWrapper>
 		</Wrapper>

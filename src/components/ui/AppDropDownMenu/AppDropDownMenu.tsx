@@ -19,7 +19,9 @@ const AppDropDownMenu = ({ items, children, open }: AppDropDownMenuProps) => {
 			{open && (
 				<Menu>
 					{items.map((item, index) => (
-						<MenuItem $selected={index === selectedIndex}>{item}</MenuItem>
+						<MenuItem key={item} $selected={index === selectedIndex}>
+							{item}
+						</MenuItem>
 					))}
 				</Menu>
 			)}
