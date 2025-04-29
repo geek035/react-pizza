@@ -1,5 +1,3 @@
-import { RuleSet, css } from 'styled-components';
-
 export type ButtonSizes = 'sm' | 'md' | 'lg';
 
 export const buttonSizes: Record<ButtonSizes, string> = {

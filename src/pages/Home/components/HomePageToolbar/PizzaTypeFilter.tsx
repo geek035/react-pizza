@@ -1,17 +1,8 @@
-import AppFilterButton from '@components/ui/AppFilterButton';
 import AppFilterGroup from '@components/ui/AppFilterGroup';
 
 const PizzaTypeFilter = () => {
-	return (
-		<AppFilterGroup>
-			<AppFilterButton $active={true}>Все</AppFilterButton>
-			<AppFilterButton>Мясные</AppFilterButton>
-			<AppFilterButton>Вегетарианская</AppFilterButton>
-			<AppFilterButton>Гриль</AppFilterButton>
-			<AppFilterButton>Острые</AppFilterButton>
-			<AppFilterButton>Закрытые</AppFilterButton>
-		</AppFilterGroup>
-	);
+	const filters = ['Все', 'Мясные', 'Вегетарианская', 'Гриль', 'Острые', 'Закрытые'];
+	return <AppFilterGroup filters={filters} activeIndex={0}></AppFilterGroup>;
 };
 
 export default PizzaTypeFilter;

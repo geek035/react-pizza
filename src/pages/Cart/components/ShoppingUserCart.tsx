@@ -2,9 +2,7 @@ import CartItem from './CartItem/CartItem';
 import CartGeneralInfo from './CartPageGeneralInfo/CartGeneralInfo';
 import CartPageTitle from './CartPageTitle/CartPageTitle';
 import CartTools from './CartTools/CartTools';
-import styled from 'styled-components';
-
-import AppHorizontalDider from '@components/ui/AppHorizontalDivider';
+import { ShoppingCartList, ShoppingCartWrapper } from './shopping-user-cart.styles';
 
 import UserCart from '@utils/interfaces/user-cart.interface';
 
@@ -12,26 +10,11 @@ type ShoppingUserCartProps = {
 	userCart: UserCart[];
 };
 
-const ShoppingCartWrapper = styled.div`
-	display: flex;
-	flex-direction: column;
-	gap: 30px;
-
-	width: 100%;
-	max-width: 821px;
-`;
-
-const ShoppingCartList = styled.ul`
-	display: flex;
-	flex-direction: column;
-	gap: 30px;
-`;
-
 const ShoppingUserCart = ({ userCart }: ShoppingUserCartProps) => {
 	return (
 		<ShoppingCartWrapper>
 			<CartPageTitle userCart={userCart} />
-			<AppHorizontalDider />
+			{/* <AppHorizontalDider /> */}
 			<ShoppingCartList>
 				{userCart.map((item) => (
 					<CartItem pizzaProduct={item} />

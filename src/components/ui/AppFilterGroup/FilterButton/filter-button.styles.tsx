@@ -1,23 +1,10 @@
-import React from 'react';
+import { AppFilterButtonProps } from './AppFilterButton';
+import filterButtonSizes from './filter-button.sizes';
 import styled, { css } from 'styled-components';
 
 import { borderRadius } from '@utils/styles/properties-consts';
 
-type FilterButtonSizes = keyof typeof FilterButtonSizes;
-
-export type AppFilterButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
-	$size?: FilterButtonSizes;
-	$active?: boolean;
-};
-
-const FilterButtonSizes = {
-	md: css`
-		height: 46px;
-		padding: 14px 18px 16px 18px;
-	`,
-};
-
-const FilterButton = styled.button<AppFilterButtonProps>`
+export const StyledFilterButton = styled.button<AppFilterButtonProps>`
 	font-weight: 700;
 
 	display: flex;
@@ -37,7 +24,7 @@ const FilterButton = styled.button<AppFilterButtonProps>`
 		background-color: ${({ theme }) => theme.colorsThemes.accent.active};
 	}
 
-	${({ $size }) => ($size && FilterButtonSizes[$size]) || FilterButtonSizes['md']}
+	${({ $size }) => ($size && filterButtonSizes[$size]) || filterButtonSizes['md']}
 
 	${({ $active }) =>
 		$active
@@ -53,9 +40,3 @@ const FilterButton = styled.button<AppFilterButtonProps>`
 					}
 				`}
 `;
-
-const AppFilterButton = ({ children, ...defaultProps }: AppFilterButtonProps) => {
-	return <FilterButton {...defaultProps}>{children}</FilterButton>;
-};
-
-export default AppFilterButton;

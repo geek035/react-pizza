@@ -1,16 +1,7 @@
 import ArrowIcon from '@assets/icons/arrow-icon.svg';
-import { ReactNode } from 'react';
 import styled, { css } from 'styled-components';
 
-type AppDropDownMenuStyleProps = {};
-
-export type AppDropDownMenuProps = AppDropDownMenuStyleProps & {
-	open: boolean;
-	items: string[];
-	children: ReactNode;
-};
-
-const MenuWrapper = styled.div`
+export const MenuWrapper = styled.div`
 	position: relative;
 	width: fit-content;
 
@@ -20,7 +11,7 @@ const MenuWrapper = styled.div`
 	align-items: center;
 `;
 
-const StyledMenuIcon = styled(ArrowIcon)<{ $open: boolean }>`
+export const StyledMenuIcon = styled(ArrowIcon)<{ $open: boolean }>`
 	margin-right: 7px;
 	${({ $open }) =>
 		!$open &&
@@ -30,7 +21,7 @@ const StyledMenuIcon = styled(ArrowIcon)<{ $open: boolean }>`
 		`}
 `;
 
-const MenuItem = styled.li<{ $selected?: boolean }>`
+export const MenuItem = styled.li<{ $selected?: boolean }>`
 	font-size: 14px;
 	cursor: pointer;
 
@@ -53,7 +44,7 @@ const MenuItem = styled.li<{ $selected?: boolean }>`
 		`};
 `;
 
-const Menu = styled.ul`
+export const Menu = styled.ul`
 	position: absolute;
 	top: 2em;
 	right: 0;
@@ -68,23 +59,3 @@ const Menu = styled.ul`
 	border-radius: 10px;
 	box-shadow: 0px 5px 15px 0px #00000017;
 `;
-
-const AppDropDownMenu = ({ items, children, open }: AppDropDownMenuProps) => {
-	const selectedIndex = 0;
-
-	return (
-		<MenuWrapper>
-			<StyledMenuIcon $open={open} />
-			{children}
-			{open && (
-				<Menu>
-					{items.map((item, index) => (
-						<MenuItem $selected={index === selectedIndex}>{item}</MenuItem>
-					))}
-				</Menu>
-			)}
-		</MenuWrapper>
-	);
-};
-
-export default AppDropDownMenu;

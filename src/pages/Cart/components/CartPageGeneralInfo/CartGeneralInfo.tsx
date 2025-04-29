@@ -1,29 +1,15 @@
-import styled from 'styled-components';
+import {
+	CartGeneralInfoText,
+	CartGeneralInfoWrapper,
+	CartPriceStyled,
+	CartQuantityStyled,
+} from './cart-general-info.styles';
 
 import UserCart from '@utils/interfaces/user-cart.interface';
 
 type CartGeneralInfoProps = {
 	userCart: UserCart[];
 };
-
-const CartGeneralInfoWrapper = styled.div`
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-`;
-
-const CartGeneralInfoText = styled.p`
-	font-size: 22px;
-`;
-
-const CartQuantityStyled = styled.span`
-	font-weight: 700;
-`;
-
-const CartPriceStyled = styled.span`
-	font-weight: 700;
-	color: ${({ theme }) => theme.colorsThemes.primary.default};
-`;
 
 const CartGeneralInfo = ({ userCart }: CartGeneralInfoProps) => {
 	const quantity = getPizzaQuantity(userCart);

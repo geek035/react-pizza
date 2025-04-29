@@ -1,11 +1,11 @@
 import styled, { css } from 'styled-components';
 
-type AppToggleButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
+export type StyledToggleButtonProps = {
 	$active: boolean;
 	$disabled: boolean;
 };
 
-const ToggleButton = styled.button<AppToggleButtonProps>`
+export const StyledToggleButton = styled.button<StyledToggleButtonProps>`
 	width: 100%;
 	height: 32px;
 
@@ -32,18 +32,3 @@ const ToggleButton = styled.button<AppToggleButtonProps>`
 			cursor: default;
 		`}
 `;
-
-const AppToggleButton = ({
-	children,
-	$disabled,
-	$active,
-	...defaultProps
-}: AppToggleButtonProps) => {
-	return (
-		<ToggleButton $disabled={$disabled} disabled={$disabled} $active={$active} {...defaultProps}>
-			{children}
-		</ToggleButton>
-	);
-};
-
-export default AppToggleButton;

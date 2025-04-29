@@ -1,9 +1,15 @@
-import styled from 'styled-components';
+import {
+	Card,
+	PizzaCardToogleItems,
+	PizzaImage,
+	PizzaInfo,
+	PizzaName,
+	PizzaPrice,
+} from './pizza-card.styles';
 
-import AppButton from '@components/ui/AppButton/AppButton';
+import AppButton from '@components/ui/AppButton';
 import AppToggleButton from '@components/ui/AppToggleButton';
 import AppToggleGroup from '@components/ui/AppToggleGroup';
-import AppToggleGroupRow from '@components/ui/AppToggleGroupRow';
 
 import {
 	getPizzaCost,
@@ -17,40 +23,6 @@ type PizzaCardProps = {
 	inCartCount: number;
 };
 
-const Card = styled.div`
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-
-	width: 280px;
-	min-height: 459px;
-`;
-
-const PizzaImage = styled.img`
-	width: 260px;
-	height: 260px;
-	object-fit: cover;
-`;
-
-const PizzaName = styled.h4`
-	font-size: 20px;
-	font-weight: 800;
-	text-align: center;
-`;
-
-const PizzaInfo = styled.div`
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-
-	width: 100%;
-`;
-
-const PizzaPrice = styled.span`
-	font-size: 22px;
-	font-weight: 700;
-`;
-
 const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 	const doughList = getPizzaDoughPicklist();
 	const sizesList = getPizzaSizesPicklist();
@@ -60,28 +32,31 @@ const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 		<Card>
 			<PizzaImage src={pizzaProduct.image} alt={pizzaProduct.name} />
 			<PizzaName>{pizzaProduct.name}</PizzaName>
-			<AppToggleGroup>
-				<AppToggleGroupRow>
+			<PizzaCardToogleItems>
+				<AppToggleGroup value={pizzaProduct.dough[0]} onChange={() => null}>
 					{doughList.map((dough) => (
 						<AppToggleButton
+							value={dough.value}
 							$active={pizzaProduct.dough[0] === dough.value}
 							$disabled={!pizzaProduct.dough.includes(dough.value)}
 						>
 							{dough.name}
 						</AppToggleButton>
 					))}
-				</AppToggleGroupRow>
-				<AppToggleGroupRow>
+				</AppToggleGroup>
+
+				<AppToggleGroup value={pizzaProduct.sizes[0]} onChange={() => null}>
 					{sizesList.map((size) => (
 						<AppToggleButton
+							value={size.value}
 							$active={pizzaProduct.sizes[0] === size.value}
 							$disabled={!pizzaProduct.sizes.includes(size.value)}
 						>
 							{size.name}
 						</AppToggleButton>
 					))}
-				</AppToggleGroupRow>
-			</AppToggleGroup>
+				</AppToggleGroup>
+			</PizzaCardToogleItems>
 			<PizzaInfo>
 				<PizzaPrice>от {pizzaPrice} ₽</PizzaPrice>
 				<AppButton $counter={inCartCount}>+ Добавить</AppButton>

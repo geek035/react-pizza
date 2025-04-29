@@ -1,10 +1,10 @@
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { ThemeProvider } from 'styled-components';
 
-import Cart from '@pages/Cart/Cart';
-import Home from '@pages/Home/Home';
+import Cart from '@pages/Cart';
+import Home from '@pages/Home';
 
-import Layout from '@components/Layout/Layout';
+import Layout from '@components/Layout';
 
 import GlobalStyles from '@utils/styles/global';
 import ResetStyles from '@utils/styles/reset';

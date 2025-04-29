@@ -1,5 +1,5 @@
-import HomeToolbar from './components/HomePageToolbar/HomeToolbar';
-import PizzaMenu from './components/PizzaMenu/PizzaMenu';
+import HomeToolbar from './components/HomePageToolbar';
+import PizzaMenu from './components/PizzaMenu';
 import styled from 'styled-components';
 
 const HomeWrapper = styled.main``;
