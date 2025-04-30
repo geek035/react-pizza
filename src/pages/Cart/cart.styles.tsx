@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 import screenBreackpoints from '@utils/styles/screnn-sizes';
 
-export const CartWrapper = styled.div`
+export const StyledCartWrapper = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: center;

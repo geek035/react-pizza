@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const PizzaCardToogleItems = styled.ul`
+export const StyledPizzaCardToogleItems = styled.ul`
 	display: flex;
 	flex-direction: column;
 	gap: 7px;
@@ -13,7 +13,7 @@ export const PizzaCardToogleItems = styled.ul`
 	background-color: ${({ theme }) => theme.solidColors.lightBlue};
 `;
 
-export const Card = styled.div`
+export const StyledCard = styled.div`
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -22,19 +22,19 @@ export const Card = styled.div`
 	min-height: 459px;
 `;
 
-export const PizzaImage = styled.img`
+export const StyledPizzaImage = styled.img`
 	width: 260px;
 	height: 260px;
 	object-fit: cover;
 `;
 
-export const PizzaName = styled.h4`
+export const StyledPizzaName = styled.h4`
 	font-size: 20px;
 	font-weight: 800;
 	text-align: center;
 `;
 
-export const PizzaInfo = styled.div`
+export const StyledPizzaInfo = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -42,7 +42,7 @@ export const PizzaInfo = styled.div`
 	width: 100%;
 `;
 
-export const PizzaPrice = styled.span`
+export const StyledPizzaPrice = styled.span`
 	font-size: 22px;
 	font-weight: 700;
 `;

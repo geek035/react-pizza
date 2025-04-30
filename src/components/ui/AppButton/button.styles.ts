@@ -24,7 +24,7 @@ export const StyledButton = styled.button<AppButtonProps>`
 	${({ $variant }) => ($variant && buttonVariants[$variant]) || buttonVariants['primary']}
 `;
 
-export const ChildrenWrapper = styled.span`
+export const StyledChildrenWrapper = styled.span`
 	display: flex;
 	align-items: center;
 	gap: 4px;

@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const CartItemInfoWrapper = styled.div`
+export const StyledCartItemInfoWrapper = styled.div`
 	display: flex;
 	align-items: center;
 	gap: 15px;
@@ -8,23 +8,23 @@ export const CartItemInfoWrapper = styled.div`
 	max-width: 375px;
 `;
 
-export const CartItemInfoText = styled.div`
+export const StyledCartItemInfoText = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 3px;
 `;
 
-export const CartItemInfoImage = styled.img`
+export const StyledCartItemInfoImage = styled.img`
 	width: 80px;
 	height: 80px;
 	object-fit: cover;
 `;
-export const CartItemInfoTitle = styled.p`
+export const StyledCartItemInfoTitle = styled.p`
 	font-size: 22px;
 	font-weight: 700;
 `;
 
-export const CartItemInfoDescription = styled.p`
+export const StyledCartItemInfoDescription = styled.p`
 	font-size: 18px;
 	color: #8d8d8d;
 `;

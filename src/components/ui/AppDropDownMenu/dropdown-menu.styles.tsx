@@ -1,7 +1,7 @@
 import ArrowIcon from '@assets/icons/arrow-icon.svg';
 import styled, { css } from 'styled-components';
 
-export const MenuWrapper = styled.div`
+export const StyledMenuWrapper = styled.div`
 	position: relative;
 	width: fit-content;
 
@@ -21,7 +21,7 @@ export const StyledMenuIcon = styled(ArrowIcon)<{ $open: boolean }>`
 		`}
 `;
 
-export const MenuItem = styled.li<{ $selected?: boolean }>`
+export const StyledMenuItem = styled.li<{ $selected?: boolean }>`
 	font-size: 14px;
 	cursor: pointer;
 
@@ -44,7 +44,7 @@ export const MenuItem = styled.li<{ $selected?: boolean }>`
 		`};
 `;
 
-export const Menu = styled.ul`
+export const StyledMenu = styled.ul`
 	position: absolute;
 	top: 2em;
 	right: 0;

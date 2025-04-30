@@ -1,20 +1,20 @@
 import styled from 'styled-components';
 
-export const CartGeneralInfoWrapper = styled.div`
+export const StyledCartGeneralInfoWrapper = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 `;
 
-export const CartGeneralInfoText = styled.p`
+export const StyledCartGeneralInfoText = styled.p`
 	font-size: 22px;
 `;
 
-export const CartQuantityStyled = styled.span`
+export const StyledCartQuantityStyled = styled.span`
 	font-weight: 700;
 `;
 
-export const CartPriceStyled = styled.span`
+export const StyledCartPriceStyled = styled.span`
 	font-weight: 700;
 	color: ${({ theme }) => theme.colorsThemes.primary.default};
 `;

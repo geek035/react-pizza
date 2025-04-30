@@ -1,4 +1,4 @@
-import { CartWrapper } from './cart.styles';
+import { StyledCartWrapper } from './cart.styles';
 import EmptyUserCart from './components/EmptyUserCart';
 import ShoppingUserCart from './components/ShoppingUserCart';
 
@@ -8,9 +8,9 @@ const Cart = () => {
 	const userCart = getUserCart();
 
 	return (
-		<CartWrapper>
+		<StyledCartWrapper>
 			{userCart.length > 0 ? <ShoppingUserCart userCart={userCart} /> : <EmptyUserCart />}
-		</CartWrapper>
+		</StyledCartWrapper>
 	);
 };
 

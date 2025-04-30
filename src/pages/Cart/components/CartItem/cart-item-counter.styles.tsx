@@ -1,11 +1,11 @@
 import styled, { css } from 'styled-components';
 
-export const CartItemCounterWrapper = styled.div`
+export const StyledCartItemCounterWrapper = styled.div`
 	display: flex;
 	gap: 12px;
 `;
 
-export const CartItemCounterButton = styled.button`
+export const StyledCartItemCounterButton = styled.button`
 	width: 35px;
 	height: 35px;
 
@@ -22,7 +22,7 @@ export const CartItemCounterButton = styled.button`
 	`}
 `;
 
-export const CartItemCounterNumber = styled.p`
+export const StyledCartItemCounterNumber = styled.p`
 	display: flex;
 	align-items: center;
 

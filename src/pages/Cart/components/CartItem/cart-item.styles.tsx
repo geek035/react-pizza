@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 import screenBreackpoints from '@utils/styles/screnn-sizes';
 
-export const CartItemWrapper = styled.li`
+export const StyledCartItemWrapper = styled.li`
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: space-between;
@@ -13,7 +13,7 @@ export const CartItemWrapper = styled.li`
 	}
 `;
 
-export const CartItemToolWrapper = styled.div`
+export const StyledCartItemToolWrapper = styled.div`
 	display: flex;
 	align-items: center;
 	flex-grow: 1;
@@ -25,12 +25,12 @@ export const CartItemToolWrapper = styled.div`
 	}
 `;
 
-export const CartItemPrice = styled.p`
+export const StyledCartItemPrice = styled.p`
 	font-size: 22px;
 	font-weight: 700;
 `;
 
-export const CartItemClearButton = styled.button`
+export const StyledCartItemClearButton = styled.button`
 	width: 32px;
 	height: 32px;
 	border-radius: 50%;

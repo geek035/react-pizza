@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 import screenBreackpoints from '@utils/styles/screnn-sizes';
 
-export const AppWrapper = styled.div`
+export const StyledAppWrapper = styled.div`
 	width: 100%;
 	background-color: ${({ theme }) => theme.solidColors.white};
 

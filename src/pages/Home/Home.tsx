@@ -4,7 +4,7 @@ import styled from 'styled-components';
 
 import screenBreackpoints from '@utils/styles/screnn-sizes';
 
-const HomeWrapper = styled.main`
+const StyledHomeWrapper = styled.main`
 	width: 100%;
 
 	padding: 8px;
@@ -22,11 +22,11 @@ const Home = () => {
 	const filterValue = 'Все';
 
 	return (
-		<HomeWrapper>
+		<StyledHomeWrapper>
 			<HomeToolbar />
 
 			<PizzaMenu filterValue={filterValue} />
-		</HomeWrapper>
+		</StyledHomeWrapper>
 	);
 };
 

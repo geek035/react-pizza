@@ -5,13 +5,13 @@ type PizzaMenuHeaderProps = {
 	children: ReactNode;
 };
 
-const MenuHeader = styled.h2`
+const StyledMenuHeader = styled.h2`
 	font-size: 32px;
 	font-weight: 700;
 `;
 
 const PizzaMenuHeader = ({ children }: PizzaMenuHeaderProps) => {
-	return <MenuHeader>{children}</MenuHeader>;
+	return <StyledMenuHeader>{children}</StyledMenuHeader>;
 };
 
 export default PizzaMenuHeader;

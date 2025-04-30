@@ -5,7 +5,7 @@ import AppButton from '@components/ui/AppButton';
 
 import screenBreackpoints from '@utils/styles/screnn-sizes';
 
-export const Header = styled.header`
+export const StyledHeader = styled.header`
 	display: flex;
 	align-items: center;
 	height: 137px;
@@ -25,7 +25,7 @@ export const Header = styled.header`
 	}
 `;
 
-export const HeaderLinkWrapper = styled(Link)`
+export const StyledHeaderLinkWrapper = styled(Link)`
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -35,7 +35,7 @@ export const HeaderLinkWrapper = styled(Link)`
 	text-decoration: none;
 `;
 
-export const TextLogoWrapper = styled.div`
+export const StyledTextLogoWrapper = styled.div`
 	display: none;
 
 	@media screen and (min-width: ${screenBreackpoints.sm}) {
@@ -44,26 +44,26 @@ export const TextLogoWrapper = styled.div`
 	}
 `;
 
-export const TextLogo = styled.p`
+export const StyledTextLogo = styled.p`
 	font-size: 24px;
 	font-weight: 800;
 	text-transform: uppercase;
 `;
 
-export const DescriptionLogo = styled.p`
+export const StyledDescriptionLogo = styled.p`
 	color: ${({ theme }) => theme.solidColors.grey};
 	text-transform: lowercase;
 `;
 
-export const CartLink = styled(Link)`
+export const StyledCartLink = styled(Link)`
 	margin-left: auto;
 `;
 
-export const CartButton = styled(AppButton)`
+export const StyledCartButton = styled(AppButton)`
 	gap: 13px;
 `;
 
-export const DividerItemsSpan = styled.span`
+export const StyledDividerItemsSpan = styled.span`
 	display: flex;
 	align-items: center;
 	height: 25px;
@@ -73,7 +73,7 @@ export const DividerItemsSpan = styled.span`
 	border-right: solid 1px #ffffff40;
 `;
 
-export const AlignItemsSpan = styled.span`
+export const StyledAlignItemsSpan = styled.span`
 	display: flex;
 	gap: 8px;
 	align-items: center;

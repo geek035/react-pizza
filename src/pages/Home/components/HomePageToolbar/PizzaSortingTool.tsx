@@ -1,4 +1,4 @@
-import { SelectedSorting, SortingLabel } from './pizza-sorting-tool.styles';
+import { StyledSelectedSorting, StyledSortingLabel } from './pizza-sorting-tool.styles';
 
 import AppDropDownMenu, {
 	AppDropDownMenuProps,
@@ -11,8 +11,8 @@ const PizzaSortingTool = ({ open, items }: PizzaSortingTool) => {
 
 	return (
 		<AppDropDownMenu open={open} items={items}>
-			<SortingLabel>Сортировка по:</SortingLabel>
-			<SelectedSorting>{selectedSorting}</SelectedSorting>
+			<StyledSortingLabel>Сортировка по:</StyledSortingLabel>
+			<StyledSelectedSorting>{selectedSorting}</StyledSelectedSorting>
 		</AppDropDownMenu>
 	);
 };

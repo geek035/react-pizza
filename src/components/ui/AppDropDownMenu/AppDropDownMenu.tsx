@@ -1,4 +1,9 @@
-import { Menu, MenuItem, MenuWrapper, StyledMenuIcon } from './dropdown-menu.styles';
+import {
+	StyledMenu,
+	StyledMenuIcon,
+	StyledMenuItem,
+	StyledMenuWrapper,
+} from './dropdown-menu.styles';
 import { ReactNode } from 'react';
 
 type AppDropDownMenuStyleProps = {};
@@ -13,19 +18,19 @@ const AppDropDownMenu = ({ items, children, open }: AppDropDownMenuProps) => {
 	const selectedIndex = 0;
 
 	return (
-		<MenuWrapper>
+		<StyledMenuWrapper>
 			<StyledMenuIcon $open={open} />
 			{children}
 			{open && (
-				<Menu>
+				<StyledMenu>
 					{items.map((item, index) => (
-						<MenuItem key={item} $selected={index === selectedIndex}>
+						<StyledMenuItem key={item} $selected={index === selectedIndex}>
 							{item}
-						</MenuItem>
+						</StyledMenuItem>
 					))}
-				</Menu>
+				</StyledMenu>
 			)}
-		</MenuWrapper>
+		</StyledMenuWrapper>
 	);
 };
 

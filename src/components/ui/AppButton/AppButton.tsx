@@ -1,7 +1,7 @@
 import Counter from './Counter/Counter';
 import { ButtonSizes } from './button-sizes.style';
 import { ButtonVariants } from './button-variants.style';
-import { ChildrenWrapper, StyledButton } from './button.styles';
+import { StyledButton, StyledChildrenWrapper } from './button.styles';
 
 export type AppButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 	$size?: ButtonSizes;
@@ -12,10 +12,10 @@ export type AppButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 const AppButton = ({ children, $counter, $variant, ...defaultProps }: AppButtonProps) => {
 	return (
 		<StyledButton $variant={$variant} {...defaultProps}>
-			<ChildrenWrapper>
+			<StyledChildrenWrapper>
 				{children}
 				<Counter $counter={$counter} $variant={$variant} />
-			</ChildrenWrapper>
+			</StyledChildrenWrapper>
 		</StyledButton>
 	);
 };

@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const ShoppingCartWrapper = styled.div`
+export const StyledShoppingCartWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 30px;
@@ -9,7 +9,7 @@ export const ShoppingCartWrapper = styled.div`
 	max-width: 821px;
 `;
 
-export const ShoppingCartList = styled.ul`
+export const StyledShoppingCartList = styled.ul`
 	display: flex;
 	flex-direction: column;
 	gap: 61px;

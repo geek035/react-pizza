@@ -1,8 +1,8 @@
 import {
-	CartGeneralInfoText,
-	CartGeneralInfoWrapper,
-	CartPriceStyled,
-	CartQuantityStyled,
+	StyledCartGeneralInfoText,
+	StyledCartGeneralInfoWrapper,
+	StyledCartPriceStyled,
+	StyledCartQuantityStyled,
 } from './cart-general-info.styles';
 
 import UserCart from '@utils/interfaces/user-cart.interface';
@@ -16,14 +16,14 @@ const CartGeneralInfo = ({ userCart }: CartGeneralInfoProps) => {
 	const price = getCartPrice(userCart);
 
 	return (
-		<CartGeneralInfoWrapper>
-			<CartGeneralInfoText>
-				Всего пицц: <CartQuantityStyled>{quantity}</CartQuantityStyled>
-			</CartGeneralInfoText>
-			<CartGeneralInfoText>
-				Сумма заказа: <CartPriceStyled>{price}</CartPriceStyled>
-			</CartGeneralInfoText>
-		</CartGeneralInfoWrapper>
+		<StyledCartGeneralInfoWrapper>
+			<StyledCartGeneralInfoText>
+				Всего пицц: <StyledCartQuantityStyled>{quantity}</StyledCartQuantityStyled>
+			</StyledCartGeneralInfoText>
+			<StyledCartGeneralInfoText>
+				Сумма заказа: <StyledCartPriceStyled>{price}</StyledCartPriceStyled>
+			</StyledCartGeneralInfoText>
+		</StyledCartGeneralInfoWrapper>
 	);
 };
 

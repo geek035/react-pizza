@@ -1,10 +1,10 @@
 import CartItemCounter from './CartItemCounter';
 import CartItemInfo from './CartItemInfo';
 import {
-	CartItemClearButton,
-	CartItemPrice,
-	CartItemToolWrapper,
-	CartItemWrapper,
+	StyledCartItemClearButton,
+	StyledCartItemPrice,
+	StyledCartItemToolWrapper,
+	StyledCartItemWrapper,
 } from './cart-item.styles';
 import CrossIcon from '@assets/icons/cross-icon.svg';
 
@@ -18,16 +18,16 @@ const CartItem = ({ pizzaProduct }: CartItemsProps) => {
 	const priceSum = Math.floor(pizzaProduct.quantity * pizzaProduct.price);
 
 	return (
-		<CartItemWrapper>
+		<StyledCartItemWrapper>
 			<CartItemInfo pizzaProduct={pizzaProduct} />
-			<CartItemToolWrapper>
+			<StyledCartItemToolWrapper>
 				<CartItemCounter pizzaProduct={pizzaProduct} />
-				<CartItemPrice>{priceSum} ₽</CartItemPrice>
-				<CartItemClearButton>
+				<StyledCartItemPrice>{priceSum} ₽</StyledCartItemPrice>
+				<StyledCartItemClearButton>
 					<CrossIcon />
-				</CartItemClearButton>
-			</CartItemToolWrapper>
-		</CartItemWrapper>
+				</StyledCartItemClearButton>
+			</StyledCartItemToolWrapper>
+		</StyledCartItemWrapper>
 	);
 };
 

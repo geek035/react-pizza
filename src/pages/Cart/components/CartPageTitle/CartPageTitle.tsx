@@ -1,8 +1,8 @@
 import {
-	CartHeader,
-	CartTitle,
-	CartToolButton,
 	StyledCanIcon,
+	StyledCartHeader,
+	StyledCartTitle,
+	StyledCartToolButton,
 	StyledShoppingCartIcon,
 } from './cart-page-title.styles';
 
@@ -14,14 +14,14 @@ type CartPageTitleProps = {
 
 const CartPageTitle = ({ userCart }: CartPageTitleProps) => {
 	return (
-		<CartTitle>
-			<CartHeader>
+		<StyledCartTitle>
+			<StyledCartHeader>
 				<StyledShoppingCartIcon /> Корзина
-			</CartHeader>
-			<CartToolButton>
+			</StyledCartHeader>
+			<StyledCartToolButton>
 				<StyledCanIcon /> Очистить корзину
-			</CartToolButton>
-		</CartTitle>
+			</StyledCartToolButton>
+		</StyledCartTitle>
 	);
 };
 

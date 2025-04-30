@@ -4,7 +4,7 @@ import styled from 'styled-components';
 
 import screenBreackpoints from '@utils/styles/screnn-sizes';
 
-export const CartTitle = styled.div`
+export const StyledCartTitle = styled.div`
 	display: flex;
 	justify-content: space-between;
 
@@ -13,7 +13,7 @@ export const CartTitle = styled.div`
 	border-bottom: solid 1px #f4f4f4;
 `;
 
-export const CartHeader = styled.h2`
+export const StyledCartHeader = styled.h2`
 	display: flex;
 	gap: 17px;
 
@@ -22,7 +22,7 @@ export const CartHeader = styled.h2`
 	font-weight: 700;
 `;
 
-export const CartToolButton = styled.button`
+export const StyledCartToolButton = styled.button`
 	color: #b6b6b6;
 	display: flex;
 	align-items: center;

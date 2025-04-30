@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const Toolbar = styled.div`
+export const StyledToolbar = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;

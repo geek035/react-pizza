@@ -1,13 +1,13 @@
 import {
-	AlignItemsSpan,
-	CartButton,
-	CartLink,
-	DescriptionLogo,
-	DividerItemsSpan,
-	Header,
-	HeaderLinkWrapper,
-	TextLogo,
-	TextLogoWrapper,
+	StyledAlignItemsSpan,
+	StyledCartButton,
+	StyledCartLink,
+	StyledDescriptionLogo,
+	StyledDividerItemsSpan,
+	StyledHeader,
+	StyledHeaderLinkWrapper,
+	StyledTextLogo,
+	StyledTextLogoWrapper,
 } from './header.styles';
 import AppLogo from '@assets/icons/logo.svg';
 import ShoppingCart from '@assets/icons/shopping-cart.svg';
@@ -22,27 +22,27 @@ const AppHeader = ({ goodsQuntity, orderPrice }: HeaderProps) => {
 	const location = useLocation();
 
 	return (
-		<Header>
-			<HeaderLinkWrapper to='/'>
+		<StyledHeader>
+			<StyledHeaderLinkWrapper to='/'>
 				<AppLogo />
-				<TextLogoWrapper>
-					<TextLogo>React pizza</TextLogo>
-					<DescriptionLogo>самая вкусная пицца во вселенной</DescriptionLogo>
-				</TextLogoWrapper>
-			</HeaderLinkWrapper>
+				<StyledTextLogoWrapper>
+					<StyledTextLogo>React pizza</StyledTextLogo>
+					<StyledDescriptionLogo>самая вкусная пицца во вселенной</StyledDescriptionLogo>
+				</StyledTextLogoWrapper>
+			</StyledHeaderLinkWrapper>
 
 			{!location.pathname.includes('cart') && (
-				<CartLink to='/cart'>
-					<CartButton $size='md'>
-						<DividerItemsSpan>{orderPrice} ₽</DividerItemsSpan>
+				<StyledCartLink to='/cart'>
+					<StyledCartButton $size='md'>
+						<StyledDividerItemsSpan>{orderPrice} ₽</StyledDividerItemsSpan>
 						{/* <AppVerticalDider /> */}
-						<AlignItemsSpan>
+						<StyledAlignItemsSpan>
 							<ShoppingCart /> {goodsQuntity}
-						</AlignItemsSpan>
-					</CartButton>
-				</CartLink>
+						</StyledAlignItemsSpan>
+					</StyledCartButton>
+				</StyledCartLink>
 			)}
-		</Header>
+		</StyledHeader>
 	);
 };
 

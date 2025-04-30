@@ -1,9 +1,9 @@
 import {
-	CartItemInfoDescription,
-	CartItemInfoImage,
-	CartItemInfoText,
-	CartItemInfoTitle,
-	CartItemInfoWrapper,
+	StyledCartItemInfoDescription,
+	StyledCartItemInfoImage,
+	StyledCartItemInfoText,
+	StyledCartItemInfoTitle,
+	StyledCartItemInfoWrapper,
 } from './cart-item-info.styles';
 
 import UserCart from '@utils/interfaces/user-cart.interface';
@@ -14,15 +14,15 @@ type CartItemInfoProps = {
 
 const CartItemInfo = ({ pizzaProduct }: CartItemInfoProps) => {
 	return (
-		<CartItemInfoWrapper>
-			<CartItemInfoImage src={pizzaProduct.image} alt={pizzaProduct.name} />
-			<CartItemInfoText>
-				<CartItemInfoTitle>{pizzaProduct.name}</CartItemInfoTitle>
-				<CartItemInfoDescription>
+		<StyledCartItemInfoWrapper>
+			<StyledCartItemInfoImage src={pizzaProduct.image} alt={pizzaProduct.name} />
+			<StyledCartItemInfoText>
+				<StyledCartItemInfoTitle>{pizzaProduct.name}</StyledCartItemInfoTitle>
+				<StyledCartItemInfoDescription>
 					{pizzaProduct.dough.name}, {pizzaProduct.size.name}
-				</CartItemInfoDescription>
-			</CartItemInfoText>
-		</CartItemInfoWrapper>
+				</StyledCartItemInfoDescription>
+			</StyledCartItemInfoText>
+		</StyledCartItemInfoWrapper>
 	);
 };
 

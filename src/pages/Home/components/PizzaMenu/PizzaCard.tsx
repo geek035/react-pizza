@@ -1,10 +1,10 @@
 import {
-	Card,
-	PizzaCardToogleItems,
-	PizzaImage,
-	PizzaInfo,
-	PizzaName,
-	PizzaPrice,
+	StyledCard,
+	StyledPizzaCardToogleItems,
+	StyledPizzaImage,
+	StyledPizzaInfo,
+	StyledPizzaName,
+	StyledPizzaPrice,
 } from './pizza-card.styles';
 
 import AppButton from '@components/ui/AppButton';
@@ -29,10 +29,10 @@ const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 	const pizzaPrice = getPizzaCost({ id: 1, dough: 101, size: 201 });
 
 	return (
-		<Card>
-			<PizzaImage src={pizzaProduct.image} alt={pizzaProduct.name} />
-			<PizzaName>{pizzaProduct.name}</PizzaName>
-			<PizzaCardToogleItems>
+		<StyledCard>
+			<StyledPizzaImage src={pizzaProduct.image} alt={pizzaProduct.name} />
+			<StyledPizzaName>{pizzaProduct.name}</StyledPizzaName>
+			<StyledPizzaCardToogleItems>
 				<AppToggleGroup value={pizzaProduct.dough[0]} onChange={() => null}>
 					{doughList.map((dough) => (
 						<AppToggleButton
@@ -58,12 +58,12 @@ const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 						</AppToggleButton>
 					))}
 				</AppToggleGroup>
-			</PizzaCardToogleItems>
-			<PizzaInfo>
-				<PizzaPrice>от {pizzaPrice} ₽</PizzaPrice>
+			</StyledPizzaCardToogleItems>
+			<StyledPizzaInfo>
+				<StyledPizzaPrice>от {pizzaPrice} ₽</StyledPizzaPrice>
 				<AppButton $counter={inCartCount}>+ Добавить</AppButton>
-			</PizzaInfo>
-		</Card>
+			</StyledPizzaInfo>
+		</StyledCard>
 	);
 };
 

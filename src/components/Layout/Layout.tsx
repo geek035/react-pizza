@@ -1,14 +1,14 @@
-import { AppWrapper } from './layout.styles';
+import { StyledAppWrapper } from './layout.styles';
 import { Outlet } from 'react-router';
 
 import AppHeader from '@components/Header';
 
 const Layout = () => {
 	return (
-		<AppWrapper>
+		<StyledAppWrapper>
 			<AppHeader orderPrice={520} goodsQuntity={3}></AppHeader>
 			<Outlet />
-		</AppWrapper>
+		</StyledAppWrapper>
 	);
 };
 
