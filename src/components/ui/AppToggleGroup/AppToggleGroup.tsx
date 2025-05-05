@@ -1,31 +1,47 @@
-import { AppToggleButtonProps } from '../AppToggleButton';
-import { StyledToggleGroup } from './AppToggleGroup.styled';
-import React, { ReactElement, ReactNode, cloneElement } from 'react';
+import { AppToggleButton } from './AppToggleButton';
+import { StyledToggleGroup, StyledToggleGroupRow } from './AppToggleGroup.styled';
+import { Picklist } from '@api/models';
+import React from 'react';
 
-export type AppToggleGroupProps = React.HTMLProps<HTMLUListElement> & {
-	children: ReactNode;
-	value: unknown;
+type AppToggleGroupItems = {
+	name: string;
+	value: number;
+};
+
+export type AppToggleGroupProps<T extends AppToggleGroupItems = Picklist> = {
+	active: T | number;
+	availableItems: T[] | number[];
+	items: T[];
 	onChange: (e: React.MouseEvent<HTMLButtonElement>, value: unknown) => void;
 };
 
-export const AppToggleGroup = ({ children, onChange, value, ...defaultProps }: AppToggleGroupProps) => {
+export const AppToggleGroup = ({
+	active,
+	items,
+	availableItems,
+	onChange,
+}: AppToggleGroupProps) => {
 	return (
-		<StyledToggleGroup {...defaultProps}>
-			{React.Children.map(children, (child) => {
-				if (!React.isValidElement(child)) return child;
-
-				const toggleButton = child as ReactElement<AppToggleButtonProps>;
-
-				if (toggleButton.props.$disabled) return child;
-
-				const childValue = toggleButton.props.value;
-				const isActive = childValue === value;
-
-				return cloneElement(toggleButton, {
-					$active: isActive,
-					onClick: (e) => onChange(e, value),
-				});
-			})}
+		<StyledToggleGroup>
+			{items.map((item) => (
+				<StyledToggleGroupRow>
+					<AppToggleButton
+						item={item}
+						$active={item.value === active}
+						$disabled={
+							!Boolean(
+								availableItems.find((availableItem) =>
+									typeof availableItem === 'number'
+										? availableItem === item.value
+										: availableItem.value === item.value
+								)
+							)
+						}
+					>
+						{item.name}
+					</AppToggleButton>
+				</StyledToggleGroupRow>
+			))}
 		</StyledToggleGroup>
 	);
 };

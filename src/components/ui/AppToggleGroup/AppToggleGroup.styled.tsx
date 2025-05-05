@@ -11,3 +11,7 @@ export const StyledToggleGroup = styled.ul`
 		flex-wrap: nowrap;
 	}
 `;
+
+export const StyledToggleGroupRow = styled.li`
+	width: 100%;
+`;

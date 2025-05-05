@@ -14,8 +14,8 @@ import {
 } from '@api/PizzaService';
 
 import { AppButton } from '@components/ui/AppButton';
-import { AppToggleButton } from '@components/ui/AppToggleButton';
 import { AppToggleGroup } from '@components/ui/AppToggleGroup';
+import { AppToggleButton } from '@components/ui/AppToggleGroup/AppToggleButton';
 
 export type PizzaCardProps = {
 	pizzaProduct: PizzaMenuProduct;
@@ -32,31 +32,19 @@ export const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 			<StyledPizzaImage src={pizzaProduct.image} alt={pizzaProduct.name} />
 			<StyledPizzaName>{pizzaProduct.name}</StyledPizzaName>
 			<StyledPizzaCardToogleItems>
-				<AppToggleGroup value={pizzaProduct.dough[0]} onChange={() => null}>
-					{doughList.map((dough) => (
-						<AppToggleButton
-							key={dough.id}
-							value={dough.value}
-							$active={pizzaProduct.dough[0] === dough.value}
-							$disabled={!pizzaProduct.dough.includes(dough.value)}
-						>
-							{dough.name}
-						</AppToggleButton>
-					))}
-				</AppToggleGroup>
+				<AppToggleGroup
+					active={pizzaProduct.dough[0]}
+					items={doughList}
+					availableItems={pizzaProduct.dough}
+					onChange={() => null}
+				/>
 
-				<AppToggleGroup value={pizzaProduct.sizes[0]} onChange={() => null}>
-					{sizesList.map((size) => (
-						<AppToggleButton
-							key={size.id}
-							value={size.value}
-							$active={pizzaProduct.sizes[0] === size.value}
-							$disabled={!pizzaProduct.sizes.includes(size.value)}
-						>
-							{size.name}
-						</AppToggleButton>
-					))}
-				</AppToggleGroup>
+				<AppToggleGroup
+					active={pizzaProduct.sizes[0]}
+					items={sizesList}
+					availableItems={pizzaProduct.sizes}
+					onChange={() => null}
+				/>
 			</StyledPizzaCardToogleItems>
 			<StyledPizzaInfo>
 				<StyledPizzaPrice>от {pizzaPrice} ₽</StyledPizzaPrice>
