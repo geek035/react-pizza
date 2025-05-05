@@ -8,17 +8,17 @@ import {
 	StyledHeaderLinkWrapper,
 	StyledTextLogo,
 	StyledTextLogoWrapper,
-} from './header.styles';
+} from './Header.styled';
 import AppLogo from '@assets/icons/logo.svg';
 import ShoppingCart from '@assets/icons/shopping-cart.svg';
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 
 type HeaderProps = {
 	orderPrice: number;
 	goodsQuntity: number;
 };
 
-const AppHeader = ({ goodsQuntity, orderPrice }: HeaderProps) => {
+export const AppHeader = ({ goodsQuntity, orderPrice }: HeaderProps) => {
 	const location = useLocation();
 
 	return (
@@ -45,5 +45,3 @@ const AppHeader = ({ goodsQuntity, orderPrice }: HeaderProps) => {
 		</StyledHeader>
 	);
 };
-
-export default AppHeader;

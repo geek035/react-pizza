@@ -1,10 +1,8 @@
-import { StyledCartWrapper } from './cart.styles';
-import EmptyUserCart from './components/EmptyUserCart';
-import ShoppingUserCart from './components/ShoppingUserCart';
+import { StyledCartWrapper } from './Cart.styled';
+import { EmptyUserCart, ShoppingUserCart } from './components';
+import { getUserCart } from '@api/CartService';
 
-import { getUserCart } from '@utils/api/cart-service';
-
-const Cart = () => {
+export const Cart = () => {
 	const userCart = getUserCart();
 
 	return (
@@ -13,5 +11,3 @@ const Cart = () => {
 		</StyledCartWrapper>
 	);
 };
-
-export default Cart;

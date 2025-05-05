@@ -1,16 +1,14 @@
-import { StyledToggleButton, StyledToggleButtonProps } from './toggle-button.styles';
+import { StyledToggleButton, StyledToggleButtonProps } from './AppToggleButton.styled';
 
 export type AppToggleButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
 	StyledToggleButtonProps & {
 		value: unknown;
 	};
 
-const AppToggleButton = ({ children, value, $disabled, ...defaultProps }: AppToggleButtonProps) => {
+export const AppToggleButton = ({ children, value, $disabled, ...defaultProps }: AppToggleButtonProps) => {
 	return (
 		<StyledToggleButton disabled={$disabled} $disabled={$disabled} {...defaultProps}>
 			{children}
 		</StyledToggleButton>
 	);
 };
-
-export default AppToggleButton;

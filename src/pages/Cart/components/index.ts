@@ -1,2 +1,3 @@
-export { default as EmptyUserCart } from './EmptyUserCart';
-export { default as ShoppingUserCart } from './ShoppingUserCart';
+export { EmptyUserCart } from './EmptyUserCart';
+export { ShoppingUserCart } from './ShoppingUserCart';
+export type { ShoppingUserCartProps } from './ShoppingUserCart';

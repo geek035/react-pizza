@@ -1,16 +1,16 @@
-import { StyledBackButtonText, StyledCartToolWrapper } from './cart-tools.styles';
+import { StyledBackButtonText, StyledCartToolWrapper } from './CartTools.styled';
 import PathIcon from '@assets/icons/path-icon.svg';
 import { Link } from 'react-router';
 
-import AppButton from '@components/ui/AppButton/AppButton';
+import { AppButton } from '@components/ui/AppButton';
 
 import UserCart from '@utils/interfaces/user-cart.interface';
 
-type CartToolsProps = {
+export type CartToolsProps = {
 	userCart: UserCart[];
 };
 
-const CartTools = ({ userCart }: CartToolsProps) => {
+export const CartTools = ({ userCart }: CartToolsProps) => {
 	return (
 		<StyledCartToolWrapper>
 			<Link to='/'>
@@ -24,5 +24,3 @@ const CartTools = ({ userCart }: CartToolsProps) => {
 		</StyledCartToolWrapper>
 	);
 };
-
-export default CartTools;

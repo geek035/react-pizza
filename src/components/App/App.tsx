@@ -1,16 +1,15 @@
+import { GlobalStyles } from '@styles/GlobalStyles';
+import { ResetStyles } from '@styles/ResetStyles';
+import { theme } from '@styles/theme';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { ThemeProvider } from 'styled-components';
 
-import Cart from '@pages/Cart';
-import Home from '@pages/Home';
+import { Cart } from '@pages/Cart';
+import { Home } from '@pages/Home';
 
-import Layout from '@components/Layout';
+import { Layout } from '@components/Layout';
 
-import GlobalStyles from '@utils/styles/global';
-import ResetStyles from '@utils/styles/reset';
-import theme from '@utils/styles/theme';
-
-const App = () => {
+export const App = () => {
 	return (
 		<ThemeProvider theme={theme}>
 			<ResetStyles />
@@ -26,5 +25,3 @@ const App = () => {
 		</ThemeProvider>
 	);
 };
-
-export default App;

@@ -1,1 +1,2 @@
-export { default } from './CartPageTitle';
+export { CartPageTitle } from './CartPageTitle';
+export type { CartPageTitleProps } from './CartPageTitle';

@@ -3,7 +3,7 @@ import {
 	StyledMenuIcon,
 	StyledMenuItem,
 	StyledMenuWrapper,
-} from './dropdown-menu.styles';
+} from './AppDropdownMenu.styled';
 import { ReactNode } from 'react';
 
 type AppDropDownMenuStyleProps = {};
@@ -14,7 +14,7 @@ export type AppDropDownMenuProps = AppDropDownMenuStyleProps & {
 	children: ReactNode;
 };
 
-const AppDropDownMenu = ({ items, children, open }: AppDropDownMenuProps) => {
+export const AppDropDownMenu = ({ items, children, open }: AppDropDownMenuProps) => {
 	const selectedIndex = 0;
 
 	return (
@@ -33,5 +33,3 @@ const AppDropDownMenu = ({ items, children, open }: AppDropDownMenuProps) => {
 		</StyledMenuWrapper>
 	);
 };
-
-export default AppDropDownMenu;

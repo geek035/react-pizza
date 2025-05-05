@@ -4,15 +4,15 @@ import {
 	StyledCartTitle,
 	StyledCartToolButton,
 	StyledShoppingCartIcon,
-} from './cart-page-title.styles';
+} from './CartPageTitle.styled';
 
 import UserCart from '@utils/interfaces/user-cart.interface';
 
-type CartPageTitleProps = {
+export type CartPageTitleProps = {
 	userCart: UserCart[];
 };
 
-const CartPageTitle = ({ userCart }: CartPageTitleProps) => {
+export const CartPageTitle = ({ userCart }: CartPageTitleProps) => {
 	return (
 		<StyledCartTitle>
 			<StyledCartHeader>
@@ -24,5 +24,3 @@ const CartPageTitle = ({ userCart }: CartPageTitleProps) => {
 		</StyledCartTitle>
 	);
 };
-
-export default CartPageTitle;

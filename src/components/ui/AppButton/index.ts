@@ -1,1 +1,2 @@
-export { default } from './AppButton';
+export { AppButton } from './AppButton';
+export type { AppButtonProps } from './AppButton';

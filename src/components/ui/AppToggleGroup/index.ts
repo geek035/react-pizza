@@ -1,1 +1,2 @@
-export { default } from './AppToggleGroup';
+export { AppToggleGroup } from './AppToggleGroup';
+export type { AppToggleGroupProps } from './AppToggleGroup';

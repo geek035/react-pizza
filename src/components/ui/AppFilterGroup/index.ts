@@ -1,1 +1,1 @@
-export { default } from './AppFilterGroup';
+export { AppFilterGroup } from './AppFilterGroup';

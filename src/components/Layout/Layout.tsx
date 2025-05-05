@@ -1,9 +1,9 @@
-import { StyledAppWrapper } from './layout.styles';
+import { StyledAppWrapper } from './Layout.styled';
 import { Outlet } from 'react-router';
 
-import AppHeader from '@components/Header';
+import { AppHeader } from '@components/Header';
 
-const Layout = () => {
+export const Layout = () => {
 	return (
 		<StyledAppWrapper>
 			<AppHeader orderPrice={520} goodsQuntity={3}></AppHeader>

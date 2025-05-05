@@ -1,1 +1,2 @@
-export { default } from './AppDropDownMenu';
+export { AppDropDownMenu } from './AppDropDownMenu';
+export type { AppDropDownMenuProps } from './AppDropDownMenu';

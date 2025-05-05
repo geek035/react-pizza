@@ -1,1 +1,2 @@
-export { default } from './PizzaMenu';
+export { PizzaMenu } from './PizzaMenu';
+export type { PizzaMenuProps } from './PizzaMenu';

@@ -1,2 +1,2 @@
-export { default } from './AppToggleButton';
-export { AppToggleButtonProps } from './AppToggleButton';
+export { AppToggleButton } from './AppToggleButton';
+export type { AppToggleButtonProps } from './AppToggleButton';

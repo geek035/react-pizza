@@ -1,12 +1,12 @@
-import AppFilterButton from './FilterButton/AppFilterButton';
-import { StyledFilterGroup } from './filter-group.styles';
+import { AppFilterButton } from './AppFilterButton';
+import { StyledFilterGroup } from './AppFilterGroup.styled';
 
 type AppFilterGroupProps = React.HTMLProps<HTMLUListElement> & {
 	filters: string[];
 	activeIndex: number;
 };
 
-const AppFilterGroup = ({ filters, activeIndex, ...defaultProps }: AppFilterGroupProps) => {
+export const AppFilterGroup = ({ filters, activeIndex, ...defaultProps }: AppFilterGroupProps) => {
 	return (
 		<StyledFilterGroup {...defaultProps}>
 			{filters.map((filter, index) => (
@@ -17,5 +17,3 @@ const AppFilterGroup = ({ filters, activeIndex, ...defaultProps }: AppFilterGrou
 		</StyledFilterGroup>
 	);
 };
-
-export default AppFilterGroup;

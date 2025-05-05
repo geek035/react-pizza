@@ -1,14 +1,13 @@
-import PizzaCard from './PizzaCard';
-import PizzaMenuHeader from './PizzaMenuHeader';
-import { StyledPizzaMenuWrapper, StyledWrapper } from './pizza-menu.styles';
+import { PizzaCard } from '../PizzaCard';
+import { PizzaMenuHeader } from '../PizzaMenuHeader';
+import { StyledPizzaMenuWrapper, StyledWrapper } from './PizzaMenu.styled';
+import { getPizzaMenuProducts } from '@api/PizzaService';
 
-import { getPizzaMenuProducts } from '@utils/api/pizza-service';
-
-type PizzaMenuProps = {
+export type PizzaMenuProps = {
 	filterValue: string;
 };
 
-const PizzaMenu = ({ filterValue }: PizzaMenuProps) => {
+export const PizzaMenu = ({ filterValue }: PizzaMenuProps) => {
 	const pizzaProducts = [
 		...getPizzaMenuProducts(),
 		...getPizzaMenuProducts().map((item) => {
@@ -31,5 +30,3 @@ const PizzaMenu = ({ filterValue }: PizzaMenuProps) => {
 		</StyledWrapper>
 	);
 };
-
-export default PizzaMenu;

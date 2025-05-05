@@ -3,15 +3,15 @@ import {
 	StyledCartGeneralInfoWrapper,
 	StyledCartPriceStyled,
 	StyledCartQuantityStyled,
-} from './cart-general-info.styles';
+} from './CartGeneralInfo.styled';
 
 import UserCart from '@utils/interfaces/user-cart.interface';
 
-type CartGeneralInfoProps = {
+export type CartGeneralInfoProps = {
 	userCart: UserCart[];
 };
 
-const CartGeneralInfo = ({ userCart }: CartGeneralInfoProps) => {
+export const CartGeneralInfo = ({ userCart }: CartGeneralInfoProps) => {
 	const quantity = getPizzaQuantity(userCart);
 	const price = getCartPrice(userCart);
 
@@ -26,8 +26,6 @@ const CartGeneralInfo = ({ userCart }: CartGeneralInfoProps) => {
 		</StyledCartGeneralInfoWrapper>
 	);
 };
-
-export default CartGeneralInfo;
 
 function getPizzaQuantity(userCart: UserCart[]) {
 	let quantity = 0;

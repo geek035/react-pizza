@@ -1,5 +1,5 @@
 import { AppToggleButtonProps } from '../AppToggleButton';
-import { StyledToggleGroup } from './toggle-group.styles';
+import { StyledToggleGroup } from './AppToggleGroup.styled';
 import React, { ReactElement, ReactNode, cloneElement } from 'react';
 
 export type AppToggleGroupProps = React.HTMLProps<HTMLUListElement> & {
@@ -8,7 +8,7 @@ export type AppToggleGroupProps = React.HTMLProps<HTMLUListElement> & {
 	onChange: (e: React.MouseEvent<HTMLButtonElement>, value: unknown) => void;
 };
 
-const AppToggleGroup = ({ children, onChange, value, ...defaultProps }: AppToggleGroupProps) => {
+export const AppToggleGroup = ({ children, onChange, value, ...defaultProps }: AppToggleGroupProps) => {
 	return (
 		<StyledToggleGroup {...defaultProps}>
 			{React.Children.map(children, (child) => {
@@ -29,5 +29,3 @@ const AppToggleGroup = ({ children, onChange, value, ...defaultProps }: AppToggl
 		</StyledToggleGroup>
 	);
 };
-
-export default AppToggleGroup;

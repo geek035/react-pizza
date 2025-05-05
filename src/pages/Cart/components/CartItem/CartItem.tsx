@@ -1,20 +1,19 @@
-import CartItemCounter from './CartItemCounter';
-import CartItemInfo from './CartItemInfo';
+import { CartItemCounter } from '../CartItemCounter';
+import { CartItemInfo } from '../CartItemInfo';
 import {
 	StyledCartItemClearButton,
 	StyledCartItemPrice,
 	StyledCartItemToolWrapper,
 	StyledCartItemWrapper,
-} from './cart-item.styles';
+} from './CartItem.styled';
+import { UserCart } from '@api/CartService';
 import CrossIcon from '@assets/icons/cross-icon.svg';
 
-import UserCart from '@utils/interfaces/user-cart.interface';
-
-type CartItemsProps = {
+export type CartItemsProps = {
 	pizzaProduct: UserCart;
 };
 
-const CartItem = ({ pizzaProduct }: CartItemsProps) => {
+export const CartItem = ({ pizzaProduct }: CartItemsProps) => {
 	const priceSum = Math.floor(pizzaProduct.quantity * pizzaProduct.price);
 
 	return (
@@ -30,5 +29,3 @@ const CartItem = ({ pizzaProduct }: CartItemsProps) => {
 		</StyledCartItemWrapper>
 	);
 };
-
-export default CartItem;
