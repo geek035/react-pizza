@@ -9,6 +9,9 @@ export const StyledPizzaCardToogleItems = styled.ul`
 
 	padding: 7px 6px;
 
+	margin-top: 22px;
+	margin-bottom: 17px;
+
 	border-radius: 10px;
 	background-color: ${({ theme }) => theme.solidColors.lightBlue};
 `;
