@@ -16,7 +16,7 @@ export const StyledPizzaCardToogleItems = styled.ul`
 	background-color: ${({ theme }) => theme.solidColors.lightBlue};
 `;
 
-export const StyledCard = styled.div`
+export const StyledCard = styled.section`
 	display: flex;
 	flex-direction: column;
 	align-items: center;

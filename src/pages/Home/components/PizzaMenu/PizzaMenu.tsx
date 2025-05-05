@@ -20,11 +20,13 @@ export const PizzaMenu = ({ filterValue }: PizzaMenuProps) => {
 			<PizzaMenuHeader>{filterValue} пиццы</PizzaMenuHeader>
 			<StyledPizzaMenuWrapper>
 				{pizzaProducts.map((pizza) => (
-					<PizzaCard
-						key={pizza.id}
-						inCartCount={Math.floor(Math.random() * 10)}
-						pizzaProduct={pizza}
-					/>
+					<li>
+						<PizzaCard
+							key={pizza.id}
+							inCartCount={Math.floor(Math.random() * 10)}
+							pizzaProduct={pizza}
+						/>
+					</li>
 				))}
 			</StyledPizzaMenuWrapper>
 		</StyledWrapper>

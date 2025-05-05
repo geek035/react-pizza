@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const StyledPizzaMenuWrapper = styled.div`
+export const StyledPizzaMenuWrapper = styled.ul`
 	margin-top: 35px;
 
 	display: flex;
