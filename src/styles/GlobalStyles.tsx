@@ -40,6 +40,7 @@ export const GlobalStyles = createGlobalStyle`
 
   #root {
     display: flex;
+    justify-content: center;
     
     width: 100%;
     height: 100%;

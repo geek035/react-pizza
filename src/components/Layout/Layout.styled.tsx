@@ -15,6 +15,7 @@ export const StyledAppWrapper = styled.div`
 	}
 
 	@media screen and (min-width: ${screenBreackpoints.lg}) {
+		max-width: 1340px;
 		margin: 50px;
 	}
 `;
