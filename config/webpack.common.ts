@@ -10,6 +10,9 @@ const commonWebpackConfig: webpack.Configuration = {
 			'@components': path.resolve(__dirname, '../src/components/'),
 			'@pages': path.resolve(__dirname, '../src/pages/'),
 			'@utils': path.resolve(__dirname, '../src/utils/'),
+			'@assets': path.resolve(__dirname, '../src/assets/'),
+			'@api': path.resolve(__dirname, '../src/api/'),
+			'@styles': path.resolve(__dirname, '../src/styles'),
 		},
 	},
 	module: {
@@ -20,8 +23,17 @@ const commonWebpackConfig: webpack.Configuration = {
 				use: 'babel-loader',
 			},
 			{
-				test: /\.(png|svg|jpg|jpeg|gif)$/i,
+				test: /\.(png|jpg|jpeg|gif)$/i,
 				type: 'asset/resource',
+			},
+			{
+				test: /\.(woff|woff2|eot|ttf|otf)$/i,
+				type: 'asset/resource',
+			},
+			{
+				test: /\.svg$/,
+				issuer: /\.[jt]sx?$/,
+				use: ['@svgr/webpack'],
 			},
 		],
 	},

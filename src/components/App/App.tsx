@@ -1,7 +1,27 @@
-import styled from 'styled-components';
+import { GlobalStyles } from '@styles/GlobalStyles';
+import { ResetStyles } from '@styles/ResetStyles';
+import { theme } from '@styles/theme';
+import { BrowserRouter, Route, Routes } from 'react-router';
+import { ThemeProvider } from 'styled-components';
 
-const App = styled.h1`
-	color: #0065ff;
-`;
+import { Cart } from '@pages/Cart';
+import { Home } from '@pages/Home';
 
-export default App;
+import { Layout } from '@components/Layout';
+
+export const App = () => {
+	return (
+		<ThemeProvider theme={theme}>
+			<ResetStyles />
+			<GlobalStyles />
+			<BrowserRouter>
+				<Routes>
+					<Route path='/' element={<Layout />}>
+						<Route index element={<Home />} />
+						<Route path='cart' element={<Cart />} />
+					</Route>
+				</Routes>
+			</BrowserRouter>
+		</ThemeProvider>
+	);
+};

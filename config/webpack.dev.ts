@@ -7,11 +7,12 @@ import merge from 'webpack-merge';
 const devWebpackConfig: webpack.Configuration = merge(commonWebpackConfig, {
 	mode: 'development',
 	watch: true,
-	devtool: 'inline-source-map',
+	devtool: 'eval',
 	devServer: {
 		hot: true,
 		open: true,
 		compress: true,
+		historyApiFallback: true,
 	},
 	module: {
 		rules: [

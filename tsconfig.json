@@ -13,7 +13,10 @@
 		"paths": {
 			"@components/*": ["./src/components/*"],
 			"@pages/*": ["./src/pages/*"],
-			"@utils/*": ["./src/utils/*"]
+			"@utils/*": ["./src/utils/*"],
+			"@assets/*": ["./src/assets/*"],
+			"@api/*": ["./src/api/*"],
+			"@styles/*": ["./src/styles/*"],
 		}
 	},
 	"ts-node": {

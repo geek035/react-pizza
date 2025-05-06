@@ -26,6 +26,7 @@
 		"@commitlint/cli": "^19.8.0",
 		"@commitlint/config-conventional": "^19.8.0",
 		"@pmmmwh/react-refresh-webpack-plugin": "^0.5.16",
+		"@svgr/webpack": "^8.1.0",
 		"@trivago/prettier-plugin-sort-imports": "^5.2.2",
 		"@types/node": "^22.14.0",
 		"@types/react": "^19.1.0",
@@ -55,6 +56,7 @@
 	"dependencies": {
 		"react": "^19.1.0",
 		"react-dom": "^19.1.0",
+		"react-router": "^7.5.1",
 		"styled-components": "^6.1.17"
 	}
 }
