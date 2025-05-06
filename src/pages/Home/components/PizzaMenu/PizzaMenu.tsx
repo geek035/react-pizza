@@ -1,6 +1,6 @@
 import { PizzaCard } from '../PizzaCard';
 import { PizzaMenuHeader } from '../PizzaMenuHeader';
-import { StyledPizzaMenuWrapper, StyledWrapper } from './PizzaMenu.styled';
+import { StyledPizzaMenuList, StyledWrapper } from './PizzaMenu.styled';
 import { getPizzaMenuProducts } from '@api/PizzaService';
 
 export type PizzaMenuProps = {
@@ -18,7 +18,7 @@ export const PizzaMenu = ({ filterValue }: PizzaMenuProps) => {
 	return (
 		<StyledWrapper>
 			<PizzaMenuHeader>{filterValue} пиццы</PizzaMenuHeader>
-			<StyledPizzaMenuWrapper>
+			<StyledPizzaMenuList>
 				{pizzaProducts.map((pizza) => (
 					<li>
 						<PizzaCard
@@ -28,7 +28,7 @@ export const PizzaMenu = ({ filterValue }: PizzaMenuProps) => {
 						/>
 					</li>
 				))}
-			</StyledPizzaMenuWrapper>
+			</StyledPizzaMenuList>
 		</StyledWrapper>
 	);
 };
