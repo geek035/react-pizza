@@ -12,10 +12,11 @@ import {
 	getPizzaDoughPicklist,
 	getPizzaSizesPicklist,
 } from '@api/PizzaService';
+import { Picklist } from '@api/models';
+import { useEffect, useState } from 'react';
 
 import { AppButton } from '@components/ui/AppButton';
 import { AppToggleGroup } from '@components/ui/AppToggleGroup';
-import { AppToggleButton } from '@components/ui/AppToggleGroup/AppToggleButton';
 
 export type PizzaCardProps = {
 	pizzaProduct: PizzaMenuProduct;
@@ -23,9 +24,18 @@ export type PizzaCardProps = {
 };
 
 export const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
-	const doughList = getPizzaDoughPicklist();
-	const sizesList = getPizzaSizesPicklist();
-	const pizzaPrice = getPizzaCost({ id: 1, dough: 101, size: 201 });
+	const [doughList, setDoughList] = useState<Picklist[]>([]);
+	const [sizesList, setSizesList] = useState<Picklist[]>([]);
+
+	useEffect(() => {
+		const fetchPizzaCardPicklists = async () => {
+			const [dough, sizes] = await Promise.all([getPizzaDoughPicklist(), getPizzaSizesPicklist()]);
+			setDoughList(dough);
+			setSizesList(sizes);
+		};
+
+		fetchPizzaCardPicklists();
+	});
 
 	return (
 		<StyledCard>
@@ -47,7 +57,7 @@ export const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 				/>
 			</StyledPizzaCardToogleItems>
 			<StyledPizzaInfo>
-				<StyledPizzaPrice>от {pizzaPrice} ₽</StyledPizzaPrice>
+				<StyledPizzaPrice>от {360} ₽</StyledPizzaPrice>
 				<AppButton $counter={inCartCount}>+ Добавить</AppButton>
 			</StyledPizzaInfo>
 		</StyledCard>

@@ -1,5 +1,7 @@
 import { PizzaPriceIn } from './PizzaPriceIn';
 
-export const getPizzaCost = ({ id, dough, size }: PizzaPriceIn) => {
-	return 395;
+export const getPizzaCost = async ({ id, dough, size }: PizzaPriceIn): Promise<number> => {
+	return new Promise<number>((resolve) => {
+		setTimeout(() => resolve(365), 300);
+	});
 };
