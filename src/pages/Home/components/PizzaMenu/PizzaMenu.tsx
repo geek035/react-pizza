@@ -1,25 +1,14 @@
 import { PizzaCard } from '../PizzaCard';
 import { PizzaMenuHeader } from '../PizzaMenuHeader';
 import { StyledPizzaMenuList, StyledWrapper } from './PizzaMenu.styled';
-import { PizzaMenuProduct, getPizzaMenuProducts } from '@api/PizzaService';
-import { useEffect, useState } from 'react';
+import { PizzaMenuProduct } from '@api/PizzaService';
 
 export type PizzaMenuProps = {
 	filterValue: string;
+	pizzaProducts: PizzaMenuProduct[];
 };
 
-export const PizzaMenu = ({ filterValue }: PizzaMenuProps) => {
-	const [pizzaProducts, setPizzaProducts] = useState<PizzaMenuProduct[]>([]);
-
-	useEffect(() => {
-		const fetchPizzaProducts = async () => {
-			const response = await getPizzaMenuProducts();
-			setPizzaProducts(response);
-		};
-
-		fetchPizzaProducts();
-	});
-
+export const PizzaMenu = ({ filterValue, pizzaProducts }: PizzaMenuProps) => {
 	return (
 		<StyledWrapper>
 			<PizzaMenuHeader>{filterValue} пиццы</PizzaMenuHeader>
