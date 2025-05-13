@@ -57,7 +57,7 @@ export const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 				/>
 			</StyledPizzaCardToogleItems>
 			<StyledPizzaInfo>
-				<StyledPizzaPrice>от {360} ₽</StyledPizzaPrice>
+				<StyledPizzaPrice>от {pizzaProduct.price} ₽</StyledPizzaPrice>
 				<AppButton $counter={inCartCount}>+ Добавить</AppButton>
 			</StyledPizzaInfo>
 		</StyledCard>

@@ -11,6 +11,8 @@ export const pizzaMenuProducts = [
 		sizes: [201, 202, 203],
 		type: [301],
 		image: PizzaCheeseBurger,
+		price: 400,
+		rating: 1.0,
 	},
 	{
 		id: 1,
@@ -19,14 +21,18 @@ export const pizzaMenuProducts = [
 		sizes: [201],
 		type: [302],
 		image: PizzaCheese,
+		price: 360,
+		rating: 1.5,
 	},
 	{
 		id: 2,
-		name: 'Креветки по-азатски',
+		name: 'Креветки по-азиатски',
 		dough: [101],
 		sizes: [202],
 		type: [304],
 		image: PizzaAsianPrawn,
+		price: 450,
+		rating: 1.2,
 	},
 	{
 		id: 3,
@@ -35,5 +41,7 @@ export const pizzaMenuProducts = [
 		sizes: [201, 202, 203],
 		type: [301],
 		image: PizzaCheeseChicken,
+		price: 400,
+		rating: 1.3,
 	},
 ];

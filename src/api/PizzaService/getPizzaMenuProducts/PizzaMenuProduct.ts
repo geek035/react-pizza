@@ -5,4 +5,6 @@ export type PizzaMenuProduct = {
 	sizes: number[];
 	type: number[];
 	image: string;
+	price: number;
+	rating: number;
 };

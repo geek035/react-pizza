@@ -4,27 +4,36 @@ import {
 	StyledMenuItem,
 	StyledMenuWrapper,
 } from './AppDropdownMenu.styled';
-import { ReactNode } from 'react';
+import { ReactNode, useState } from 'react';
 
-type AppDropDownMenuStyleProps = {};
-
-export type AppDropDownMenuProps = AppDropDownMenuStyleProps & {
-	open: boolean;
+export type AppDropDownMenuProps = {
 	items: string[];
+	selected: string;
 	children: ReactNode;
+	onSelect: (item: string) => void;
 };
 
-export const AppDropDownMenu = ({ items, children, open }: AppDropDownMenuProps) => {
-	const selectedIndex = 0;
+export const AppDropDownMenu = ({ items, children, selected, onSelect }: AppDropDownMenuProps) => {
+	const [isOpen, setIsOpen] = useState(false);
+
+	function handleSelection(e: React.MouseEvent<HTMLLIElement>) {
+		const item = e.currentTarget.dataset.item;
+		onSelect(item);
+	}
 
 	return (
-		<StyledMenuWrapper>
-			<StyledMenuIcon $open={open} />
+		<StyledMenuWrapper onClick={() => setIsOpen(!isOpen)}>
+			<StyledMenuIcon $open={isOpen} />
 			{children}
-			{open && (
+			{isOpen && (
 				<StyledMenu>
-					{items.map((item, index) => (
-						<StyledMenuItem key={item} $selected={index === selectedIndex}>
+					{items.map((item) => (
+						<StyledMenuItem
+							data-item={item}
+							key={item}
+							onClick={handleSelection}
+							$selected={item === selected}
+						>
 							{item}
 						</StyledMenuItem>
 					))}

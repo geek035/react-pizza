@@ -2,17 +2,30 @@ import { StyledSelectedSorting, StyledSortingLabel, StyledToolbar } from './Home
 import { Picklist } from '@api/models';
 import { useState } from 'react';
 
+import { SortingPizzasValues } from '@pages/Home/lib';
+
 import { AppDropDownMenu } from '@components/ui/AppDropDownMenu';
 import { AppFilterGroup } from '@components/ui/AppFilterGroup';
 
-const sortingItems = ['популярности', 'по цене', 'по алфавиту'];
+const sortingItems = [
+	SortingPizzasValues.Populariry,
+	SortingPizzasValues.Price,
+	SortingPizzasValues.Alphabet,
+];
 
 export type HomeToolbarProps = {
 	filtersValues: Picklist[];
+	sortValue: string;
 	onFilterValueChange: (value: number) => void;
+	onSortingValueChange: (value: string) => void;
 };
 
-export const HomeToolbar = ({ filtersValues, onFilterValueChange }: HomeToolbarProps) => {
+export const HomeToolbar = ({
+	filtersValues,
+	sortValue,
+	onFilterValueChange,
+	onSortingValueChange,
+}: HomeToolbarProps) => {
 	const [activeIndex, setActiveIndex] = useState(0);
 
 	function handleFilterGroupChange(value: number, index: number) {
@@ -27,9 +40,13 @@ export const HomeToolbar = ({ filtersValues, onFilterValueChange }: HomeToolbarP
 				filters={filtersValues}
 				activeIndex={activeIndex}
 			></AppFilterGroup>
-			<AppDropDownMenu open={true} items={sortingItems}>
+			<AppDropDownMenu
+				selected={sortValue}
+				items={sortingItems}
+				onSelect={(item) => onSortingValueChange(item)}
+			>
 				<StyledSortingLabel>Сортировка по:</StyledSortingLabel>
-				<StyledSelectedSorting>{sortingItems[0]}</StyledSelectedSorting>
+				<StyledSelectedSorting>{sortValue}</StyledSelectedSorting>
 			</AppDropDownMenu>
 		</StyledToolbar>
 	);

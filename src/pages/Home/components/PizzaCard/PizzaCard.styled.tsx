@@ -6,6 +6,7 @@ export const StyledPizzaCardToogleItems = styled.ul`
 	gap: 7px;
 
 	width: 100%;
+	min-height: 85px;
 
 	padding: 7px 6px;
 
