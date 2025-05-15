@@ -11,15 +11,15 @@ import {
 } from './Header.styled';
 import AppLogo from '@assets/icons/logo.svg';
 import ShoppingCart from '@assets/icons/shopping-cart.svg';
+import { useCartContext } from '@context/CartContext';
 import { useLocation } from 'react-router';
 
-type HeaderProps = {
-	orderPrice: number;
-	goodsQuntity: number;
-};
-
-export const AppHeader = ({ goodsQuntity, orderPrice }: HeaderProps) => {
+export const AppHeader = () => {
 	const location = useLocation();
+	const userCart = useCartContext();
+
+	const orderPrice = userCart.list.reduce((sum, item) => sum + item.quantity * item.price, 0);
+	const goodsQuntity = userCart.list.reduce((sum, item) => sum + item.quantity, 0);
 
 	return (
 		<StyledHeader>
@@ -35,7 +35,6 @@ export const AppHeader = ({ goodsQuntity, orderPrice }: HeaderProps) => {
 				<StyledCartLink to='/cart'>
 					<StyledCartButton $size='md'>
 						<StyledDividerItemsSpan>{orderPrice} ₽</StyledDividerItemsSpan>
-						{/* <AppVerticalDider /> */}
 						<StyledAlignItemsSpan>
 							<ShoppingCart /> {goodsQuntity}
 						</StyledAlignItemsSpan>
