@@ -16,11 +16,6 @@ export type AppDropDownMenuProps = {
 export const AppDropDownMenu = ({ items, children, selected, onSelect }: AppDropDownMenuProps) => {
 	const [isOpen, setIsOpen] = useState(false);
 
-	function handleSelection(e: React.MouseEvent<HTMLLIElement>) {
-		const item = e.currentTarget.dataset.item;
-		onSelect(item);
-	}
-
 	return (
 		<StyledMenuWrapper onClick={() => setIsOpen(!isOpen)}>
 			<StyledMenuIcon $open={isOpen} />
@@ -28,12 +23,7 @@ export const AppDropDownMenu = ({ items, children, selected, onSelect }: AppDrop
 			{isOpen && (
 				<StyledMenu>
 					{items.map((item) => (
-						<StyledMenuItem
-							data-item={item}
-							key={item}
-							onClick={handleSelection}
-							$selected={item === selected}
-						>
+						<StyledMenuItem key={item} onClick={() => onSelect(item)} $selected={item === selected}>
 							{item}
 						</StyledMenuItem>
 					))}

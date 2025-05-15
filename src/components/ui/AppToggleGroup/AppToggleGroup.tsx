@@ -24,7 +24,7 @@ export const AppToggleGroup = ({
 	return (
 		<StyledToggleGroup>
 			{items.map((item) => (
-				<StyledToggleGroupRow>
+				<StyledToggleGroupRow key={item.id}>
 					<AppToggleButton
 						item={item}
 						$active={item.value === active}

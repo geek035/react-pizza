@@ -1,7 +1,10 @@
 import { SortingPizzasValues } from './sortingPizzasValues';
 import { PizzaMenuProduct } from '@api/PizzaService';
 
-export function sortPizzas(pizzaProduct: PizzaMenuProduct[], sortValue: string): void {
+export function sortPizzas(
+	pizzaProduct: PizzaMenuProduct[],
+	sortValue: string
+): PizzaMenuProduct[] {
 	switch (sortValue) {
 		case SortingPizzasValues.Alphabet:
 			pizzaProduct.sort((first, second) => first.name.localeCompare(second.name));
@@ -13,4 +16,6 @@ export function sortPizzas(pizzaProduct: PizzaMenuProduct[], sortValue: string):
 			pizzaProduct.sort((first, second) => second.rating - first.rating);
 			break;
 	}
+
+	return [...pizzaProduct];
 }

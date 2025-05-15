@@ -1,20 +1,15 @@
 import { PizzaCard } from '../PizzaCard';
-import { PizzaMenuHeader } from '../PizzaMenuHeader';
 import { StyledPizzaMenuList, StyledWrapper } from './PizzaMenu.styled';
-import { PizzaMenuProduct } from '@api/PizzaService';
+import { usePizzaProductsContext } from '@context/PizzaProductsContext';
 
-export type PizzaMenuProps = {
-	filterValue: string;
-	pizzaProducts: PizzaMenuProduct[];
-};
+export const PizzaMenu = () => {
+	const pizzaMenuState = usePizzaProductsContext();
 
-export const PizzaMenu = ({ filterValue, pizzaProducts }: PizzaMenuProps) => {
 	return (
 		<StyledWrapper>
-			<PizzaMenuHeader>{filterValue} пиццы</PizzaMenuHeader>
 			<StyledPizzaMenuList>
-				{pizzaProducts.map((pizza) => (
-					<li>
+				{pizzaMenuState.filtered.map((pizza) => (
+					<li key={pizza.id}>
 						<PizzaCard
 							key={pizza.id}
 							inCartCount={Math.floor(Math.random() * 10)}

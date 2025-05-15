@@ -1,53 +1,43 @@
-import { StyledSelectedSorting, StyledSortingLabel, StyledToolbar } from './HomeToolbar.styled';
+import { HomeFilterTool } from './HomeFilterTool';
+import { HomeSortingTool } from './HomeSortingTool';
+import {
+	StyledHomeHeader,
+	StyledHomeToolbar,
+	StyledHomeToolbarWrapper,
+} from './HomeToolbar.styled';
 import { Picklist } from '@api/models';
+import { usePizzaProductsContext } from '@context/PizzaProductsContext';
 import { useState } from 'react';
 
-import { SortingPizzasValues } from '@pages/Home/lib';
+import { FILTER_ALL_ID, FILTER_ALL_VALUE, SortingPizzasValues } from '@pages/Home/utils';
 
-import { AppDropDownMenu } from '@components/ui/AppDropDownMenu';
-import { AppFilterGroup } from '@components/ui/AppFilterGroup';
+export const HomeToolbar = () => {
+	const [filter, setFilterValue] = useState({
+		id: FILTER_ALL_ID,
+		value: FILTER_ALL_VALUE,
+		name: 'Все',
+	});
+	const [sorting, setSorting] = useState(SortingPizzasValues.Populariry as string);
+	const pizzaMenuState = usePizzaProductsContext();
 
-const sortingItems = [
-	SortingPizzasValues.Populariry,
-	SortingPizzasValues.Price,
-	SortingPizzasValues.Alphabet,
-];
+	function handleFilterValueChange(filterValue: Picklist) {
+		pizzaMenuState.dispatch({ type: 'filter', filter: filterValue.value });
+		setFilterValue(filterValue);
+	}
 
-export type HomeToolbarProps = {
-	filtersValues: Picklist[];
-	sortValue: string;
-	onFilterValueChange: (value: number) => void;
-	onSortingValueChange: (value: string) => void;
-};
-
-export const HomeToolbar = ({
-	filtersValues,
-	sortValue,
-	onFilterValueChange,
-	onSortingValueChange,
-}: HomeToolbarProps) => {
-	const [activeIndex, setActiveIndex] = useState(0);
-
-	function handleFilterGroupChange(value: number, index: number) {
-		setActiveIndex(index);
-		onFilterValueChange(value);
+	function handleSortingValueChange(sortingValue: string) {
+		pizzaMenuState.dispatch({ type: 'sort', sorting: sortingValue });
+		setSorting(sortingValue);
 	}
 
 	return (
-		<StyledToolbar>
-			<AppFilterGroup
-				onChange={(value, index) => handleFilterGroupChange(value, index)}
-				filters={filtersValues}
-				activeIndex={activeIndex}
-			></AppFilterGroup>
-			<AppDropDownMenu
-				selected={sortValue}
-				items={sortingItems}
-				onSelect={(item) => onSortingValueChange(item)}
-			>
-				<StyledSortingLabel>Сортировка по:</StyledSortingLabel>
-				<StyledSelectedSorting>{sortValue}</StyledSelectedSorting>
-			</AppDropDownMenu>
-		</StyledToolbar>
+		<StyledHomeToolbarWrapper>
+			<StyledHomeToolbar>
+				<HomeFilterTool filter={filter} onFilterChange={handleFilterValueChange} />
+				<HomeSortingTool sorting={sorting} onSortingChange={handleSortingValueChange} />
+			</StyledHomeToolbar>
+
+			<StyledHomeHeader>{filter.name} пиццы</StyledHomeHeader>
+		</StyledHomeToolbarWrapper>
 	);
 };
