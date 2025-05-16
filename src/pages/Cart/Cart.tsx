@@ -1,13 +1,13 @@
 import { StyledCartWrapper } from './Cart.styled';
 import { EmptyUserCart, ShoppingUserCart } from './components';
-import { getUserCart } from '@api/CartService';
+import { useCartContext } from '@context/CartContext';
 
 export const Cart = () => {
-	const userCart = getUserCart();
+	const userCart = useCartContext();
 
 	return (
 		<StyledCartWrapper>
-			{userCart.length > 0 ? <ShoppingUserCart userCart={userCart} /> : <EmptyUserCart />}
+			{userCart.list.length > 0 ? <ShoppingUserCart /> : <EmptyUserCart />}
 		</StyledCartWrapper>
 	);
 };

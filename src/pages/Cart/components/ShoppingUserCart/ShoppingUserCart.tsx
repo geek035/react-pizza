@@ -3,24 +3,21 @@ import { CartGeneralInfo } from '../CartPageGeneralInfo';
 import { CartPageTitle } from '../CartPageTitle';
 import { CartTools } from '../CartTools';
 import { StyledShoppingCartList, StyledShoppingCartWrapper } from './ShoppingUserCart.styled';
+import { useCartContext } from '@context/CartContext';
 
-import UserCart from '@utils/interfaces/user-cart.interface';
+export const ShoppingUserCart = () => {
+	const cart = useCartContext();
 
-export type ShoppingUserCartProps = {
-	userCart: UserCart[];
-};
-
-export const ShoppingUserCart = ({ userCart }: ShoppingUserCartProps) => {
 	return (
 		<StyledShoppingCartWrapper>
-			<CartPageTitle userCart={userCart} />
+			<CartPageTitle userCart={cart.list} />
 			<StyledShoppingCartList>
-				{userCart.map((item, index) => (
+				{cart.list.map((item, index) => (
 					<CartItem key={index} pizzaProduct={item} />
 				))}
 			</StyledShoppingCartList>
-			<CartGeneralInfo userCart={userCart} />
-			<CartTools userCart={userCart} />
+			<CartGeneralInfo userCart={cart.list} />
+			<CartTools userCart={cart.list} />
 		</StyledShoppingCartWrapper>
 	);
 };
