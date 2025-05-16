@@ -1,9 +1,12 @@
 import { PizzaCard } from '../PizzaCard';
 import { StyledPizzaMenuList, StyledWrapper } from './PizzaMenu.styled';
-import { usePizzaProductsContext } from '@context/PizzaProductsContext';
+import { usePizzaProductsContext } from '@context/PzzaProductsContext/PizzaProductsContext';
+
+import { usePizzaAttributes } from '@pages/Home/hooks';
 
 export const PizzaMenu = () => {
 	const pizzaMenuState = usePizzaProductsContext();
+	const [doughList, sizesList] = usePizzaAttributes();
 
 	return (
 		<StyledWrapper>
@@ -12,8 +15,9 @@ export const PizzaMenu = () => {
 					<li key={pizza.id}>
 						<PizzaCard
 							key={pizza.id}
-							inCartCount={Math.floor(Math.random() * 10)}
 							pizzaProduct={pizza}
+							doughList={doughList}
+							sizesList={sizesList}
 						/>
 					</li>
 				))}

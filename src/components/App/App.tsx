@@ -1,4 +1,4 @@
-import { CartProvider } from '@context/CartContext';
+import { CartProvider } from '@context/CartContext/CartContext';
 import { GlobalStyles } from '@styles/GlobalStyles';
 import { ResetStyles } from '@styles/ResetStyles';
 import { theme } from '@styles/theme';

@@ -1,37 +1,32 @@
+import { add } from './api/add';
+import { UserCartIn } from '@api/CartService';
 import { UserCart, getUserCart } from '@api/CartService/getUserCart';
-import { ReactNode, act, createContext, useContext, useEffect, useReducer } from 'react';
+import { ReactNode, createContext, useContext, useEffect, useReducer } from 'react';
 
-type CartState = {
-	list: UserCart[];
+type CartState = { list: UserCart[] };
+
+export type CartAction = { type: 'update'; payload: UserCart[] };
+
+export type CartApi = {
+	addToUserCart: (payload: UserCartIn) => void;
 };
 
-type CartAction = { type: 'get' } | { type: 'update'; payload: UserCart[] };
+type CartContextType = CartState & CartApi;
 
-type CartContextType = CartState & {
-	dispatch: React.Dispatch<CartAction>;
-};
+type CartProviderProps = { children: ReactNode };
+
+const initialState: CartState = { list: [] };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const initialState: CartState = {
-	list: [],
-};
-
 const reducer = (state: CartState, action: CartAction): CartState => {
 	switch (action.type) {
-		case 'get':
-			return { list: [] };
-
 		case 'update':
-			return { list: action.payload };
+			return { ...state, list: action.payload };
 
 		default:
 			throw new Error();
 	}
-};
-
-type CartProviderProps = {
-	children: ReactNode;
 };
 
 export const CartProvider = ({ children }: CartProviderProps) => {
@@ -46,7 +41,12 @@ export const CartProvider = ({ children }: CartProviderProps) => {
 		fetchCart();
 	}, []);
 
-	return <CartContext value={{ ...state, dispatch }}>{children}</CartContext>;
+	const contextValue: CartContextType = {
+		...state,
+		addToUserCart: (payload) => add(payload, dispatch),
+	};
+
+	return <CartContext value={contextValue}>{children}</CartContext>;
 };
 
 export const useCartContext = (): CartContextType => {

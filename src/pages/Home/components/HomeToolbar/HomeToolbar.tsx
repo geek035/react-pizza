@@ -6,7 +6,7 @@ import {
 	StyledHomeToolbarWrapper,
 } from './HomeToolbar.styled';
 import { Picklist } from '@api/models';
-import { usePizzaProductsContext } from '@context/PizzaProductsContext';
+import { usePizzaProductsContext } from '@context/PzzaProductsContext/PizzaProductsContext';
 import { useState } from 'react';
 
 import { FILTER_ALL_ID, FILTER_ALL_VALUE, SortingPizzasValues } from '@pages/Home/utils';

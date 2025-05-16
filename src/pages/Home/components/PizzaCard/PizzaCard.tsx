@@ -20,23 +20,11 @@ import { AppToggleGroup } from '@components/ui/AppToggleGroup';
 
 export type PizzaCardProps = {
 	pizzaProduct: PizzaMenuProduct;
-	inCartCount: number;
+	doughList: Picklist[];
+	sizesList: Picklist[];
 };
 
-export const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
-	const [doughList, setDoughList] = useState<Picklist[]>([]);
-	const [sizesList, setSizesList] = useState<Picklist[]>([]);
-
-	useEffect(() => {
-		const fetchPizzaCardPicklists = async () => {
-			const [dough, sizes] = await Promise.all([getPizzaDoughPicklist(), getPizzaSizesPicklist()]);
-			setDoughList(dough);
-			setSizesList(sizes);
-		};
-
-		fetchPizzaCardPicklists();
-	});
-
+export const PizzaCard = ({ pizzaProduct, doughList, sizesList }: PizzaCardProps) => {
 	return (
 		<StyledCard>
 			<StyledPizzaImage src={pizzaProduct.image} alt={pizzaProduct.name} />
@@ -58,7 +46,7 @@ export const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 			</StyledPizzaCardToogleItems>
 			<StyledPizzaInfo>
 				<StyledPizzaPrice>от {pizzaProduct.price} ₽</StyledPizzaPrice>
-				<AppButton $counter={inCartCount}>+ Добавить</AppButton>
+				<AppButton $counter={Math.floor(Math.random() * 10)}>+ Добавить</AppButton>
 			</StyledPizzaInfo>
 		</StyledCard>
 	);
