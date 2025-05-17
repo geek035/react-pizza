@@ -10,14 +10,14 @@ export const ShoppingUserCart = () => {
 
 	return (
 		<StyledShoppingCartWrapper>
-			<CartPageTitle userCart={cart.list} />
+			<CartPageTitle onClear={cart.clearUserCart} />
 			<StyledShoppingCartList>
 				{cart.list.map((item, index) => (
 					<CartItem key={index} pizzaProduct={item} />
 				))}
 			</StyledShoppingCartList>
 			<CartGeneralInfo userCart={cart.list} />
-			<CartTools userCart={cart.list} />
+			<CartTools />
 		</StyledShoppingCartWrapper>
 	);
 };

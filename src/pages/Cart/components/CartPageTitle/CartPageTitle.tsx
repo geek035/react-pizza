@@ -5,20 +5,19 @@ import {
 	StyledCartToolButton,
 	StyledShoppingCartIcon,
 } from './CartPageTitle.styled';
-
-import UserCart from '@utils/interfaces/user-cart.interface';
+import { UserCart } from '@api/CartService';
 
 export type CartPageTitleProps = {
-	userCart: UserCart[];
+	onClear: () => void;
 };
 
-export const CartPageTitle = ({ userCart }: CartPageTitleProps) => {
+export const CartPageTitle = ({ onClear }: CartPageTitleProps) => {
 	return (
 		<StyledCartTitle>
 			<StyledCartHeader>
 				<StyledShoppingCartIcon /> Корзина
 			</StyledCartHeader>
-			<StyledCartToolButton>
+			<StyledCartToolButton onClick={onClear}>
 				<StyledCanIcon /> Очистить корзину
 			</StyledCartToolButton>
 		</StyledCartTitle>

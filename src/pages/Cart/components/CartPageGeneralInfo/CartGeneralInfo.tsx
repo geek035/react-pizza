@@ -4,45 +4,30 @@ import {
 	StyledCartPriceStyled,
 	StyledCartQuantityStyled,
 } from './CartGeneralInfo.styled';
-
-import UserCart from '@utils/interfaces/user-cart.interface';
+import { UserCart } from '@api/CartService';
 
 export type CartGeneralInfoProps = {
 	userCart: UserCart[];
 };
 
 export const CartGeneralInfo = ({ userCart }: CartGeneralInfoProps) => {
-	const quantity = getPizzaQuantity(userCart);
-	const price = getCartPrice(userCart);
-
 	return (
 		<StyledCartGeneralInfoWrapper>
 			<StyledCartGeneralInfoText>
-				Всего пицц: <StyledCartQuantityStyled>{quantity}</StyledCartQuantityStyled>
+				Всего пицц:
+				<StyledCartQuantityStyled> {getPizzaQuantity(userCart)}</StyledCartQuantityStyled>
 			</StyledCartGeneralInfoText>
 			<StyledCartGeneralInfoText>
-				Сумма заказа: <StyledCartPriceStyled>{price}</StyledCartPriceStyled>
+				Сумма заказа: <StyledCartPriceStyled>{getCartPrice(userCart)}</StyledCartPriceStyled>
 			</StyledCartGeneralInfoText>
 		</StyledCartGeneralInfoWrapper>
 	);
 };
 
 function getPizzaQuantity(userCart: UserCart[]) {
-	let quantity = 0;
-
-	userCart.forEach((item) => {
-		quantity += item.quantity;
-	});
-
-	return quantity;
+	return userCart.reduce((sum, item) => sum + item.quantity, 0);
 }
 
 function getCartPrice(userCart: UserCart[]) {
-	let price = 0;
-
-	userCart.forEach((item) => {
-		price += Math.floor(item.quantity * item.price);
-	});
-
-	return price;
+	return userCart.reduce((sum, item) => sum + Math.floor(item.quantity * item.price), 0);
 }
