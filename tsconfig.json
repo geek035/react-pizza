@@ -17,6 +17,7 @@
 			"@assets/*": ["./src/assets/*"],
 			"@api/*": ["./src/api/*"],
 			"@styles/*": ["./src/styles/*"],
+			"@context/*": ["./src/context/*"],
 		}
 	},
 	"ts-node": {

@@ -1,11 +1,20 @@
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
-export const StyledToolbar = styled.div`
+export const StyledHomeToolbarWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+`;
+
+export const StyledHomeToolbar = styled.div`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	row-gap: 16px;
 	flex-wrap: wrap;
+`;
 
-	width: 100%;
+export const StyledHomeHeader = styled.h2`
+	font-size: 32px;
+	font-weight: 700;
 `;

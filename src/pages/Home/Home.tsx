@@ -1,14 +1,14 @@
-import { StyledHomeWrapper } from './Home.styled';
+import { HomeStyled } from './Home.styled';
 import { HomeToolbar, PizzaMenu } from './components';
+import { PizzaProductsProvider } from '@context/PzzaProductsContext/PizzaProductsContext';
 
 export const Home = () => {
-	const filterValue = 'Все';
-
 	return (
-		<StyledHomeWrapper>
-			<HomeToolbar />
-
-			<PizzaMenu filterValue={filterValue} />
-		</StyledHomeWrapper>
+		<PizzaProductsProvider>
+			<HomeStyled>
+				<HomeToolbar />
+				<PizzaMenu />
+			</HomeStyled>
+		</PizzaProductsProvider>
 	);
 };

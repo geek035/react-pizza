@@ -1,3 +1,4 @@
+import { screenBreackpoints } from '@styles/constants';
 import styled from 'styled-components';
 
 export const StyledPizzaMenuList = styled.ul`
@@ -5,10 +6,14 @@ export const StyledPizzaMenuList = styled.ul`
 
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-around;
-	row-gap: 35px;
-
+	gap: 35px;
+	row-gap: 65px;
 	width: 100%;
+	justify-content: space-around;
+
+	@media screen and (min-width: ${screenBreackpoints.xl}) {
+		justify-content: start;
+	}
 `;
 
 export const StyledWrapper = styled.div`

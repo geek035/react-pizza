@@ -1,5 +1,5 @@
 export type PizzaPriceIn = {
-	id: number;
+	productId: number;
 	dough: number;
 	size: number;
 };

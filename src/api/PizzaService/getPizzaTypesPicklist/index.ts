@@ -1,1 +1,1 @@
-export { getPizzaFiltersPicklist } from './getPizzaTypesPicklist';
+export { getPizzaTypesPicklist } from './getPizzaTypesPicklist';

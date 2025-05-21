@@ -1,3 +1,4 @@
+import { PizzaCardButton } from '../PizzaCardButton';
 import {
 	StyledCard,
 	StyledPizzaCardToogleItems,
@@ -6,26 +7,39 @@ import {
 	StyledPizzaName,
 	StyledPizzaPrice,
 } from './PizzaCard.styled';
-import {
-	PizzaMenuProduct,
-	getPizzaCost,
-	getPizzaDoughPicklist,
-	getPizzaSizesPicklist,
-} from '@api/PizzaService';
+import { UserCart, UserCartIn } from '@api/CartService';
+import { PizzaMenuProduct } from '@api/PizzaService';
+import { Picklist } from '@api/models';
+import { useCartContext } from '@context/CartContext';
+import { Dispatch, SetStateAction, useState } from 'react';
 
-import { AppButton } from '@components/ui/AppButton';
 import { AppToggleGroup } from '@components/ui/AppToggleGroup';
-import { AppToggleButton } from '@components/ui/AppToggleGroup/AppToggleButton';
 
 export type PizzaCardProps = {
 	pizzaProduct: PizzaMenuProduct;
-	inCartCount: number;
+	doughList: Picklist[];
+	sizesList: Picklist[];
 };
 
-export const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
-	const doughList = getPizzaDoughPicklist();
-	const sizesList = getPizzaSizesPicklist();
-	const pizzaPrice = getPizzaCost({ id: 1, dough: 101, size: 201 });
+export const PizzaCard = ({ pizzaProduct, doughList, sizesList }: PizzaCardProps) => {
+	const [sizeIndex, setSizeIndex] = useState(0);
+	const [doughIndex, setDoughIndex] = useState(0);
+	const cart = useCartContext();
+
+	function handleAddition() {
+		const payload: UserCartIn = {
+			dough: doughList.find((dough) => dough.value === pizzaProduct.dough[doughIndex]),
+			size: sizesList.find((size) => size.value === pizzaProduct.sizes[sizeIndex]),
+			productId: pizzaProduct.id,
+		};
+
+		cart.addToUserCart(payload);
+	}
+
+	function handleToggle(item: Picklist, list: number[], setter: Dispatch<SetStateAction<number>>) {
+		const index = list.findIndex((value) => item.value === value);
+		setter(index);
+	}
 
 	return (
 		<StyledCard>
@@ -33,23 +47,29 @@ export const PizzaCard = ({ pizzaProduct, inCartCount }: PizzaCardProps) => {
 			<StyledPizzaName>{pizzaProduct.name}</StyledPizzaName>
 			<StyledPizzaCardToogleItems>
 				<AppToggleGroup
-					active={pizzaProduct.dough[0]}
+					active={pizzaProduct.dough[doughIndex]}
 					items={doughList}
 					availableItems={pizzaProduct.dough}
-					onChange={() => null}
+					onChange={(dough) => handleToggle(dough, pizzaProduct.dough, setDoughIndex)}
 				/>
 
 				<AppToggleGroup
-					active={pizzaProduct.sizes[0]}
+					active={pizzaProduct.sizes[sizeIndex]}
 					items={sizesList}
 					availableItems={pizzaProduct.sizes}
-					onChange={() => null}
+					onChange={(size) => handleToggle(size, pizzaProduct.sizes, setSizeIndex)}
 				/>
 			</StyledPizzaCardToogleItems>
 			<StyledPizzaInfo>
-				<StyledPizzaPrice>от {pizzaPrice} ₽</StyledPizzaPrice>
-				<AppButton $counter={inCartCount}>+ Добавить</AppButton>
+				<StyledPizzaPrice>от {pizzaProduct.price} ₽</StyledPizzaPrice>
+				<PizzaCardButton onClick={handleAddition} $counter={countPizzas(cart.list, pizzaProduct)}>
+					+ Добавить
+				</PizzaCardButton>
 			</StyledPizzaInfo>
 		</StyledCard>
 	);
 };
+
+function countPizzas(cart: UserCart[], pizza: PizzaMenuProduct) {
+	return cart.reduce((count, item) => count + (item.productId === pizza.id ? item.quantity : 0), 0);
+}

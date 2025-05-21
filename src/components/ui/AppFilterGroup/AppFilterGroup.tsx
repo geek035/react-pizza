@@ -1,17 +1,21 @@
 import { AppFilterButton } from './AppFilterButton';
 import { StyledFilterGroup } from './AppFilterGroup.styled';
+import { Picklist } from '@api/models';
 
-type AppFilterGroupProps = React.HTMLProps<HTMLUListElement> & {
-	filters: string[];
+type AppFilterGroupProps = {
+	filters: Picklist[];
 	activeIndex: number;
+	onChange: (value: Picklist) => void;
 };
 
-export const AppFilterGroup = ({ filters, activeIndex, ...defaultProps }: AppFilterGroupProps) => {
+export const AppFilterGroup = ({ filters, activeIndex, onChange }: AppFilterGroupProps) => {
 	return (
-		<StyledFilterGroup {...defaultProps}>
+		<StyledFilterGroup>
 			{filters.map((filter, index) => (
-				<li key={filter}>
-					<AppFilterButton $active={index === activeIndex}>{filter}</AppFilterButton>
+				<li key={filter.id}>
+					<AppFilterButton onClick={() => onChange(filter)} $active={index === activeIndex}>
+						{filter.name}
+					</AppFilterButton>
 				</li>
 			))}
 		</StyledFilterGroup>

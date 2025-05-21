@@ -12,7 +12,7 @@ export type AppToggleGroupProps<T extends AppToggleGroupItems = Picklist> = {
 	active: T | number;
 	availableItems: T[] | number[];
 	items: T[];
-	onChange: (e: React.MouseEvent<HTMLButtonElement>, value: unknown) => void;
+	onChange: (value: T) => void;
 };
 
 export const AppToggleGroup = ({
@@ -24,9 +24,10 @@ export const AppToggleGroup = ({
 	return (
 		<StyledToggleGroup>
 			{items.map((item) => (
-				<StyledToggleGroupRow>
+				<StyledToggleGroupRow key={item.id}>
 					<AppToggleButton
 						item={item}
+						onClick={() => onChange(item)}
 						$active={item.value === active}
 						$disabled={
 							!Boolean(

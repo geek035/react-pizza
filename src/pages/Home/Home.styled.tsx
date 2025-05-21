@@ -1,7 +1,7 @@
 import { screenBreackpoints } from '@styles/constants';
 import styled from 'styled-components';
 
-export const StyledHomeWrapper = styled.main`
+export const HomeStyled = styled.main`
 	width: 100%;
 
 	padding: 8px;
@@ -11,6 +11,6 @@ export const StyledHomeWrapper = styled.main`
 	}
 
 	@media screen and (min-width: ${screenBreackpoints.lg}) {
-		padding: 40px 67px 96px 67px;
+		padding: 40px 48px 96px 67px;
 	}
 `;
