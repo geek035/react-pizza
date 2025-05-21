@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-export const StyledPizzaCardToogleItems = styled.ul`
+export const StyledPizzaCardToogleItems = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 7px;
@@ -17,7 +17,7 @@ export const StyledPizzaCardToogleItems = styled.ul`
 	background-color: ${({ theme }) => theme.solidColors.lightBlue};
 `;
 
-export const StyledCard = styled.section`
+export const StyledCard = styled.div`
 	display: flex;
 	flex-direction: column;
 	align-items: center;

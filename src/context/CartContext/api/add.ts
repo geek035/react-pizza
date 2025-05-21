@@ -1,10 +1,11 @@
-import { CartAction } from '../CartContext';
+import { CartState } from '../CartContext';
 import { UserCartIn, addToUserCart } from '@api/CartService';
+import { Dispatch, SetStateAction } from 'react';
 
-export function add(payload: UserCartIn, dispatch: React.Dispatch<CartAction>) {
+export function add(payload: UserCartIn, setState: Dispatch<SetStateAction<CartState>>) {
 	const fetchAdd = async () => {
 		const response = await addToUserCart(payload);
-		dispatch({ type: 'update', payload: response });
+		setState({ list: response });
 	};
 
 	fetchAdd();

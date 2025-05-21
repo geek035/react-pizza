@@ -4,6 +4,7 @@ export type ButtonVariants = 'primary' | 'secondary' | 'accent' | 'muted';
 
 export const buttonVariants: Record<ButtonVariants, RuleSet> = {
 	primary: css`
+		border: 1px solid;
 		color: ${({ theme }) => theme.solidColors.white};
 		background-color: ${({ theme }) => theme.colorsThemes.primary.default};
 

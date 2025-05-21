@@ -44,4 +44,14 @@ export const pizzaMenuProducts = [
 		price: 400,
 		rating: 1.3,
 	},
+	{
+		id: 4,
+		name: 'Сырный цыпленок',
+		dough: [101, 102],
+		sizes: [201, 202, 203],
+		type: [301],
+		image: PizzaCheeseChicken,
+		price: 400,
+		rating: 1.3,
+	},
 ];

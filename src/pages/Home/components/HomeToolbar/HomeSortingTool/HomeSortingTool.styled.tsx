@@ -10,5 +10,6 @@ export const StyledHomeSelectedSorting = styled.span`
 	font-size: 14px;
 	${({ theme }) => css`
 		border-bottom: 1px dotted ${theme.colorsThemes.primary.default};
+		color: ${theme.colorsThemes.primary.default};
 	`}
 `;

@@ -10,7 +10,7 @@ export function sortPizzas(
 			pizzaProduct.sort((first, second) => first.name.localeCompare(second.name));
 			break;
 		case SortingPizzasValues.Price:
-			pizzaProduct.sort((first, second) => second.price - first.price);
+			pizzaProduct.sort((first, second) => first.price - second.price);
 			break;
 		case SortingPizzasValues.Populariry:
 			pizzaProduct.sort((first, second) => second.rating - first.rating);

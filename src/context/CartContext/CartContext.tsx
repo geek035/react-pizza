@@ -6,11 +6,9 @@ import { ClearUserCartIn } from '@api/CartService/clearUserCart';
 import { UserCart, getUserCart } from '@api/CartService/getUserCart';
 import { PayForUserCart } from '@api/PaymentService/payForUserCart/PayForUserCartIn';
 import { OperationResponse } from '@api/models';
-import { ReactNode, createContext, useContext, useEffect, useReducer } from 'react';
+import { ReactNode, createContext, useContext, useEffect, useReducer, useState } from 'react';
 
-type CartState = { list: UserCart[] };
-
-export type CartAction = { type: 'update'; payload: UserCart[] };
+export type CartState = { list: UserCart[] };
 
 export type CartApi = {
 	addToUserCart: (payload: UserCartIn) => void;
@@ -26,23 +24,13 @@ const initialState: CartState = { list: [] };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
-const reducer = (state: CartState, action: CartAction): CartState => {
-	switch (action.type) {
-		case 'update':
-			return { ...state, list: action.payload };
-
-		default:
-			throw new Error();
-	}
-};
-
 export const CartProvider = ({ children }: CartProviderProps) => {
-	const [state, dispatch] = useReducer(reducer, initialState);
+	const [state, setState] = useState<CartState>(initialState);
 
 	useEffect(() => {
 		const fetchCart = async () => {
 			const response = await getUserCart();
-			dispatch({ type: 'update', payload: response });
+			setState({ list: response });
 		};
 
 		fetchCart();
@@ -50,9 +38,9 @@ export const CartProvider = ({ children }: CartProviderProps) => {
 
 	const contextValue: CartContextType = {
 		...state,
-		addToUserCart: (payload) => add(payload, dispatch),
-		clearUserCart: (payload) => clear(payload, dispatch),
-		payForUserCart: (payload) => pay(payload, dispatch),
+		addToUserCart: (payload) => add(payload, setState),
+		clearUserCart: (payload) => clear(payload, setState),
+		payForUserCart: (payload) => pay(payload, setState),
 	};
 
 	return <CartContext value={contextValue}>{children}</CartContext>;

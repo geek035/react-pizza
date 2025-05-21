@@ -1,10 +1,11 @@
-import { CartAction } from '../CartContext';
+import { CartState } from '../CartContext';
 import { ClearUserCartIn, clearUserCart } from '@api/CartService/clearUserCart';
+import { Dispatch, SetStateAction } from 'react';
 
-export function clear(payload: ClearUserCartIn, dispatch: React.Dispatch<CartAction>) {
+export function clear(payload: ClearUserCartIn, setState: Dispatch<SetStateAction<CartState>>) {
 	const fetchClear = async () => {
 		const response = await clearUserCart(payload);
-		dispatch({ type: 'update', payload: response });
+		setState({ list: response });
 	};
 
 	fetchClear();

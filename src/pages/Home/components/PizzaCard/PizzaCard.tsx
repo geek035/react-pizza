@@ -1,3 +1,4 @@
+import { PizzaCardButton } from '../PizzaCardButton';
 import {
 	StyledCard,
 	StyledPizzaCardToogleItems,
@@ -12,7 +13,6 @@ import { Picklist } from '@api/models';
 import { useCartContext } from '@context/CartContext';
 import { Dispatch, SetStateAction, useState } from 'react';
 
-import { AppButton } from '@components/ui/AppButton';
 import { AppToggleGroup } from '@components/ui/AppToggleGroup';
 
 export type PizzaCardProps = {
@@ -62,9 +62,9 @@ export const PizzaCard = ({ pizzaProduct, doughList, sizesList }: PizzaCardProps
 			</StyledPizzaCardToogleItems>
 			<StyledPizzaInfo>
 				<StyledPizzaPrice>от {pizzaProduct.price} ₽</StyledPizzaPrice>
-				<AppButton onClick={handleAddition} $counter={countPizzas(cart.list, pizzaProduct)}>
+				<PizzaCardButton onClick={handleAddition} $counter={countPizzas(cart.list, pizzaProduct)}>
 					+ Добавить
-				</AppButton>
+				</PizzaCardButton>
 			</StyledPizzaInfo>
 		</StyledCard>
 	);
