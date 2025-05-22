@@ -1,17 +1,19 @@
-import { usePizzaProductsContext } from '../../../../context/PzzaProductsContext';
 import { PizzaCard } from '../PizzaCard';
 import { StyledPizzaMenuList, StyledWrapper } from './PizzaMenu.styled';
 
+import { useAppSelector } from '@app/hooks';
+
 import { usePizzaAttributes } from '@pages/Home/hooks';
+import { selectFilteredProductsList } from '@pages/Home/pizzaProductsSlice';
 
 export const PizzaMenu = () => {
-	const pizzaMenuState = usePizzaProductsContext();
+	const filteredProducts = useAppSelector(selectFilteredProductsList);
 	const [doughList, sizesList] = usePizzaAttributes();
 
 	return (
 		<StyledWrapper>
 			<StyledPizzaMenuList>
-				{pizzaMenuState.filtered.map((pizza) => (
+				{filteredProducts.map((pizza) => (
 					<li key={pizza.id}>
 						<PizzaCard
 							key={pizza.id}

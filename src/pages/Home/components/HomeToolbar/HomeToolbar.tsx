@@ -1,4 +1,3 @@
-import { usePizzaProductsContext } from '../../../../context/PzzaProductsContext';
 import { HomeFilterTool } from './HomeFilterTool';
 import { HomeSortingTool } from './HomeSortingTool';
 import {
@@ -8,27 +7,30 @@ import {
 } from './HomeToolbar.styled';
 import { useState } from 'react';
 
+import { useAppDispatch } from '@app/hooks';
+
+import { filterProducts, sortProducts } from '@pages/Home/pizzaProductsSlice';
 import { FILTER_ALL_ID, FILTER_ALL_VALUE, SortingPizzasValues } from '@pages/Home/utils';
 
 import { Picklist } from '@api/models';
 
 export const HomeToolbar = () => {
+	const dispatch = useAppDispatch();
+	const [sorting, setSorting] = useState(SortingPizzasValues.Populariry);
 	const [filter, setFilterValue] = useState({
 		id: FILTER_ALL_ID,
 		value: FILTER_ALL_VALUE,
 		name: 'Все',
 	});
-	const [sorting, setSorting] = useState(SortingPizzasValues.Populariry as string);
-	const pizzaMenuState = usePizzaProductsContext();
 
 	function handleFilterValueChange(filterValue: Picklist) {
-		pizzaMenuState.dispatch({ type: 'filter', filter: filterValue.value });
 		setFilterValue(filterValue);
+		dispatch(filterProducts(filterValue.value));
 	}
 
-	function handleSortingValueChange(sortingValue: string) {
-		pizzaMenuState.dispatch({ type: 'sort', sorting: sortingValue });
+	function handleSortingValueChange(sortingValue: SortingPizzasValues) {
 		setSorting(sortingValue);
+		dispatch(sortProducts(sortingValue));
 	}
 
 	return (
