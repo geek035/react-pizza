@@ -1,10 +1,11 @@
-import { getPizzaTypesPicklist } from '@api/PizzaService';
-import { Picklist } from '@api/models';
 import { useEffect, useState } from 'react';
 
 import { FILTER_ALL_ID, FILTER_ALL_VALUE } from '@pages/Home/utils';
 
 import { AppFilterGroup } from '@components/ui/AppFilterGroup';
+
+import { getPizzaTypesPicklist } from '@api/PizzaService';
+import { Picklist } from '@api/models';
 
 type HomeFilterToolProps = {
 	filter: Picklist;

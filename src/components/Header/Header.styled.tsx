@@ -1,6 +1,7 @@
-import { screenBreackpoints } from '@styles/constants';
 import { Link } from 'react-router';
 import styled from 'styled-components';
+
+import { screenBreackpoints } from '@app/styles/constants';
 
 import { AppButton } from '@components/ui/AppButton';
 

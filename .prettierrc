@@ -6,7 +6,7 @@
 	"jsxSingleQuote": true,
 	"useTabs": true,
 	"plugins": ["@trivago/prettier-plugin-sort-imports"],
-	"importOrder": ["@pages/(.*)$", "@components/(.*)$", "@utils/(.*)$"],
+	"importOrder": ["@app/(.*)$", "@pages/(.*)$", "@components/(.*)$", "@api/(.*)$"],
 	"importOrderSeparation": true,
 	"importOrderSortSpecifiers": true
 }

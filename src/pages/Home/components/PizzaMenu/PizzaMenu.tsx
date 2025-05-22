@@ -1,6 +1,6 @@
+import { usePizzaProductsContext } from '../../../../context/PzzaProductsContext';
 import { PizzaCard } from '../PizzaCard';
 import { StyledPizzaMenuList, StyledWrapper } from './PizzaMenu.styled';
-import { usePizzaProductsContext } from '@context/PzzaProductsContext/PizzaProductsContext';
 
 import { usePizzaAttributes } from '@pages/Home/hooks';
 

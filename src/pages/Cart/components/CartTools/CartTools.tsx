@@ -1,8 +1,6 @@
+import { useCartContext } from '../../../../context/CartContext';
 import { StyledBackButtonText, StyledCartToolWrapper } from './CartTools.styled';
-import { UserCart } from '@api/CartService';
 import PathIcon from '@assets/icons/path-icon.svg';
-import { useCartContext } from '@context/CartContext';
-import { useContext } from 'react';
 import { Link } from 'react-router';
 
 import { AppButton } from '@components/ui/AppButton';

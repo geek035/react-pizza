@@ -1,12 +1,13 @@
 import { add } from './api/add';
 import { clear } from './api/clear';
 import { pay } from './api/pay';
+import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
+
 import { UserCartIn } from '@api/CartService';
 import { ClearUserCartIn } from '@api/CartService/clearUserCart';
 import { UserCart, getUserCart } from '@api/CartService/getUserCart';
 import { PayForUserCart } from '@api/PaymentService/payForUserCart/PayForUserCartIn';
 import { OperationResponse } from '@api/models';
-import { ReactNode, createContext, useContext, useEffect, useReducer, useState } from 'react';
 
 export type CartState = { list: UserCart[] };
 

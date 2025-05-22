@@ -1,6 +1,7 @@
-import { FilterButtonSizes } from '@components/ui/constants';
 import { StyledFilterButton } from './AppFilterButton.styled';
 import React from 'react';
+
+import { FilterButtonSizes } from '@components/ui/constants';
 
 export type AppFilterButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 	$size?: FilterButtonSizes;

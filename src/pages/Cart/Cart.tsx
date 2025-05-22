@@ -1,6 +1,6 @@
+import { useCartContext } from '../../context/CartContext';
 import { StyledCartWrapper } from './Cart.styled';
 import { EmptyUserCart, ShoppingUserCart } from './components';
-import { useCartContext } from '@context/CartContext';
 
 export const Cart = () => {
 	const userCart = useCartContext();

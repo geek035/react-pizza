@@ -1,4 +1,5 @@
 import { pizzaTypesPicklist } from './__mocks__';
+
 import { Picklist } from '@api/models';
 
 export const getPizzaTypesPicklist = async (): Promise<Picklist[]> => {

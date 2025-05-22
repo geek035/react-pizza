@@ -1,9 +1,9 @@
+import { useCartContext } from '../../../../context/CartContext';
 import { CartItem } from '../CartItem';
 import { CartGeneralInfo } from '../CartPageGeneralInfo';
 import { CartPageTitle } from '../CartPageTitle';
 import { CartTools } from '../CartTools';
 import { StyledShoppingCartList, StyledShoppingCartWrapper } from './ShoppingUserCart.styled';
-import { useCartContext } from '@context/CartContext';
 
 export const ShoppingUserCart = () => {
 	const cart = useCartContext();

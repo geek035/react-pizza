@@ -13,11 +13,9 @@
 		"paths": {
 			"@components/*": ["./src/components/*"],
 			"@pages/*": ["./src/pages/*"],
-			"@utils/*": ["./src/utils/*"],
 			"@assets/*": ["./src/assets/*"],
 			"@api/*": ["./src/api/*"],
-			"@styles/*": ["./src/styles/*"],
-			"@context/*": ["./src/context/*"],
+			"@app/*": ["./src/app/*"],
 		}
 	},
 	"ts-node": {

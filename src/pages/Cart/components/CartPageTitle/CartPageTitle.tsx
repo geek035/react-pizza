@@ -5,7 +5,6 @@ import {
 	StyledCartToolButton,
 	StyledShoppingCartIcon,
 } from './CartPageTitle.styled';
-import { UserCart } from '@api/CartService';
 
 export type CartPageTitleProps = {
 	onClear: () => void;

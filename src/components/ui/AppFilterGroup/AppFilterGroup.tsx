@@ -1,5 +1,6 @@
 import { AppFilterButton } from './AppFilterButton';
 import { StyledFilterGroup } from './AppFilterGroup.styled';
+
 import { Picklist } from '@api/models';
 
 type AppFilterGroupProps = {

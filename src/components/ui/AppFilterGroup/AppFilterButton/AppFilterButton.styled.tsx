@@ -1,6 +1,7 @@
 import { AppFilterButtonProps } from './AppFilterButton';
-import { borderRadius } from '@styles/constants';
 import styled, { css } from 'styled-components';
+
+import { borderRadius } from '@app/styles/constants';
 
 import { filterButtonSizes } from '@components/ui/constants';
 

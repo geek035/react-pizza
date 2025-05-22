@@ -1,3 +1,4 @@
+import { useCartContext } from '../../context/CartContext';
 import {
 	StyledAlignItemsSpan,
 	StyledCartButton,
@@ -11,7 +12,6 @@ import {
 } from './Header.styled';
 import AppLogo from '@assets/icons/logo.svg';
 import ShoppingCart from '@assets/icons/shopping-cart.svg';
-import { useCartContext } from '@context/CartContext/CartContext';
 import { useLocation } from 'react-router';
 
 export const AppHeader = () => {

@@ -1,3 +1,4 @@
+import { usePizzaProductsContext } from '../../../../context/PzzaProductsContext';
 import { HomeFilterTool } from './HomeFilterTool';
 import { HomeSortingTool } from './HomeSortingTool';
 import {
@@ -5,11 +6,11 @@ import {
 	StyledHomeToolbar,
 	StyledHomeToolbarWrapper,
 } from './HomeToolbar.styled';
-import { Picklist } from '@api/models';
-import { usePizzaProductsContext } from '@context/PzzaProductsContext/PizzaProductsContext';
 import { useState } from 'react';
 
 import { FILTER_ALL_ID, FILTER_ALL_VALUE, SortingPizzasValues } from '@pages/Home/utils';
+
+import { Picklist } from '@api/models';
 
 export const HomeToolbar = () => {
 	const [filter, setFilterValue] = useState({

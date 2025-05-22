@@ -9,11 +9,9 @@ const commonWebpackConfig: webpack.Configuration = {
 		alias: {
 			'@components': path.resolve(__dirname, '../src/components/'),
 			'@pages': path.resolve(__dirname, '../src/pages/'),
-			'@utils': path.resolve(__dirname, '../src/utils/'),
 			'@assets': path.resolve(__dirname, '../src/assets/'),
 			'@api': path.resolve(__dirname, '../src/api/'),
-			'@styles': path.resolve(__dirname, '../src/styles'),
-			'@context': path.resolve(__dirname, '../src/context'),
+			'@app': path.resolve(__dirname, '../src/app'),
 		},
 	},
 	module: {

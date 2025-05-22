@@ -1,7 +1,7 @@
-import { CartProvider } from '@context/CartContext/CartContext';
-import { GlobalStyles } from '@styles/GlobalStyles';
-import { ResetStyles } from '@styles/ResetStyles';
-import { theme } from '@styles/theme';
+import { CartProvider } from '../context/CartContext';
+import { GlobalStyles } from './styles/GlobalStyles';
+import { ResetStyles } from './styles/ResetStyles';
+import { theme } from './styles/theme';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { ThemeProvider } from 'styled-components';
 

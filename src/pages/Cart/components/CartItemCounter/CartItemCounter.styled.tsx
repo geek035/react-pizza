@@ -10,7 +10,7 @@ export const StyledCartItemCounterButton = styled.button`
 	height: 35px;
 
 	border-radius: 50%;
-	transfrom: border-color 0.5s ease-out;
+	transform: border-color 0.5s ease-out;
 
 	${({ theme }) => css`
 		border: 1px solid ${theme.colorsThemes.secondary.default};

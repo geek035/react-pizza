@@ -1,3 +1,4 @@
+import { useCartContext } from '../../../../context/CartContext';
 import { PizzaCardButton } from '../PizzaCardButton';
 import {
 	StyledCard,
@@ -7,13 +8,13 @@ import {
 	StyledPizzaName,
 	StyledPizzaPrice,
 } from './PizzaCard.styled';
-import { UserCart, UserCartIn } from '@api/CartService';
-import { PizzaMenuProduct } from '@api/PizzaService';
-import { Picklist } from '@api/models';
-import { useCartContext } from '@context/CartContext';
 import { Dispatch, SetStateAction, useState } from 'react';
 
 import { AppToggleGroup } from '@components/ui/AppToggleGroup';
+
+import { UserCart, UserCartIn } from '@api/CartService';
+import { PizzaMenuProduct } from '@api/PizzaService';
+import { Picklist } from '@api/models';
 
 export type PizzaCardProps = {
 	pizzaProduct: PizzaMenuProduct;

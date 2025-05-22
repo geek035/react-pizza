@@ -1,7 +1,8 @@
-import { PizzaMenuProduct, getPizzaMenuProducts } from '@api/PizzaService';
 import { ReactNode, createContext, useContext, useEffect, useReducer } from 'react';
 
 import { filterPizzas, sortPizzas } from '@pages/Home/utils';
+
+import { PizzaMenuProduct, getPizzaMenuProducts } from '@api/PizzaService';
 
 type PizzaProductsState = {
 	filtered: PizzaMenuProduct[];

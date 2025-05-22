@@ -1,3 +1,4 @@
+import { useCartContext } from '../../../../context/CartContext';
 import { CartItemCounter } from '../CartItemCounter';
 import { CartItemInfo } from '../CartItemInfo';
 import {
@@ -6,10 +7,10 @@ import {
 	StyledCartItemToolWrapper,
 	StyledCartItemWrapper,
 } from './CartItem.styled';
+import CrossIcon from '@assets/icons/cross-icon.svg';
+
 import { UserCart, UserCartIn } from '@api/CartService';
 import { ClearUserCartIn } from '@api/CartService/clearUserCart';
-import CrossIcon from '@assets/icons/cross-icon.svg';
-import { useCartContext } from '@context/CartContext';
 
 export type CartItemsProps = {
 	pizzaProduct: UserCart;

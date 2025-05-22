@@ -1,6 +1,7 @@
 import { AppButtonProps } from './AppButton';
-import { borderRadius } from '@styles/constants';
 import styled from 'styled-components';
+
+import { borderRadius } from '@app/styles/constants';
 
 import { buttonSizes, buttonVariants } from '@components/ui/constants';
 
