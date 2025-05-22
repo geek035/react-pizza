@@ -9,15 +9,18 @@ import { PizzaMenuProduct, getPizzaMenuProducts } from '@api/PizzaService';
 export type PizzaProductsState = {
 	filtered: PizzaMenuProduct[];
 	list: PizzaMenuProduct[];
+	status: 'idle' | 'loading' | 'succeded' | 'failed';
 };
 
 const initialState: PizzaProductsState = {
 	filtered: [],
 	list: [],
+	status: 'idle',
 };
 
 export const selectProductsList = (state: RootState) => state.pizzaProducts.list;
 export const selectFilteredProductsList = (state: RootState) => state.pizzaProducts.filtered;
+export const selectProductsListStatus = (state: RootState) => state.pizzaProducts.status;
 
 export const pizzaProductsSlice = createSlice({
 	name: 'pizzaProducts',
@@ -32,13 +35,18 @@ export const pizzaProductsSlice = createSlice({
 	},
 	extraReducers: (builder) => {
 		builder
+			.addCase(updateAsync.pending, (state) => {
+				state.status = 'loading';
+			})
 			.addCase(updateAsync.fulfilled, (state, action) => {
 				state.list = action.payload;
 				state.filtered = action.payload;
+				state.status = 'succeded';
 			})
 			.addCase(updateAsync.rejected, (state, action) => {
 				state.list = [];
 				state.filtered = [];
+				state.status = 'failed';
 			});
 	},
 });
