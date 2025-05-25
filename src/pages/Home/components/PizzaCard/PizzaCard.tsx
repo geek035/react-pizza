@@ -1,4 +1,3 @@
-import { useCartContext } from '../../../../context/CartContext';
 import { PizzaCardButton } from '../PizzaCardButton';
 import {
 	StyledCard,
@@ -8,8 +7,16 @@ import {
 	StyledPizzaName,
 	StyledPizzaPrice,
 } from './PizzaCard.styled';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 
+import { useAppDispatch, useAppSelector } from '@app/hooks';
+import {
+	addUserCartAsync,
+	selectUserCartList,
+	selectUserCartStatus,
+} from '@app/slices/userCartSlice';
+
+import { AppSpinner } from '@components/ui/AppSpinner';
 import { AppToggleGroup } from '@components/ui/AppToggleGroup';
 
 import { UserCart, UserCartIn } from '@api/CartService';
@@ -25,7 +32,17 @@ export type PizzaCardProps = {
 export const PizzaCard = ({ pizzaProduct, doughList, sizesList }: PizzaCardProps) => {
 	const [sizeIndex, setSizeIndex] = useState(0);
 	const [doughIndex, setDoughIndex] = useState(0);
-	const cart = useCartContext();
+	const [isLoading, setIsLoading] = useState(false);
+
+	const userCart = useAppSelector(selectUserCartList);
+	const userCartStatus = useAppSelector(selectUserCartStatus);
+	const dispatch = useAppDispatch();
+
+	useEffect(() => {
+		if (userCartStatus.add === 'succeded' || userCartStatus.add == 'failed') {
+			setIsLoading(false);
+		}
+	}, [dispatch, userCartStatus]);
 
 	function handleAddition() {
 		const payload: UserCartIn = {
@@ -34,7 +51,8 @@ export const PizzaCard = ({ pizzaProduct, doughList, sizesList }: PizzaCardProps
 			productId: pizzaProduct.id,
 		};
 
-		cart.addToUserCart(payload);
+		setIsLoading(true);
+		dispatch(addUserCartAsync(payload));
 	}
 
 	function handleToggle(item: Picklist, list: number[], setter: Dispatch<SetStateAction<number>>) {
@@ -63,10 +81,12 @@ export const PizzaCard = ({ pizzaProduct, doughList, sizesList }: PizzaCardProps
 			</StyledPizzaCardToogleItems>
 			<StyledPizzaInfo>
 				<StyledPizzaPrice>от {pizzaProduct.price} ₽</StyledPizzaPrice>
-				<PizzaCardButton onClick={handleAddition} $counter={countPizzas(cart.list, pizzaProduct)}>
+				<PizzaCardButton onClick={handleAddition} $counter={countPizzas(userCart, pizzaProduct)}>
 					+ Добавить
 				</PizzaCardButton>
 			</StyledPizzaInfo>
+
+			<AppSpinner $show={isLoading} />
 		</StyledCard>
 	);
 };

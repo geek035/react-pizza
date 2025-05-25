@@ -1,3 +1,4 @@
+import { userCartSlice } from './slices/userCartSlice';
 import { Action, ThunkAction, configureStore } from '@reduxjs/toolkit';
 
 import pizzaProductsReducer from '@pages/Home/pizzaProductsSlice';
@@ -5,6 +6,7 @@ import pizzaProductsReducer from '@pages/Home/pizzaProductsSlice';
 export const store = configureStore({
 	reducer: {
 		pizzaProducts: pizzaProductsReducer,
+		userCart: userCartSlice.reducer,
 	},
 });
 

@@ -1,4 +1,3 @@
-import { CartProvider } from '../context/CartContext';
 import { store } from './store';
 import { GlobalStyles } from './styles/GlobalStyles';
 import { ResetStyles } from './styles/ResetStyles';
@@ -16,18 +15,16 @@ export const App = () => {
 	return (
 		<ThemeProvider theme={theme}>
 			<Provider store={store}>
-				<CartProvider>
-					<ResetStyles />
-					<GlobalStyles />
-					<BrowserRouter>
-						<Routes>
-							<Route path='/' element={<Layout />}>
-								<Route index element={<Home />} />
-								<Route path='cart' element={<Cart />} />
-							</Route>
-						</Routes>
-					</BrowserRouter>
-				</CartProvider>
+				<ResetStyles />
+				<GlobalStyles />
+				<BrowserRouter>
+					<Routes>
+						<Route path='/' element={<Layout />}>
+							<Route index element={<Home />} />
+							<Route path='cart' element={<Cart />} />
+						</Route>
+					</Routes>
+				</BrowserRouter>
 			</Provider>
 		</ThemeProvider>
 	);
