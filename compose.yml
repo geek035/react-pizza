@@ -1,0 +1,13 @@
+services:
+  frontend:
+    build: ./frontend
+    image: geek035/pizza-app
+    container_name: frontend
+    ports:
+      - 4300:80
+    networks:
+      - sharednet
+
+networks:
+  sharednet:
+    driver: bridge
