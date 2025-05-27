@@ -1,0 +1,30 @@
+services:
+  frontend-prod:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    image: frontend-prod
+    container_name: frontend-prod
+    volumes:
+      - frontend-build:/app/public/build
+
+  nginx-prod:
+    build: 
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: frontend-server
+    networks:
+      - sharednet
+    volumes:
+      - frontend-build:/usr/share/nginx/html
+    ports:
+      - 80:80
+    depends_on:
+      - frontend-prod
+
+volumes:
+  frontend-build:
+
+networks:
+  sharednet:
+    driver: bridge

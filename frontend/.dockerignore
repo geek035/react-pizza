@@ -1,4 +1,7 @@
 node_modules
-.git
+npm-debug.log
 Dockerfile
-*.md
+.dockerignore
+.git
+.gitignore
+.env
