@@ -8,9 +8,12 @@ import {
 import { useState } from 'react';
 
 import { useAppDispatch } from '@app/hooks';
-
-import { filterProducts, sortProducts } from '@pages/Home/pizzaProductsSlice';
-import { FILTER_ALL_ID, FILTER_ALL_VALUE, SortingPizzasValues } from '@pages/Home/utils';
+import { filterProducts, sortProducts } from '@app/slices/pizzaProductsSlice';
+import {
+	FILTER_ALL_ID,
+	FILTER_ALL_VALUE,
+	SortingPizzasValues,
+} from '@app/slices/pizzaProductsSlice/utils';
 
 import { Picklist } from '@api/models';
 

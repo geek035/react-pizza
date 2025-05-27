@@ -1,9 +1,9 @@
 import { Link } from 'react-router';
 import styled from 'styled-components';
 
-import { screenBreackpoints } from '@app/styles/constants';
-
 import { AppButton } from '@components/ui/AppButton';
+
+import { screenBreackpoints } from '@styles/constants';
 
 export const StyledHeader = styled.header`
 	display: flex;

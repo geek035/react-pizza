@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-import { screenBreackpoints } from '@app/styles/constants';
+import { screenBreackpoints } from '@styles/constants';
 
 export const StyledAppWrapper = styled.div`
 	width: 100%;

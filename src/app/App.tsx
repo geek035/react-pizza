@@ -1,7 +1,4 @@
 import { store } from './store';
-import { GlobalStyles } from './styles/GlobalStyles';
-import { ResetStyles } from './styles/ResetStyles';
-import { theme } from './styles/theme';
 import { Provider } from 'react-redux';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { ThemeProvider } from 'styled-components';
@@ -10,6 +7,10 @@ import { Cart } from '@pages/Cart';
 import { Home } from '@pages/Home';
 
 import { Layout } from '@components/Layout';
+
+import { GlobalStyles } from '@styles/GlobalStyles';
+import { ResetStyles } from '@styles/ResetStyles';
+import { theme } from '@styles/theme';
 
 export const App = () => {
 	return (

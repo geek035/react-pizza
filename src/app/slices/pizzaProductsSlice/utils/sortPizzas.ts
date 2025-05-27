@@ -18,7 +18,5 @@ export function sortPizzas(
 			break;
 	}
 
-	console.log(pizzaProduct, sortValue);
-
 	return [...pizzaProduct];
 }

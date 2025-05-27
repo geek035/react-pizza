@@ -17,6 +17,7 @@ export const addToUserCart = async ({
 
 		if (!cart) {
 			reject(new Error('Не удалось получить корзину пользователя'));
+			return;
 		}
 
 		const pricePayload: PizzaPriceIn = {
@@ -48,7 +49,6 @@ export const addToUserCart = async ({
 					cart[cartProductIndex].quantity += 1;
 				}
 
-				localStorage.removeItem('userCart');
 				localStorage.setItem('userCart', JSON.stringify(cart));
 
 				setTimeout(() => {

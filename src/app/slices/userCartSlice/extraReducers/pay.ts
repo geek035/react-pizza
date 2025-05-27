@@ -7,7 +7,7 @@ export const payUserCartCases = (builder: ActionReducerMapBuilder<UserCartState>
 		state.status.pay = 'loading';
 	});
 	builder.addCase(payUserCartAsync.fulfilled, (state, action) => {
-		state.status.pay = 'succeded';
+		state.status.pay = 'succeeded';
 		state.list = [];
 	});
 	builder.addCase(payUserCartAsync.rejected, (state, action) => {

@@ -12,6 +12,7 @@ const commonWebpackConfig: webpack.Configuration = {
 			'@assets': path.resolve(__dirname, '../src/assets/'),
 			'@api': path.resolve(__dirname, '../src/api/'),
 			'@app': path.resolve(__dirname, '../src/app'),
+			'@styles': path.resolve(__dirname, '../src/styles'),
 		},
 	},
 	module: {

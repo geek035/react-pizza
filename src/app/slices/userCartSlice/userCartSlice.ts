@@ -6,7 +6,7 @@ import { RootState } from '@app/store';
 
 import { UserCart } from '@api/CartService';
 
-type Status = 'idle' | 'loading' | 'succeded' | 'failed';
+type Status = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 export type UserCartState = {
 	list: UserCart[];

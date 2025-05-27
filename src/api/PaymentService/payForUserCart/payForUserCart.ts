@@ -11,9 +11,9 @@ export const payForUserCart = async ({
 
 		if (!storaged) {
 			reject(new Error('Не удалось получить корзину пользователя'));
+			return;
 		}
 
-		localStorage.removeItem('userCart');
 		localStorage.setItem('userCart', JSON.stringify([]));
 		setTimeout(() => resolve({ success: true }), 300);
 	});

@@ -1,6 +1,6 @@
 import { StyledHomeSelectedSorting, StyledHomeSortingLabel } from './HomeSortingTool.styled';
 
-import { SortingPizzasValues } from '@pages/Home/utils';
+import { SortingPizzasValues } from '@app/slices/pizzaProductsSlice/utils';
 
 import { AppDropDownMenu } from '@components/ui/AppDropDownMenu';
 

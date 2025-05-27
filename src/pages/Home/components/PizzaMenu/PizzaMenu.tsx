@@ -3,13 +3,13 @@ import { StyledPizzaMenuList, StyledWrapper } from './PizzaMenu.styled';
 import { useEffect } from 'react';
 
 import { useAppDispatch, useAppSelector } from '@app/hooks';
-
-import { usePizzaAttributes } from '@pages/Home/hooks';
 import {
 	selectFilteredProductsList,
 	selectProductsListStatus,
-	updateAsync,
-} from '@pages/Home/pizzaProductsSlice';
+	updatePizzaProductsAsync,
+} from '@app/slices/pizzaProductsSlice';
+
+import { usePizzaAttributes } from '@pages/Home/hooks';
 
 import { AppSpinner } from '@components/ui/AppSpinner';
 
@@ -21,9 +21,8 @@ export const PizzaMenu = () => {
 
 	useEffect(() => {
 		if (status === 'idle') {
-			dispatch(updateAsync());
+			dispatch(updatePizzaProductsAsync());
 		}
-		console.log(status);
 	}, [dispatch, status]);
 
 	return (
