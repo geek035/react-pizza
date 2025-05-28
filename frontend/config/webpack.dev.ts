@@ -11,6 +11,7 @@ const devWebpackConfig: webpack.Configuration = merge(commonWebpackConfig, {
 	devServer: {
 		hot: true,
 		open: true,
+		port: 8080,
 		compress: true,
 		historyApiFallback: true,
 	},

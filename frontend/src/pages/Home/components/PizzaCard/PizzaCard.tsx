@@ -39,7 +39,7 @@ export const PizzaCard = ({ pizzaProduct, doughList, sizesList }: PizzaCardProps
 	const dispatch = useAppDispatch();
 
 	useEffect(() => {
-		if (userCartStatus.add === 'succeded' || userCartStatus.add == 'failed') {
+		if (userCartStatus.add === 'succeeded' || userCartStatus.add == 'failed') {
 			setIsLoading(false);
 		}
 	}, [dispatch, userCartStatus]);

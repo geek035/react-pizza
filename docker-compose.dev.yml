@@ -1,0 +1,26 @@
+services:
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    image: frontend-dev
+    container_name: frontend-dev
+    volumes:
+      - /app/node_modules
+    ports:
+      - 8080:8080
+    networks:
+      - sharednet
+    develop:
+      watch:
+        - action: sync
+          path: /frontend
+          target: /app
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
+  
+networks:
+  sharednet:
+    driver: bridge
