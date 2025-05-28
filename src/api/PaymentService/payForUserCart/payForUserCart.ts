@@ -1,4 +1,5 @@
 import { PayForUserCart } from './PayForUserCartIn';
+
 import { OperationResponse } from '@api/models';
 
 export const payForUserCart = async ({
@@ -10,9 +11,9 @@ export const payForUserCart = async ({
 
 		if (!storaged) {
 			reject(new Error('Не удалось получить корзину пользователя'));
+			return;
 		}
 
-		localStorage.removeItem('userCart');
 		localStorage.setItem('userCart', JSON.stringify([]));
 		setTimeout(() => resolve({ success: true }), 300);
 	});

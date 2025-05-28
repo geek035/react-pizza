@@ -4,6 +4,7 @@ import {
 	StyledCartPriceStyled,
 	StyledCartQuantityStyled,
 } from './CartGeneralInfo.styled';
+
 import { UserCart } from '@api/CartService';
 
 export type CartGeneralInfoProps = {

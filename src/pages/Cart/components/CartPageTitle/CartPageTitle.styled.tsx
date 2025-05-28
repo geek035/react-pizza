@@ -1,7 +1,8 @@
 import CanIcon from '@assets/icons/can.svg';
 import ShoppingCartIcon from '@assets/icons/shopping-cart-icon.svg';
-import { screenBreackpoints } from '@styles/constants';
 import styled from 'styled-components';
+
+import { screenBreackpoints } from '@styles/constants';
 
 export const StyledCartTitle = styled.div`
 	display: flex;

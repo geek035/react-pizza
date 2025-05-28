@@ -1,8 +1,15 @@
 import ReactDom from 'react-dom/client';
 
-import { App } from '@components/App';
+import { App } from '@app/App';
+import { getUserCartAsync } from '@app/slices/userCartSlice';
+import { store } from '@app/store';
 
-const container = document.getElementById('root');
-const root = ReactDom.createRoot(container);
+const main = async () => {
+	await store.dispatch(getUserCartAsync());
 
-root.render(<App />);
+	const container = document.getElementById('root');
+	const root = ReactDom.createRoot(container);
+	root.render(<App />);
+};
+
+main();

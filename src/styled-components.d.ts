@@ -1,5 +1,6 @@
-import { theme } from '@styles/theme';
 import type { CSSProp } from 'styled-components';
+
+import { theme } from '@styles/theme';
 
 type ThemeType = typeof theme;
 

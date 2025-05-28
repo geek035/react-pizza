@@ -1,10 +1,11 @@
 import { UserCart } from '../getUserCart';
 import { UserCartIn } from './UserCartIn';
-import { PizzaPriceIn, getPizzaCost, getPizzaProduct } from '@api/PizzaService';
 import PizzaAsianPrawn from '@assets/images/pizza-asian-prawn.png';
 import PizzaCheeseBurger from '@assets/images/pizza-cheese-burger.png';
 import PizzaCheeseChicken from '@assets/images/pizza-cheese-chicken.png';
 import PizzaCheese from '@assets/images/pizza-cheese.png';
+
+import { PizzaPriceIn, getPizzaCost, getPizzaProduct } from '@api/PizzaService';
 
 export const addToUserCart = async ({
 	productId,
@@ -16,6 +17,7 @@ export const addToUserCart = async ({
 
 		if (!cart) {
 			reject(new Error('Не удалось получить корзину пользователя'));
+			return;
 		}
 
 		const pricePayload: PizzaPriceIn = {
@@ -47,7 +49,6 @@ export const addToUserCart = async ({
 					cart[cartProductIndex].quantity += 1;
 				}
 
-				localStorage.removeItem('userCart');
 				localStorage.setItem('userCart', JSON.stringify(cart));
 
 				setTimeout(() => {

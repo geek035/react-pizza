@@ -1,4 +1,5 @@
 import { FILTER_ALL_VALUE } from './filterAllIndetificator';
+
 import { PizzaMenuProduct } from '@api/PizzaService';
 
 export function filterPizzas(pizzaProducts: PizzaMenuProduct[], type: number): PizzaMenuProduct[] {

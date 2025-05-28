@@ -1,6 +1,7 @@
-import { counterVariants } from '@components/ui/constants';
 import { AppButtonProps } from '../AppButton';
 import styled from 'styled-components';
+
+import { counterVariants } from '@components/ui/constants';
 
 const StyledCounter = styled.div<AppButtonProps>`
 	height: 22px;

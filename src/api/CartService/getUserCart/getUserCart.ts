@@ -7,6 +7,7 @@ export const getUserCart = async (): Promise<UserCart[]> => {
 
 		if (!storage) {
 			localStorage.setItem('userCart', JSON.stringify(cart));
+			return;
 		}
 
 		setTimeout(() => resolve(cart), 300);

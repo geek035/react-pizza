@@ -8,6 +8,7 @@ export const getPizzaCost = async ({ productId, dough, size }: PizzaPriceIn): Pr
 
 			if (!product) {
 				reject(new Error(`Продукт с идентификатором ${productId} не найден`));
+				return;
 			}
 
 			const price = product.price * (1 + 0.2 * (dough % 101)) * (1 + 0.3 * (size % 201));

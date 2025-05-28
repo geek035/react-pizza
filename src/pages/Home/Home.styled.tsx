@@ -1,5 +1,6 @@
-import { screenBreackpoints } from '@styles/constants';
 import styled from 'styled-components';
+
+import { screenBreackpoints } from '@styles/constants';
 
 export const HomeStyled = styled.main`
 	width: 100%;

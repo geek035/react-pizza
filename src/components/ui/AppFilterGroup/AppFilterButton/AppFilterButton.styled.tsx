@@ -1,8 +1,9 @@
 import { AppFilterButtonProps } from './AppFilterButton';
-import { borderRadius } from '@styles/constants';
 import styled, { css } from 'styled-components';
 
 import { filterButtonSizes } from '@components/ui/constants';
+
+import { borderRadius } from '@styles/constants';
 
 export const StyledFilterButton = styled.button<AppFilterButtonProps>`
 	font-weight: 700;

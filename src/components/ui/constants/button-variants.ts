@@ -37,7 +37,7 @@ export const buttonVariants: Record<ButtonVariants, RuleSet> = {
 			background-color: ${({ theme }) => theme.colorsThemes.accent.hover};
 		}
 
-		&: active {
+		&:active {
 			background-color: ${({ theme }) => theme.colorsThemes.accent.active};
 		}
 	`,
@@ -46,13 +46,13 @@ export const buttonVariants: Record<ButtonVariants, RuleSet> = {
 		border: 1px solid ${({ theme }) => theme.colorsThemes.muted.default};
 
 		&:hover {
-			color: ${({ theme }) => theme.colorsThemes.muted.hover}
-			border-color: ${({ theme }) => theme.colorsThemes.muted.hover}
+			color: ${({ theme }) => theme.colorsThemes.muted.hover};
+			border-color: ${({ theme }) => theme.colorsThemes.muted.hover};
 		}
 
 		&:active {
-			color: ${({ theme }) => theme.colorsThemes.muted.active}
-			border-color: ${({ theme }) => theme.colorsThemes.muted.active}
+			color: ${({ theme }) => theme.colorsThemes.muted.active};
+			border-color: ${({ theme }) => theme.colorsThemes.muted.active};
 		}
 	`,
 };

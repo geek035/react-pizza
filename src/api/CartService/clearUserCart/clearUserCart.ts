@@ -13,11 +13,11 @@ export const clearUserCart = async ({
 
 		if (!storage) {
 			reject(new Error('Не удалось получить корзину пользователя'));
+			return;
 		}
 
 		try {
 			cart = removeCartItem(cart, { productId, dough, size, onlyOne });
-			localStorage.removeItem('userCart');
 			localStorage.setItem('userCart', JSON.stringify(cart));
 			setTimeout(() => resolve(cart), 200);
 		} catch (error) {

@@ -6,7 +6,7 @@ import {
 	StyledCartItemInfoWrapper,
 } from './CartItemInfo.styled';
 
-import UserCart from '@utils/interfaces/user-cart.interface';
+import { UserCart } from '@api/CartService';
 
 export type CartItemInfoProps = {
 	pizzaProduct: UserCart;

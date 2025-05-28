@@ -1,14 +1,14 @@
 import { StyledBackButtonText, StyledCartToolWrapper } from './CartTools.styled';
-import { UserCart } from '@api/CartService';
 import PathIcon from '@assets/icons/path-icon.svg';
-import { useCartContext } from '@context/CartContext';
-import { useContext } from 'react';
 import { Link } from 'react-router';
+
+import { useAppDispatch } from '@app/hooks';
+import { payUserCartAsync } from '@app/slices/userCartSlice';
 
 import { AppButton } from '@components/ui/AppButton';
 
 export const CartTools = () => {
-	const cart = useCartContext();
+	const dispatch = useAppDispatch();
 
 	return (
 		<StyledCartToolWrapper>
@@ -19,7 +19,7 @@ export const CartTools = () => {
 					</StyledBackButtonText>
 				</AppButton>
 			</Link>
-			<AppButton onClick={() => cart.payForUserCart({ userCart: cart.list, userId: 1 })}>
+			<AppButton onClick={() => dispatch(payUserCartAsync({ userCart: [], userId: -1 }))}>
 				Оплатить сейчас
 			</AppButton>
 		</StyledCartToolWrapper>

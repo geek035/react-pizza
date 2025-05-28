@@ -6,17 +6,20 @@ import {
 	StyledCartItemToolWrapper,
 	StyledCartItemWrapper,
 } from './CartItem.styled';
+import CrossIcon from '@assets/icons/cross-icon.svg';
+
+import { useAppDispatch } from '@app/hooks';
+import { addUserCartAsync, clearUserCartAsync } from '@app/slices/userCartSlice';
+
 import { UserCart, UserCartIn } from '@api/CartService';
 import { ClearUserCartIn } from '@api/CartService/clearUserCart';
-import CrossIcon from '@assets/icons/cross-icon.svg';
-import { useCartContext } from '@context/CartContext';
 
 export type CartItemsProps = {
 	pizzaProduct: UserCart;
 };
 
 export const CartItem = ({ pizzaProduct }: CartItemsProps) => {
-	const cart = useCartContext();
+	const dispatch = useAppDispatch();
 
 	const priceSum = Math.floor(pizzaProduct.quantity * pizzaProduct.price);
 	const decrementPayload: ClearUserCartIn = {
@@ -36,13 +39,13 @@ export const CartItem = ({ pizzaProduct }: CartItemsProps) => {
 			<CartItemInfo pizzaProduct={pizzaProduct} />
 			<StyledCartItemToolWrapper>
 				<CartItemCounter
-					onDecrement={() => cart.clearUserCart(decrementPayload)}
-					onIncrement={() => cart.addToUserCart(incrementPayload)}
+					onDecrement={() => dispatch(clearUserCartAsync(decrementPayload))}
+					onIncrement={() => dispatch(addUserCartAsync(incrementPayload))}
 					pizzaProduct={pizzaProduct}
 				/>
 				<StyledCartItemPrice>{priceSum} ₽</StyledCartItemPrice>
 				<StyledCartItemClearButton
-					onClick={() => cart.clearUserCart({ ...decrementPayload, onlyOne: false })}
+					onClick={() => dispatch(clearUserCartAsync({ ...decrementPayload, onlyOne: false }))}
 				>
 					<CrossIcon />
 				</StyledCartItemClearButton>
