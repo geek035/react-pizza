@@ -3,6 +3,7 @@ import {
 	StyledCartItemCounterNumber,
 	StyledCartItemCounterWrapper,
 } from './CartItemCounter.styled';
+
 import { UserCart } from '@api/CartService';
 
 export type CartItemCounterProps = {

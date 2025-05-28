@@ -1,7 +1,7 @@
 import { AppToggleButton } from './AppToggleButton';
 import { StyledToggleGroup, StyledToggleGroupRow } from './AppToggleGroup.styled';
+
 import { Picklist } from '@api/models';
-import React from 'react';
 
 type AppToggleGroupItems = {
 	name: string;

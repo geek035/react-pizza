@@ -1,8 +1,9 @@
 import { AppButtonProps } from './AppButton';
-import { borderRadius } from '@styles/constants';
 import styled from 'styled-components';
 
 import { buttonSizes, buttonVariants } from '@components/ui/constants';
+
+import { borderRadius } from '@styles/constants';
 
 export const StyledButton = styled.button<AppButtonProps>`
 	border-radius: ${borderRadius.default};

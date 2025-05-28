@@ -1,7 +1,5 @@
-import { CartProvider } from '@context/CartContext/CartContext';
-import { GlobalStyles } from '@styles/GlobalStyles';
-import { ResetStyles } from '@styles/ResetStyles';
-import { theme } from '@styles/theme';
+import { store } from './store';
+import { Provider } from 'react-redux';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { ThemeProvider } from 'styled-components';
 
@@ -10,10 +8,14 @@ import { Home } from '@pages/Home';
 
 import { Layout } from '@components/Layout';
 
+import { GlobalStyles } from '@styles/GlobalStyles';
+import { ResetStyles } from '@styles/ResetStyles';
+import { theme } from '@styles/theme';
+
 export const App = () => {
 	return (
 		<ThemeProvider theme={theme}>
-			<CartProvider>
+			<Provider store={store}>
 				<ResetStyles />
 				<GlobalStyles />
 				<BrowserRouter>
@@ -24,7 +26,7 @@ export const App = () => {
 						</Route>
 					</Routes>
 				</BrowserRouter>
-			</CartProvider>
+			</Provider>
 		</ThemeProvider>
 	);
 };

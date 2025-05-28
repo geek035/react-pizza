@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react';
+
 import { getPizzaDoughPicklist, getPizzaSizesPicklist } from '@api/PizzaService';
 import { Picklist } from '@api/models';
-import { useEffect, useState } from 'react';
 
 export const usePizzaAttributes = (): [Picklist[], Picklist[]] => {
 	const [doughList, setDoughList] = useState<Picklist[]>([]);
