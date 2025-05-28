@@ -1,0 +1,38 @@
+{
+	"name": "backend",
+	"version": "1.0.0",
+	"main": "./src/app.js",
+	"scripts": {
+		"dev": "nodemon",
+		"start": "node dist/index.js",
+		"build": "tsc",
+		"lint": "eslint . --ext .ts",
+		"format": "prettier --write \"src/**/*.ts\""
+	},
+	"repository": {
+		"type": "git",
+		"url": "ssh://git@git.banki.ru:7999/~s.kudryavtsev/frontend-advanced.git"
+	},
+	"author": "",
+	"license": "ISC",
+	"description": "",
+	"dependencies": {
+		"express": "^5.1.0"
+	},
+	"devDependencies": {
+		"@trivago/prettier-plugin-sort-imports": "^5.2.2",
+		"@types/cors": "^2.8.18",
+		"@types/express": "^5.0.2",
+		"@types/helmet": "^0.0.48",
+		"@types/node": "^22.15.24",
+		"@typescript-eslint/eslint-plugin": "^8.33.0",
+		"@typescript-eslint/parser": "^8.33.0",
+		"eslint": "^8.57.1",
+		"eslint-config-prettier": "^10.1.5",
+		"eslint-plugin-prettier": "^5.4.0",
+		"nodemon": "^3.1.10",
+		"prettier": "^3.5.3",
+		"ts-node": "^10.9.2",
+		"typescript": "^5.8.3"
+	}
+}

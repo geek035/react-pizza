@@ -20,6 +20,28 @@ services:
             - node_modules/
         - action: rebuild
           path: package.json
+
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    image: backend-dev
+    container_name: backend-dev
+    volumes:
+      - /app/node_modules
+    ports:
+      - 3000:3000
+    networks:
+      - sharednet
+    develop:
+      watch:
+        - action: sync
+          path: /backend
+          target: /app
+          ignore:
+            - node_modules/
+        - action: rebuild
+          path: package.json
   
 networks:
   sharednet:
