@@ -35,5 +35,6 @@ down-prod:
 ## GENERAL
 
 clean:
-	docker compose down -v --rmi all
+	$(DOCKER_COMPOSE_DEV) down -v --rmi all
+	$(DOCKER_COMPOSE_PROD) down -v --rmi all
 	docker system prune -f
