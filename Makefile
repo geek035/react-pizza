@@ -1,5 +1,5 @@
-DOCKER_COMPOSE_DEV = docker compose -f docker-compose.dev.yml
-DOCKER_COMPOSE_PROD = docker compose -f docker-compose.prod.yml
+DOCKER_COMPOSE_DEV = docker compose -f ./conf/docker-compose.dev.yml
+DOCKER_COMPOSE_PROD = docker compose -f ./conf/docker-compose.prod.yml
 
 ## DEVELOPMENT
 
