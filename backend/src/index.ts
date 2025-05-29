@@ -1,4 +1,6 @@
-import { createApp } from './app';
+import 'tsconfig-paths/register';
+
+import { createApp } from '@/app';
 
 const PORT = 3000;
 

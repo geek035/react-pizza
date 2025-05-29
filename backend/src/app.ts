@@ -1,11 +1,17 @@
 import express from 'express';
+import path from 'path';
+
+import { picklistRoute } from '@modules/Picklist';
+import { pizzaProductRoute } from '@modules/PizzaProduct';
 
 export const createApp = () => {
 	const app = express();
 
-	app.get('/', (req, res) => {
-		res.send('Hello, world');
-	});
+	app.use('/static', express.static(path.join(__dirname, '..', 'public')));
+
+	app.use('/picklist', picklistRoute);
+
+	app.use('/pizzaProducts', pizzaProductRoute);
 
 	return app;
 };

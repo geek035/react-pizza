@@ -5,7 +5,7 @@
 	"singleQuote": true,
 	"useTabs": true,
 	"plugins": ["@trivago/prettier-plugin-sort-imports"],
-	"importOrder": ["@/(.*)$", "@controllers/(.*)$"],
+	"importOrder": ["@/(.*)$", "@modules/(.*)$"],
 	"importOrderSeparation": true,
 	"importOrderSortSpecifiers": true
 }
