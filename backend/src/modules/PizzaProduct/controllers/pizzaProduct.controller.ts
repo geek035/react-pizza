@@ -7,6 +7,6 @@ export class PizzaProductController {
 	async getPizzaProducts(req: Request, res: Response) {
 		const pizzaProducts = await this.pizzaProductService.getPizzaProducts();
 
-		res.status(200).send(pizzaProducts);
+		res.status(200).json(pizzaProducts);
 	}
 }

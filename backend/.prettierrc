@@ -1,11 +1,11 @@
 {
 	"trailingComma": "es5",
-	"printWidth": 100,
+	"printWidth": 80,
 	"tabWidth": 2,
 	"singleQuote": true,
 	"useTabs": true,
 	"plugins": ["@trivago/prettier-plugin-sort-imports"],
-	"importOrder": ["@/(.*)$", "@modules/(.*)$"],
+	"importOrder": ["@/(.*)$", "@modules/(.*)$", "@lib/(.*)$"],
 	"importOrderSeparation": true,
 	"importOrderSortSpecifiers": true
 }

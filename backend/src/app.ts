@@ -1,3 +1,4 @@
+import { userCartRoute } from './modules/UserCart';
 import express from 'express';
 import path from 'path';
 
@@ -12,6 +13,8 @@ export const createApp = () => {
 	app.use('/picklist', picklistRoute);
 
 	app.use('/pizzaProducts', pizzaProductRoute);
+
+	app.use('/userCart', userCartRoute);
 
 	return app;
 };
