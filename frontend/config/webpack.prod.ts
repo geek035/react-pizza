@@ -1,4 +1,5 @@
 import commonWebpackConfig from './webpack.common';
+import DotenvWebpackPlugin from 'dotenv-webpack';
 import TerserWebpackPlugin from 'terser-webpack-plugin';
 import webpack from 'webpack';
 import { merge } from 'webpack-merge';
@@ -6,6 +7,11 @@ import { merge } from 'webpack-merge';
 const prodWebpackConfig: webpack.Configuration = merge(commonWebpackConfig, {
 	mode: 'production',
 	devtool: 'source-map',
+	plugins: [
+		new DotenvWebpackPlugin({
+			path: '.env.prod',
+		}),
+	],
 	optimization: {
 		moduleIds: 'deterministic',
 		runtimeChunk: 'single',

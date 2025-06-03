@@ -1,3 +1,4 @@
+import Dotenv from 'dotenv-webpack';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import path from 'path';
 import webpack from 'webpack';
@@ -42,6 +43,7 @@ const commonWebpackConfig: webpack.Configuration = {
 			template: path.resolve(__dirname, '..', 'src', 'index.html'),
 			minify: 'auto',
 		}),
+		new Dotenv(),
 	],
 	output: {
 		filename: '[name].[contenthash].js',

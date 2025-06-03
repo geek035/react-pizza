@@ -1,5 +1,6 @@
 import commonWebpackConfig from './webpack.common';
 import ReactRefreshWebpackPlugin from '@pmmmwh/react-refresh-webpack-plugin';
+import DotenvWebpackPlugin from 'dotenv-webpack';
 import webpack from 'webpack';
 import 'webpack-dev-server';
 import merge from 'webpack-merge';
@@ -31,7 +32,12 @@ const devWebpackConfig: webpack.Configuration = merge(commonWebpackConfig, {
 			},
 		],
 	},
-	plugins: [new ReactRefreshWebpackPlugin()],
+	plugins: [
+		new ReactRefreshWebpackPlugin(),
+		new DotenvWebpackPlugin({
+			path: '.env.dev',
+		}),
+	],
 });
 
 export default devWebpackConfig;
