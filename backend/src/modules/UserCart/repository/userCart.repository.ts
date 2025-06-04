@@ -1,9 +1,10 @@
 import { UserCartItem } from '../entities';
 import fs from 'fs';
-import path from 'path';
+import { join } from 'path';
 
 import { ErrorsCodes } from '@/lib/enums';
 import { NodeJSError, SystemError } from '@/lib/errors';
+import { appRoot } from '@/paths';
 
 interface UserCartRepositoryModel {
 	[key: number]: Array<UserCartItem>;
@@ -18,7 +19,8 @@ export interface IUserCartRepository {
 
 export class UserCartRepository implements IUserCartRepository {
 	private static instance: UserCartRepository;
-	private readonly path = path.resolve(__dirname, 'userCart.json');
+
+	private readonly repositoryPath = join(appRoot, 'data', 'userCart.json');
 
 	public static getIsntance(): UserCartRepository {
 		if (!UserCartRepository.instance) {
@@ -30,12 +32,12 @@ export class UserCartRepository implements IUserCartRepository {
 
 	private constructor() {
 		try {
-			fs.accessSync(this.path, fs.constants.F_OK);
+			fs.accessSync(this.repositoryPath, fs.constants.F_OK);
 		} catch (err) {
 			const error = err as NodeJSError;
 
 			if (error.code === 'ENOENT') {
-				fs.writeFileSync(this.path, '{}', { flag: 'wx' });
+				fs.writeFileSync(this.repositoryPath, '{}', { flag: 'wx' });
 			}
 		}
 	}
@@ -44,7 +46,7 @@ export class UserCartRepository implements IUserCartRepository {
 		userId: number,
 		cart: Array<UserCartItem>
 	): Promise<void> {
-		let data = await fs.promises.readFile(this.path, 'utf-8');
+		let data = await fs.promises.readFile(this.repositoryPath, 'utf-8');
 		const json: UserCartRepositoryModel = JSON.parse(data);
 
 		if (json[userId])
@@ -56,11 +58,11 @@ export class UserCartRepository implements IUserCartRepository {
 		json[userId] = cart;
 		data = JSON.stringify(json);
 
-		await fs.promises.writeFile(this.path, data);
+		await fs.promises.writeFile(this.repositoryPath, data);
 	}
 
 	async readUserCart(userId: number): Promise<Array<UserCartItem>> {
-		const data = await fs.promises.readFile(this.path, 'utf-8');
+		const data = await fs.promises.readFile(this.repositoryPath, 'utf-8');
 		const json: UserCartRepositoryModel = JSON.parse(data);
 
 		if (!json[userId]) {
@@ -77,7 +79,7 @@ export class UserCartRepository implements IUserCartRepository {
 		userId: number,
 		cart: Array<UserCartItem>
 	): Promise<void> {
-		let data = await fs.promises.readFile(this.path, 'utf-8');
+		let data = await fs.promises.readFile(this.repositoryPath, 'utf-8');
 		const json: UserCartRepositoryModel = JSON.parse(data);
 
 		if (!json[userId])
@@ -89,11 +91,11 @@ export class UserCartRepository implements IUserCartRepository {
 		json[userId] = cart;
 		data = JSON.stringify(json);
 
-		await fs.promises.writeFile(this.path, data);
+		await fs.promises.writeFile(this.repositoryPath, data);
 	}
 
 	async deleteUserCart(userId: number): Promise<void> {
-		let data = await fs.promises.readFile(this.path, 'utf-8');
+		let data = await fs.promises.readFile(this.repositoryPath, 'utf-8');
 		const json: UserCartRepositoryModel = JSON.parse(data);
 
 		if (!json[userId])
@@ -105,6 +107,6 @@ export class UserCartRepository implements IUserCartRepository {
 		delete json[userId];
 		data = JSON.stringify(json);
 
-		await fs.promises.writeFile(this.path, data);
+		await fs.promises.writeFile(this.repositoryPath, data);
 	}
 }

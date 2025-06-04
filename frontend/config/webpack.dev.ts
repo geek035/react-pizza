@@ -5,8 +5,6 @@ import webpack from 'webpack';
 import 'webpack-dev-server';
 import merge from 'webpack-merge';
 
-const API_URL = process.env.API_URL;
-
 const devWebpackConfig: webpack.Configuration = merge(commonWebpackConfig, {
 	mode: 'development',
 	watch: true,

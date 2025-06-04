@@ -2,6 +2,8 @@ import { PizzaProduct } from '../entities';
 import fs from 'fs/promises';
 import path from 'path';
 
+import { appRoot } from '@/paths';
+
 export interface IPizzaProductRepository {
 	findAll(): Promise<Array<PizzaProduct>>;
 	findById(id: number): Promise<PizzaProduct>;
@@ -9,7 +11,10 @@ export interface IPizzaProductRepository {
 
 export class PizzaProductRepository implements IPizzaProductRepository {
 	async findAll(): Promise<PizzaProduct[]> {
-		const data = await fs.readFile(path.join(__dirname, 'pizzaProducts.json'), 'utf-8');
+		const data = await fs.readFile(
+			path.join(appRoot, 'data', 'pizzaProducts.json'),
+			'utf-8'
+		);
 		const json: Array<any> = JSON.parse(data);
 
 		const pizzaProducts = json.map(
@@ -30,7 +35,10 @@ export class PizzaProductRepository implements IPizzaProductRepository {
 	}
 
 	async findById(id: number): Promise<PizzaProduct> {
-		const data = await fs.readFile(path.join(__dirname, 'pizzaProducts.json'), 'utf-8');
+		const data = await fs.readFile(
+			path.join(appRoot, 'data', 'pizzaProducts.json'),
+			'utf-8'
+		);
 		const json: Array<any> = JSON.parse(data);
 
 		const pizza: PizzaProduct = json.find((object) => object.id === id);
