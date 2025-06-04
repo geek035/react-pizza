@@ -5,11 +5,11 @@ export class PicklistController {
 	constructor(private readonly picklistService: PicklistService) {}
 
 	async getPicklist(req: Request, res: Response) {
-		const attibuteId = req.body?.attributeId;
+		const attributeId = Number(req.params.attributeId);
 
-		if (!attibuteId) throw new Error('Отсутствует айди атрибута пиклиста');
+		if (!attributeId) throw new Error('Отсутствует айди атрибута пиклиста');
 
-		const picklist = await this.picklistService.getPicklist(attibuteId);
+		const picklist = await this.picklistService.getPicklist(attributeId);
 
 		res.status(200).json(picklist);
 	}

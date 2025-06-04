@@ -2,14 +2,15 @@ import { StyledCartWrapper } from './Cart.styled';
 import { EmptyUserCart, ShoppingUserCart } from './components';
 
 import { useAppSelector } from '@app/hooks';
-import { selectUserCartList } from '@app/slices/userCartSlice';
+
+import { selectUserCartLength } from '@api/userCart';
 
 export const Cart = () => {
-	const userCart = useAppSelector(selectUserCartList);
+	const userCartLength = useAppSelector(selectUserCartLength);
 
 	return (
 		<StyledCartWrapper>
-			{userCart.length > 0 ? <ShoppingUserCart /> : <EmptyUserCart />}
+			{userCartLength > 0 ? <ShoppingUserCart /> : <EmptyUserCart />}
 		</StyledCartWrapper>
 	);
 };

@@ -1,33 +1,25 @@
 import { useEffect, useState } from 'react';
 
-import { FILTER_ALL_ID, FILTER_ALL_VALUE } from '@app/slices/pizzaProductsSlice/utils';
-
 import { AppFilterGroup } from '@components/ui/AppFilterGroup';
 
-import { getPizzaTypesPicklist } from '@api/PizzaService';
-import { Picklist } from '@api/models';
+import { PicklistAttributesIds, PicklistItem, useGetPicklistQuery } from '@api/picklist';
+import { FILTER_ALL_ID, FILTER_ALL_VALUE } from '@api/pizzaProduct/utils';
 
 type HomeFilterToolProps = {
-	filter: Picklist;
-	onFilterChange: (value: Picklist) => void;
+	filter: PicklistItem;
+	onFilterChange: (value: PicklistItem) => void;
 };
 
 export const HomeFilterTool = ({ filter, onFilterChange }: HomeFilterToolProps) => {
-	const [pizzaTypes, setPizzaTypes] = useState<Picklist[]>([]);
+	const {
+		data: pizzaTypes,
+		isLoading,
+		isSuccess,
+	} = useGetPicklistQuery(PicklistAttributesIds.Types);
 
-	useEffect(() => {
-		const fetchPizzaTypes = async () => {
-			const types = await getPizzaTypesPicklist();
-			setPizzaTypes(types);
-		};
+	const filtersValues = [{ id: FILTER_ALL_ID, value: FILTER_ALL_VALUE, name: 'Все' }];
 
-		fetchPizzaTypes();
-	}, []);
-
-	const filtersValues = [
-		{ id: FILTER_ALL_ID, value: FILTER_ALL_VALUE, name: 'Все' },
-		...pizzaTypes,
-	];
+	isSuccess && filtersValues.push(...pizzaTypes);
 
 	return (
 		<AppFilterGroup

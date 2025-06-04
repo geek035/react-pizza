@@ -1,1 +1,0 @@
-export { getPizzaSizesPicklist } from './getPizzaSizesPicklist';

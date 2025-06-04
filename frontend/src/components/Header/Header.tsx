@@ -13,12 +13,11 @@ import AppLogo from '@assets/icons/logo.svg';
 import ShoppingCart from '@assets/icons/shopping-cart.svg';
 import { useLocation } from 'react-router';
 
-import { useAppSelector } from '@app/hooks';
-import { selectUserCartList } from '@app/slices/userCartSlice';
+import { USER_ID, useGetUserCartQuery } from '@api/userCart';
 
 export const AppHeader = () => {
 	const location = useLocation();
-	const userCart = useAppSelector(selectUserCartList);
+	const { data: userCart } = useGetUserCartQuery(USER_ID);
 
 	const orderPrice = userCart.reduce((sum, item) => sum + item.quantity * item.price, 0);
 	const goodsQuntity = userCart.reduce((sum, item) => sum + item.quantity, 0);

@@ -4,10 +4,10 @@ import {
 	StyledCartItemCounterWrapper,
 } from './CartItemCounter.styled';
 
-import { UserCart } from '@api/CartService';
+import { UserCartItem } from '@api/userCart';
 
 export type CartItemCounterProps = {
-	pizzaProduct: UserCart;
+	pizzaProduct: UserCartItem;
 	onDecrement: () => void;
 	onIncrement: () => void;
 };

@@ -6,7 +6,7 @@ export class UserCartController {
 	constructor(private readonly userCartService: UserCartService) {}
 
 	async getUserCart(req: Request, res: Response) {
-		const userId = Number(req.query.id);
+		const userId = Number(req.params.id);
 		const cart = await this.userCartService.getUserCart(userId);
 
 		res.status(200).json(cart);

@@ -3,7 +3,7 @@ import { Request } from 'express';
 
 export const toUserCartItemClear = (req: Request) => {
 	return new UserCartItemClear(
-		Number(req.query.id),
+		Number(req.params.id),
 		req.body.productId,
 		req.body.dough,
 		req.body.size,

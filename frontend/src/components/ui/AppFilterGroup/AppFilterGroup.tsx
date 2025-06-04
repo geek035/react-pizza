@@ -1,12 +1,12 @@
 import { AppFilterButton } from './AppFilterButton';
 import { StyledFilterGroup } from './AppFilterGroup.styled';
 
-import { Picklist } from '@api/models';
+import { PicklistItem } from '@api/picklist';
 
 type AppFilterGroupProps = {
-	filters: Picklist[];
+	filters: PicklistItem[];
 	activeIndex: number;
-	onChange: (value: Picklist) => void;
+	onChange: (value: PicklistItem) => void;
 };
 
 export const AppFilterGroup = ({ filters, activeIndex, onChange }: AppFilterGroupProps) => {

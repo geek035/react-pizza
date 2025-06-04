@@ -13,7 +13,21 @@ export class UserCartService {
 	) {}
 
 	async getUserCart(userId: number): Promise<Array<UserCartItem>> {
-		return this.userCartRepository.readUserCart(userId);
+		try {
+			const cart = await this.userCartRepository.readUserCart(userId);
+			return cart;
+		} catch (err: any) {
+			if (
+				err instanceof SystemError &&
+				err.code === ErrorsCodes.REP_NOT_FOUND
+			) {
+				await this.userCartRepository.createUserCart(userId, []);
+
+				return [];
+			}
+
+			throw err;
+		}
 	}
 
 	async addToUserCart(dto: UserCartItemIn): Promise<Array<UserCartItem>> {
@@ -32,7 +46,7 @@ export class UserCartService {
 
 				await this.userCartRepository.updateUserCart(dto.userId, cart);
 			} else {
-				const price = this.getCartItemPrice(cart[itemIndex]);
+				const price = this.getCartItemPrice(cart[itemIndex], true);
 
 				cart[itemIndex].quantity += 1;
 				cart[itemIndex].price = price;
@@ -75,7 +89,10 @@ export class UserCartService {
 			if (!dto.onlyOne || cart[itemIndex].quantity === 1) {
 				cart.splice(itemIndex, 1);
 			} else if (dto.onlyOne) {
+				const price = this.getCartItemPrice(cart[itemIndex], false);
+
 				cart[itemIndex].quantity -= 1;
+				cart[itemIndex].price = price;
 			}
 
 			await this.userCartRepository.updateUserCart(dto.userId, cart);
@@ -90,6 +107,10 @@ export class UserCartService {
 
 	private async toUserCartItem(dto: UserCartItemIn): Promise<UserCartItem> {
 		const pizza = await this.pizzaProductRepository.findById(dto.productId);
+		const dough = dto.dough.value;
+		const size = dto.size.value;
+
+		const price = pizza.price * this.getPriceCoefficient(dough, size);
 
 		return new UserCartItem(
 			dto.productId,
@@ -98,18 +119,23 @@ export class UserCartService {
 			dto.size,
 			1,
 			pizza.image,
-			pizza.price
+			price
 		);
 	}
 
-	private getCartItemPrice(userCartItem: UserCartItem) {
+	private getCartItemPrice(userCartItem: UserCartItem, increment: boolean) {
 		const quantity = userCartItem.quantity;
 		const dough = userCartItem.dough.value;
 		const size = userCartItem.size.value;
+		const newQuantity = increment ? quantity + 1 : quantity - 1;
 
-		const coefficient = (1 + 0.2 * (dough % 101)) * (1 + 0.3 * (size % 201));
+		const coefficient = this.getPriceCoefficient(dough, size);
 		const initialPrice = userCartItem.price / (coefficient * quantity);
 
-		return initialPrice * coefficient * (quantity + 1);
+		return initialPrice * coefficient * newQuantity;
+	}
+
+	private getPriceCoefficient(dough: number, size: number): number {
+		return (1 + 0.2 * (dough % 101)) * (1 + 0.3 * (size % 201));
 	}
 }

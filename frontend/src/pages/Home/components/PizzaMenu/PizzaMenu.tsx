@@ -3,27 +3,23 @@ import { StyledPizzaMenuList, StyledWrapper } from './PizzaMenu.styled';
 import { useEffect } from 'react';
 
 import { useAppDispatch, useAppSelector } from '@app/hooks';
-import {
-	selectFilteredProductsList,
-	selectProductsListStatus,
-	updatePizzaProductsAsync,
-} from '@app/slices/pizzaProductsSlice';
 
-import { usePizzaAttributes } from '@pages/Home/hooks';
+import { ToolbarParameters, usePizzaAttributes } from '@pages/Home/hooks';
 
 import { AppSpinner } from '@components/ui/AppSpinner';
 
-export const PizzaMenu = () => {
-	const filteredProducts = useAppSelector(selectFilteredProductsList);
-	const [doughList, sizesList] = usePizzaAttributes();
-	const status = useAppSelector(selectProductsListStatus);
-	const dispatch = useAppDispatch();
+import { selectFilteredAndSortedPizzas, useGetPizzaProductsQuery } from '@api/pizzaProduct';
 
-	useEffect(() => {
-		if (status === 'idle') {
-			dispatch(updatePizzaProductsAsync());
-		}
-	}, [dispatch, status]);
+type PizzaMenuProps = {
+	toolbarParameters: ToolbarParameters;
+};
+
+export const PizzaMenu = ({ toolbarParameters }: PizzaMenuProps) => {
+	const [doughList, sizesList] = usePizzaAttributes();
+	const { isFetching } = useGetPizzaProductsQuery();
+	const filteredProducts = useAppSelector((state) =>
+		selectFilteredAndSortedPizzas(state, toolbarParameters)
+	);
 
 	return (
 		<StyledWrapper>
@@ -40,7 +36,7 @@ export const PizzaMenu = () => {
 				))}
 			</StyledPizzaMenuList>
 
-			<AppSpinner $show={status === 'loading'} />
+			<AppSpinner $show={isFetching} />
 		</StyledWrapper>
 	);
 };

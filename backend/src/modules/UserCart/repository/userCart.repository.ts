@@ -56,18 +56,19 @@ export class UserCartRepository implements IUserCartRepository {
 		json[userId] = cart;
 		data = JSON.stringify(json);
 
-		await fs.promises.writeFile(this.path, data, { flag: 'wx' });
+		await fs.promises.writeFile(this.path, data);
 	}
 
 	async readUserCart(userId: number): Promise<Array<UserCartItem>> {
 		const data = await fs.promises.readFile(this.path, 'utf-8');
 		const json: UserCartRepositoryModel = JSON.parse(data);
 
-		if (!json[userId])
+		if (!json[userId]) {
 			throw new SystemError(
-				`Корзина пользователя ${userId} уже существует`,
-				ErrorsCodes.REP_EXISTED
+				`Корзина пользователя ${userId} не существует`,
+				ErrorsCodes.REP_NOT_FOUND
 			);
+		}
 
 		return json[userId];
 	}
@@ -88,7 +89,7 @@ export class UserCartRepository implements IUserCartRepository {
 		json[userId] = cart;
 		data = JSON.stringify(json);
 
-		await fs.promises.writeFile(this.path, data, { flag: 'wx' });
+		await fs.promises.writeFile(this.path, data);
 	}
 
 	async deleteUserCart(userId: number): Promise<void> {
@@ -104,6 +105,6 @@ export class UserCartRepository implements IUserCartRepository {
 		delete json[userId];
 		data = JSON.stringify(json);
 
-		await fs.promises.writeFile(this.path, data, { flag: 'wx' });
+		await fs.promises.writeFile(this.path, data);
 	}
 }

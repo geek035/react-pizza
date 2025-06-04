@@ -1,8 +1,8 @@
 import { StyledToggleButton, StyledToggleButtonProps } from './AppToggleButton.styled';
 
-import { Picklist } from '@api/models';
+import { PicklistItem } from '@api/picklist';
 
-export type AppToggleButtonProps<T = Picklist> = React.ButtonHTMLAttributes<HTMLButtonElement> &
+export type AppToggleButtonProps<T = PicklistItem> = React.ButtonHTMLAttributes<HTMLButtonElement> &
 	StyledToggleButtonProps & {
 		item: T;
 	};

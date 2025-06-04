@@ -5,45 +5,34 @@ import {
 	StyledHomeToolbar,
 	StyledHomeToolbarWrapper,
 } from './HomeToolbar.styled';
-import { useState } from 'react';
 
-import { useAppDispatch } from '@app/hooks';
-import { filterProducts, sortProducts } from '@app/slices/pizzaProductsSlice';
-import {
-	FILTER_ALL_ID,
-	FILTER_ALL_VALUE,
-	SortingPizzasValues,
-} from '@app/slices/pizzaProductsSlice/utils';
+import { ToolbarParameters } from '@pages/Home/hooks';
 
-import { Picklist } from '@api/models';
+import { PicklistItem } from '@api/picklist';
+import { SortingPizzasValues } from '@api/pizzaProduct';
 
-export const HomeToolbar = () => {
-	const dispatch = useAppDispatch();
-	const [sorting, setSorting] = useState(SortingPizzasValues.Populariry);
-	const [filter, setFilterValue] = useState({
-		id: FILTER_ALL_ID,
-		value: FILTER_ALL_VALUE,
-		name: 'Все',
-	});
+type HomeToolbarProps = {
+	params: ToolbarParameters;
+	onChangeParameters: (params: ToolbarParameters) => void;
+};
 
-	function handleFilterValueChange(filterValue: Picklist) {
-		setFilterValue(filterValue);
-		dispatch(filterProducts(filterValue.value));
+export const HomeToolbar = ({ params, onChangeParameters }: HomeToolbarProps) => {
+	function handleFilterValueChange(value: PicklistItem) {
+		onChangeParameters({ ...params, filter: value });
 	}
 
-	function handleSortingValueChange(sortingValue: SortingPizzasValues) {
-		setSorting(sortingValue);
-		dispatch(sortProducts(sortingValue));
+	function handleSortingValueChange(value: string) {
+		onChangeParameters({ ...params, sorting: value as SortingPizzasValues });
 	}
 
 	return (
 		<StyledHomeToolbarWrapper>
 			<StyledHomeToolbar>
-				<HomeFilterTool filter={filter} onFilterChange={handleFilterValueChange} />
-				<HomeSortingTool sorting={sorting} onSortingChange={handleSortingValueChange} />
+				<HomeFilterTool filter={params.filter} onFilterChange={handleFilterValueChange} />
+				<HomeSortingTool sorting={params.sorting} onSortingChange={handleSortingValueChange} />
 			</StyledHomeToolbar>
 
-			<StyledHomeHeader>{filter.name} пиццы</StyledHomeHeader>
+			<StyledHomeHeader>{params.filter.name} пиццы</StyledHomeHeader>
 		</StyledHomeToolbarWrapper>
 	);
 };

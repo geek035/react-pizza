@@ -1,12 +1,11 @@
-import { pizzaProductsSlice } from './slices/pizzaProductsSlice';
-import { userCartSlice } from './slices/userCartSlice';
+import { apiSlice } from './slices/apiSlice/apiSlice';
 import { Action, ThunkAction, configureStore } from '@reduxjs/toolkit';
 
 export const store = configureStore({
 	reducer: {
-		pizzaProducts: pizzaProductsSlice.reducer,
-		userCart: userCartSlice.reducer,
+		[apiSlice.reducerPath]: apiSlice.reducer,
 	},
+	middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(apiSlice.middleware),
 });
 
 export type AppStore = typeof store;

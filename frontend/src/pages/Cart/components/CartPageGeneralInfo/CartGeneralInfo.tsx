@@ -5,10 +5,10 @@ import {
 	StyledCartQuantityStyled,
 } from './CartGeneralInfo.styled';
 
-import { UserCart } from '@api/CartService';
+import { UserCartItem } from '@api/userCart';
 
 export type CartGeneralInfoProps = {
-	userCart: UserCart[];
+	userCart: UserCartItem[];
 };
 
 export const CartGeneralInfo = ({ userCart }: CartGeneralInfoProps) => {
@@ -25,10 +25,10 @@ export const CartGeneralInfo = ({ userCart }: CartGeneralInfoProps) => {
 	);
 };
 
-function getPizzaQuantity(userCart: UserCart[]) {
+function getPizzaQuantity(userCart: UserCartItem[]) {
 	return userCart.reduce((sum, item) => sum + item.quantity, 0);
 }
 
-function getCartPrice(userCart: UserCart[]) {
+function getCartPrice(userCart: UserCartItem[]) {
 	return userCart.reduce((sum, item) => sum + Math.floor(item.quantity * item.price), 0);
 }

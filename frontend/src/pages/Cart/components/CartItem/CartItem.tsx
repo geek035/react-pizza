@@ -8,27 +8,32 @@ import {
 } from './CartItem.styled';
 import CrossIcon from '@assets/icons/cross-icon.svg';
 
-import { useAppDispatch } from '@app/hooks';
-import { addUserCartAsync, clearUserCartAsync } from '@app/slices/userCartSlice';
-
-import { UserCart, UserCartIn } from '@api/CartService';
-import { ClearUserCartIn } from '@api/CartService/clearUserCart';
+import {
+	USER_ID,
+	UserCartItem,
+	UserCartItemClear,
+	UserCartItemIn,
+	useAddUserCartMutation,
+	useClearUserCartMutation,
+} from '@api/userCart';
 
 export type CartItemsProps = {
-	pizzaProduct: UserCart;
+	pizzaProduct: UserCartItem;
 };
 
 export const CartItem = ({ pizzaProduct }: CartItemsProps) => {
-	const dispatch = useAppDispatch();
+	const [clearUserCart] = useClearUserCartMutation();
+	const [addUserCart] = useAddUserCartMutation();
 
-	const priceSum = Math.floor(pizzaProduct.quantity * pizzaProduct.price);
-	const decrementPayload: ClearUserCartIn = {
+	const decrementPayload: UserCartItemClear = {
+		userId: USER_ID,
 		productId: pizzaProduct.productId,
 		dough: pizzaProduct.dough,
 		size: pizzaProduct.size,
 		onlyOne: true,
 	};
-	const incrementPayload: UserCartIn = {
+	const incrementPayload: UserCartItemIn = {
+		userId: USER_ID,
 		productId: pizzaProduct.productId,
 		dough: pizzaProduct.dough,
 		size: pizzaProduct.size,
@@ -39,13 +44,13 @@ export const CartItem = ({ pizzaProduct }: CartItemsProps) => {
 			<CartItemInfo pizzaProduct={pizzaProduct} />
 			<StyledCartItemToolWrapper>
 				<CartItemCounter
-					onDecrement={() => dispatch(clearUserCartAsync(decrementPayload))}
-					onIncrement={() => dispatch(addUserCartAsync(incrementPayload))}
+					onDecrement={() => clearUserCart(decrementPayload)}
+					onIncrement={() => addUserCart(incrementPayload)}
 					pizzaProduct={pizzaProduct}
 				/>
-				<StyledCartItemPrice>{priceSum} ₽</StyledCartItemPrice>
+				<StyledCartItemPrice>{pizzaProduct.price} ₽</StyledCartItemPrice>
 				<StyledCartItemClearButton
-					onClick={() => dispatch(clearUserCartAsync({ ...decrementPayload, onlyOne: false }))}
+					onClick={() => clearUserCart({ ...decrementPayload, onlyOne: false })}
 				>
 					<CrossIcon />
 				</StyledCartItemClearButton>

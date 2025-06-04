@@ -4,14 +4,19 @@ import { CartPageTitle } from '../CartPageTitle';
 import { CartTools } from '../CartTools';
 import { StyledShoppingCartList, StyledShoppingCartWrapper } from './ShoppingUserCart.styled';
 
-import { useAppSelector } from '@app/hooks';
-import { selectUserCartList, selectUserCartStatus } from '@app/slices/userCartSlice';
-
 import { AppSpinner } from '@components/ui/AppSpinner';
 
+import {
+	USER_ID,
+	useAddUserCartMutation,
+	useClearUserCartMutation,
+	useGetUserCartQuery,
+} from '@api/userCart';
+
 export const ShoppingUserCart = () => {
-	const userCart = useAppSelector(selectUserCartList);
-	const status = useAppSelector(selectUserCartStatus);
+	const { data: userCart, isLoading: isGetting } = useGetUserCartQuery(USER_ID);
+	const [, { isLoading: isAdding }] = useAddUserCartMutation();
+	const [, { isLoading: isClearing }] = useClearUserCartMutation();
 
 	return (
 		<StyledShoppingCartWrapper>
@@ -23,14 +28,7 @@ export const ShoppingUserCart = () => {
 			</StyledShoppingCartList>
 			<CartGeneralInfo userCart={userCart} />
 			<CartTools />
-			<AppSpinner
-				$show={
-					status.add === 'loading' ||
-					status.get === 'loading' ||
-					status.clear === 'loading' ||
-					status.pay === 'loading'
-				}
-			/>
+			<AppSpinner $show={isAdding || isGetting || isClearing} />
 		</StyledShoppingCartWrapper>
 	);
 };

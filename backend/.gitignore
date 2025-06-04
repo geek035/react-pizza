@@ -1,7 +1,9 @@
-### general ###
+### General ###
 
 dist
 public/build
+
+userCart.json
 
 ### react ###
 .DS_*

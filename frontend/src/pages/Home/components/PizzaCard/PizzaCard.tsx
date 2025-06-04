@@ -7,62 +7,56 @@ import {
 	StyledPizzaName,
 	StyledPizzaPrice,
 } from './PizzaCard.styled';
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-
-import { useAppDispatch, useAppSelector } from '@app/hooks';
-import {
-	addUserCartAsync,
-	selectUserCartList,
-	selectUserCartStatus,
-} from '@app/slices/userCartSlice';
+import { Dispatch, SetStateAction, useState } from 'react';
 
 import { AppSpinner } from '@components/ui/AppSpinner';
 import { AppToggleGroup } from '@components/ui/AppToggleGroup';
 
-import { UserCart, UserCartIn } from '@api/CartService';
-import { PizzaMenuProduct } from '@api/PizzaService';
-import { Picklist } from '@api/models';
+import { PicklistItem } from '@api/picklist';
+import { PizzaProduct } from '@api/pizzaProduct';
+import {
+	USER_ID,
+	UserCartItem,
+	UserCartItemIn,
+	useAddUserCartMutation,
+	useGetUserCartQuery,
+} from '@api/userCart';
 
 export type PizzaCardProps = {
-	pizzaProduct: PizzaMenuProduct;
-	doughList: Picklist[];
-	sizesList: Picklist[];
+	pizzaProduct: PizzaProduct;
+	doughList: PicklistItem[];
+	sizesList: PicklistItem[];
 };
 
 export const PizzaCard = ({ pizzaProduct, doughList, sizesList }: PizzaCardProps) => {
 	const [sizeIndex, setSizeIndex] = useState(0);
 	const [doughIndex, setDoughIndex] = useState(0);
-	const [isLoading, setIsLoading] = useState(false);
-
-	const userCart = useAppSelector(selectUserCartList);
-	const userCartStatus = useAppSelector(selectUserCartStatus);
-	const dispatch = useAppDispatch();
-
-	useEffect(() => {
-		if (userCartStatus.add === 'succeeded' || userCartStatus.add == 'failed') {
-			setIsLoading(false);
-		}
-	}, [dispatch, userCartStatus]);
+	const { data: userCart, isLoading: isGetting } = useGetUserCartQuery(USER_ID);
+	const [addUserCart, { isLoading: isAdding }] = useAddUserCartMutation();
 
 	function handleAddition() {
-		const payload: UserCartIn = {
+		const payload: UserCartItemIn = {
+			userId: USER_ID,
 			dough: doughList.find((dough) => dough.value === pizzaProduct.dough[doughIndex]),
 			size: sizesList.find((size) => size.value === pizzaProduct.sizes[sizeIndex]),
 			productId: pizzaProduct.id,
 		};
 
-		setIsLoading(true);
-		dispatch(addUserCartAsync(payload));
+		addUserCart(payload);
 	}
 
-	function handleToggle(item: Picklist, list: number[], setter: Dispatch<SetStateAction<number>>) {
+	function handleToggle(
+		item: PicklistItem,
+		list: number[],
+		setter: Dispatch<SetStateAction<number>>
+	) {
 		const index = list.findIndex((value) => item.value === value);
 		setter(index);
 	}
 
 	return (
 		<StyledCard>
-			<StyledPizzaImage src={pizzaProduct.image} alt={pizzaProduct.name} />
+			<StyledPizzaImage src={`/api/static/images/${pizzaProduct.image}`} alt={pizzaProduct.name} />
 			<StyledPizzaName>{pizzaProduct.name}</StyledPizzaName>
 			<StyledPizzaCardToogleItems>
 				<AppToggleGroup
@@ -86,11 +80,11 @@ export const PizzaCard = ({ pizzaProduct, doughList, sizesList }: PizzaCardProps
 				</PizzaCardButton>
 			</StyledPizzaInfo>
 
-			<AppSpinner $show={isLoading} />
+			<AppSpinner $show={isGetting || isAdding} />
 		</StyledCard>
 	);
 };
 
-function countPizzas(cart: UserCart[], pizza: PizzaMenuProduct) {
+function countPizzas(cart: UserCartItem[], pizza: PizzaProduct) {
 	return cart.reduce((count, item) => count + (item.productId === pizza.id ? item.quantity : 0), 0);
 }

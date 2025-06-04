@@ -6,16 +6,19 @@ import {
 	StyledCartItemInfoWrapper,
 } from './CartItemInfo.styled';
 
-import { UserCart } from '@api/CartService';
+import { UserCartItem } from '@api/userCart';
 
 export type CartItemInfoProps = {
-	pizzaProduct: UserCart;
+	pizzaProduct: UserCartItem;
 };
 
 export const CartItemInfo = ({ pizzaProduct }: CartItemInfoProps) => {
 	return (
 		<StyledCartItemInfoWrapper>
-			<StyledCartItemInfoImage src={pizzaProduct.image} alt={pizzaProduct.name} />
+			<StyledCartItemInfoImage
+				src={`/api/static/images/${pizzaProduct.image}`}
+				alt={pizzaProduct.name}
+			/>
 			<StyledCartItemInfoText>
 				<StyledCartItemInfoTitle>{pizzaProduct.name}</StyledCartItemInfoTitle>
 				<StyledCartItemInfoDescription>

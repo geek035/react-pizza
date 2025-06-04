@@ -4,7 +4,6 @@ import {
 	StyledInfoText,
 	StyledInfoWrapper,
 } from './EmptyUserCart.styled';
-import ShoppingCartImg from '@assets/images/shopping-cart.png';
 import { Link } from 'react-router';
 
 import { AppButton } from '@components/ui/AppButton';
@@ -17,7 +16,7 @@ export const EmptyUserCart = () => {
 				Вероятней всего, вы не заказывали ещё пиццу. <br /> Для того, чтобы заказать пиццу, перейди
 				на главную страницу.
 			</StyledInfoText>
-			<StyledInfoImage src={ShoppingCartImg} alt='Пустая корзина ' />
+			<StyledInfoImage src={`/api/static/images/shopping-cart.png`} alt='Пустая корзина ' />
 			<Link to='/'>
 				<AppButton $variant='accent'>Вернуться назад</AppButton>
 			</Link>

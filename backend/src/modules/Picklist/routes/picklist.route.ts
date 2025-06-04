@@ -9,4 +9,7 @@ const picklistRepository = new PicklistRepository();
 const picklistService = new PicklistService(picklistRepository);
 const picklistController = new PicklistController(picklistService);
 
-picklistRoute.get('/', picklistController.getPicklist.bind(picklistController));
+picklistRoute.get(
+	'/:attributeId',
+	picklistController.getPicklist.bind(picklistController)
+);

@@ -1,11 +1,12 @@
 import ReactDom from 'react-dom/client';
 
 import { App } from '@app/App';
-import { getUserCartAsync } from '@app/slices/userCartSlice';
 import { store } from '@app/store';
 
+import { USER_ID, apiGetUserCartSlice } from '@api/userCart';
+
 const main = async () => {
-	await store.dispatch(getUserCartAsync());
+	await store.dispatch(apiGetUserCartSlice.endpoints.getUserCart.initiate(USER_ID));
 
 	const container = document.getElementById('root');
 	const root = ReactDom.createRoot(container);

@@ -6,18 +6,17 @@ import {
 	StyledShoppingCartIcon,
 } from './CartPageTitle.styled';
 
-import { useAppDispatch } from '@app/hooks';
-import { clearUserCartAsync } from '@app/slices/userCartSlice';
+import { USER_ID, useClearUserCartMutation } from '@api/userCart';
 
 export const CartPageTitle = () => {
-	const dispath = useAppDispatch();
+	const [clearUserCart] = useClearUserCartMutation();
 
 	return (
 		<StyledCartTitle>
 			<StyledCartHeader>
 				<StyledShoppingCartIcon /> Корзина
 			</StyledCartHeader>
-			<StyledCartToolButton onClick={() => dispath(clearUserCartAsync({}))}>
+			<StyledCartToolButton onClick={() => clearUserCart({ userId: USER_ID })}>
 				<StyledCanIcon /> Очистить корзину
 			</StyledCartToolButton>
 		</StyledCartTitle>

@@ -1,14 +1,14 @@
 import { AppToggleButton } from './AppToggleButton';
 import { StyledToggleGroup, StyledToggleGroupRow } from './AppToggleGroup.styled';
 
-import { Picklist } from '@api/models';
+import { PicklistItem } from '@api/picklist';
 
 type AppToggleGroupItems = {
 	name: string;
 	value: number;
 };
 
-export type AppToggleGroupProps<T extends AppToggleGroupItems = Picklist> = {
+export type AppToggleGroupProps<T extends AppToggleGroupItems = PicklistItem> = {
 	active: T | number;
 	availableItems: T[] | number[];
 	items: T[];
