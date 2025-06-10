@@ -2,7 +2,7 @@ services:
   frontend:
     build:
       context: ../frontend
-      dockerfile: Dockerfile.prod
+      dockerfile: /docker/Dockerfile.prod
     image: frontend-prod
     container_name: frontend-prod
     volumes:
@@ -29,7 +29,7 @@ services:
   backend:
     build:
       context: ../backend
-      dockerfile: Dockerfile.prod
+      dockerfile: /docker/Dockerfile.prod
     image: backend-prod
     container_name: backend-prod
     networks:
