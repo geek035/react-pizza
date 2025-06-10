@@ -19,7 +19,7 @@ export class UserCartService {
 		} catch (err: any) {
 			if (
 				err instanceof SystemError &&
-				err.code === ErrorsCodes.REP_NOT_FOUND
+				err.error === ErrorsCodes.REP_NOT_FOUND
 			) {
 				await this.userCartRepository.createUserCart(userId, []);
 
@@ -58,7 +58,7 @@ export class UserCartService {
 		} catch (err: any) {
 			if (
 				err instanceof SystemError &&
-				err.code === ErrorsCodes.REP_NOT_FOUND
+				err.error === ErrorsCodes.REP_NOT_FOUND
 			) {
 				const cartItem = await this.toUserCartItem(dto);
 				await this.userCartRepository.createUserCart(dto.userId, [cartItem]);

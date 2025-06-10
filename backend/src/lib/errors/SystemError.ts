@@ -1,10 +1,10 @@
 import { ErrorsCodes } from '../enums';
 
-export class SystemError implements Error {
+export class SystemError extends Error {
 	constructor(
 		public message: string,
-		public code: ErrorsCodes,
-		public name: string = 'System Error',
-		public stack: string | undefined = undefined
-	) {}
+		public error: ErrorsCodes
+	) {
+		super(message);
+	}
 }

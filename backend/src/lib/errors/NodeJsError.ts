@@ -1,10 +1,8 @@
 export class NodeJSError extends Error {
 	constructor(
-		public code: string,
-		public path?: string,
-		public errno?: number,
-		public syscall?: string
+		public message: string,
+		public code: string
 	) {
-		super();
+		super(message);
 	}
 }

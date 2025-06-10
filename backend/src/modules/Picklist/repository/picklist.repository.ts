@@ -14,7 +14,7 @@ export class PicklistRepository implements IPicklistRepository {
 	): Promise<Array<PicklistItem>> {
 		const path = this.getPicklistPath(attributeId);
 		const data = await fs.readFile(path, 'utf-8');
-		const json: Array<any> = JSON.parse(data);
+		const json: Array<PicklistItem> = JSON.parse(data);
 
 		const picklist: PicklistItem[] = json.map(
 			(object) => new PicklistItem(object.id, object.value, object.name)

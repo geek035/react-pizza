@@ -46,8 +46,7 @@ export class UserCartRepository implements IUserCartRepository {
 		userId: number,
 		cart: Array<UserCartItem>
 	): Promise<void> {
-		let data = await fs.promises.readFile(this.repositoryPath, 'utf-8');
-		const json: UserCartRepositoryModel = JSON.parse(data);
+		const json = await this.readData();
 
 		if (json[userId])
 			throw new SystemError(
@@ -56,14 +55,12 @@ export class UserCartRepository implements IUserCartRepository {
 			);
 
 		json[userId] = cart;
-		data = JSON.stringify(json);
 
-		await fs.promises.writeFile(this.repositoryPath, data);
+		await this.writeData(json);
 	}
 
 	async readUserCart(userId: number): Promise<Array<UserCartItem>> {
-		const data = await fs.promises.readFile(this.repositoryPath, 'utf-8');
-		const json: UserCartRepositoryModel = JSON.parse(data);
+		const json = await this.readData();
 
 		if (!json[userId]) {
 			throw new SystemError(
@@ -79,8 +76,7 @@ export class UserCartRepository implements IUserCartRepository {
 		userId: number,
 		cart: Array<UserCartItem>
 	): Promise<void> {
-		let data = await fs.promises.readFile(this.repositoryPath, 'utf-8');
-		const json: UserCartRepositoryModel = JSON.parse(data);
+		const json = await this.readData();
 
 		if (!json[userId])
 			throw new SystemError(
@@ -89,14 +85,12 @@ export class UserCartRepository implements IUserCartRepository {
 			);
 
 		json[userId] = cart;
-		data = JSON.stringify(json);
 
-		await fs.promises.writeFile(this.repositoryPath, data);
+		await this.writeData(json);
 	}
 
 	async deleteUserCart(userId: number): Promise<void> {
-		let data = await fs.promises.readFile(this.repositoryPath, 'utf-8');
-		const json: UserCartRepositoryModel = JSON.parse(data);
+		const json = await this.readData();
 
 		if (!json[userId])
 			throw new SystemError(
@@ -105,8 +99,20 @@ export class UserCartRepository implements IUserCartRepository {
 			);
 
 		delete json[userId];
-		data = JSON.stringify(json);
 
-		await fs.promises.writeFile(this.repositoryPath, data);
+		await this.writeData(json);
+	}
+
+	private async readData(): Promise<UserCartRepositoryModel> {
+		let data = await fs.promises.readFile(this.repositoryPath, 'utf-8');
+		const json: UserCartRepositoryModel = JSON.parse(data);
+
+		return json;
+	}
+
+	private async writeData(data: UserCartRepositoryModel): Promise<void> {
+		const dataToWrite = JSON.stringify(data);
+
+		await fs.promises.writeFile(this.repositoryPath, dataToWrite);
 	}
 }

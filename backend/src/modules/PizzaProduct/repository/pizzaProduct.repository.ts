@@ -2,6 +2,8 @@ import { PizzaProduct } from '../entities';
 import fs from 'fs/promises';
 import path from 'path';
 
+import { ErrorsCodes } from '@/lib/enums';
+import { SystemError } from '@/lib/errors';
 import { appRoot } from '@/paths';
 
 export interface IPizzaProductRepository {
@@ -15,7 +17,7 @@ export class PizzaProductRepository implements IPizzaProductRepository {
 			path.join(appRoot, 'data', 'pizzaProducts.json'),
 			'utf-8'
 		);
-		const json: Array<any> = JSON.parse(data);
+		const json: Array<PizzaProduct> = JSON.parse(data);
 
 		const pizzaProducts = json.map(
 			(object) =>
@@ -39,9 +41,18 @@ export class PizzaProductRepository implements IPizzaProductRepository {
 			path.join(appRoot, 'data', 'pizzaProducts.json'),
 			'utf-8'
 		);
-		const json: Array<any> = JSON.parse(data);
 
-		const pizza: PizzaProduct = json.find((object) => object.id === id);
+		const json: Array<PizzaProduct> = JSON.parse(data);
+
+		const pizza: PizzaProduct | undefined = json.find(
+			(object) => object.id === id
+		);
+
+		if (!pizza)
+			throw new SystemError(
+				`Продукта с id ${id} не существует`,
+				ErrorsCodes.REP_NOT_FOUND
+			);
 
 		return pizza;
 	}
